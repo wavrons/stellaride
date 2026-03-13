@@ -1,0 +1,155 @@
+.edit-trip-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  color: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 24px 20px;
+  position: sticky;
+  top: 0;
+  background: #0f0f0f;
+  z-index: 10;
+}
+
+.edit-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.edit-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.edit-info-card {
+  background: linear-gradient(135deg, rgba(0, 106, 255, 0.08) 0%, rgba(0, 106, 255, 0.02) 100%);
+  border: 1px solid rgba(0, 106, 255, 0.2);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.edit-icon {
+  color: #006aff;
+  opacity: 0.8;
+}
+
+.edit-heading {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.edit-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #8e8e93;
+  margin: 0;
+  max-width: 500px;
+}
+
+.edit-features {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.feature-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 106, 255, 0.2);
+  color: #006aff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.feature-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.feature-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f5f5f7;
+}
+
+.feature-desc {
+  font-size: 12px;
+  color: #8e8e93;
+  line-height: 1.4;
+}
+
+.edit-instructions {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.instructions-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.instructions-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.instructions-list li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #8e8e93;
+}
+
+@media (min-width: 768px) {
+  .edit-header {
+    padding: 40px 40px 20px;
+  }
+
+  .edit-content {
+    padding: 40px;
+  }
+}

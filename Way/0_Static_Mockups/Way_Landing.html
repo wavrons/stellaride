@@ -1,0 +1,222 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Waypoint | Start Your Journey</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0F0F0F;
+            --text-light: #F5F5F7;
+            --accent-blue: #006AFF;
+            --radius-editorial: 12px;
+            --radius-panel: 32px;
+            --font-serif: 'DM+Serif+Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: var(--font-sans);
+            color: var(--text-light);
+            height: 960px;
+            width: 1440px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(to bottom, rgba(15, 15, 15, 0.4) 0%, rgba(15, 15, 15, 0.8) 100%), 
+                              url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 40px;
+        }
+
+        .vol-indicator {
+            font-size: 12px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .quote-container {
+            margin-bottom: 64px;
+        }
+
+        .quote-text {
+            font-family: var(--font-serif);
+            font-size: 84px;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .quote-author {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 500;
+        }
+
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .btn-start {
+            background: var(--text-light);
+            color: var(--bg-dark);
+            padding: 24px 56px;
+            border-radius: 100px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), background 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-start:hover {
+            transform: scale(1.05);
+            background: #FFFFFF;
+        }
+
+        .btn-start svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-start:hover svg {
+            transform: translateX(4px);
+        }
+
+        .nav-header {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .user-profile {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop');
+            background-size: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-info {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 3;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.05em;
+        }
+
+        
+        .scroll-hint {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.6;
+        }
+
+        .dot-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, white, transparent);
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="background-overlay" vid="7"></div>
+
+    <header class="nav-header" vid="8">
+        <div class="logo" vid="9">WAYPOINT</div>
+        <div class="user-profile" vid="10"></div>
+    </header>
+
+    <div class="content-wrapper" vid="11">
+        <span class="vol-indicator" vid="12">Vol. 24 Exploration — Empty State</span>
+        
+        <div class="quote-container" vid="13">
+            <h1 class="quote-text" vid="14">The world is a book, and those who do not travel read only a page.</h1>
+            <p class="quote-author" vid="15">— Saint Augustine</p>
+        </div>
+
+        <div class="cta-container" vid="16">
+            <button class="btn-start" vid="17">
+                Start Exploring
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" vid="18">
+                    <line x1="5" y1="12" x2="19" y2="12" vid="19"></line>
+                    <polyline points="12 5 19 12 12 19" vid="20"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="scroll-hint" vid="21">
+        <div class="dot-line" vid="22"></div>
+    </div>
+
+    <footer class="footer-info" vid="23">
+        NO UPCOMING TRIPS FOUND • POWERED BY WAYPOINT ENGINE V4.2
+    </footer>
+
+</body></html>

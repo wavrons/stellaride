@@ -1,0 +1,221 @@
+/* Landing Page Styles - From Static Mockup */
+
+.landing-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  animation: landingFadeIn 240ms ease;
+}
+
+.landing-page.leaving {
+  animation: landingFadeOut 180ms ease forwards;
+}
+
+@keyframes landingFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes landingFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to bottom, rgba(15, 15, 15, 0.4) 0%, rgba(15, 15, 15, 0.8) 100%), 
+                    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2000');
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 40px;
+}
+
+.quote-container {
+  margin-bottom: 64px;
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  hanging-punctuation: first;
+  word-spacing: 0.05em;
+}
+
+.quote-text:lang(zh),
+.quote-text:lang(zh-CN),
+.quote-text:lang(zh-TW) {
+  line-height: 1.15;
+}
+
+.quote-text .quote-line {
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+}
+
+.quote-author {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.cta-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-start {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--color-text-primary);
+  padding: 24px 56px;
+  border-radius: 100px;
+  font-size: 18px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), 
+              background 0.3s ease,
+              border 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.btn-start:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-start svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-start:hover svg {
+  transform: translateX(4px);
+}
+
+.nav-header {
+  position: absolute;
+  top: 40px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.user-profile {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop');
+  background-size: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.user-profile:hover {
+  transform: scale(1.05);
+}
+
+.footer-info {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 3;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.05em;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.6;
+  z-index: 3;
+}
+
+.dot-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, white, transparent);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .quote-text {
+    font-size: 48px;
+  }
+
+  .nav-header {
+    left: 24px;
+    right: 24px;
+    top: 24px;
+  }
+
+  .content-wrapper {
+    padding: 0 24px;
+  }
+
+  .btn-start {
+    padding: 20px 40px;
+    font-size: 16px;
+  }
+}

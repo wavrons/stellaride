@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waypoint - Profile & Settings</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0F0F0F;
+            --text-light: #F5F5F7;
+            --text-muted: #8E8E93;
+            --accent-blue: #006AFF;
+            --accent-red: #FF453A;
+            --card-bg: #1C1C1E;
+            --radius-editorial: 12px;
+            --radius-panel: 32px;
+            --font-serif: 'DM Serif Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: var(--font-sans);
+            color: var(--text-light);
+            height: 960px;
+            width: 440px; 
+            margin: 0 auto;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 100px rgba(0,0,0,0.5);
+            scrollbar-width: none;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .header-section {
+            padding: 40px 24px 20px 24px;
+            display: flex;
+            justify-content: flex-end;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 24px 32px 24px;
+        }
+
+        .avatar-container {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .profile-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 116px;
+            height: 116px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .profile-name {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            line-height: 1.1;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .profile-email {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            margin-bottom: 4px;
+            color: var(--text-light);
+        }
+
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .settings-section {
+            padding: 0 24px 24px 24px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .settings-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 8px 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 32px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .setting-value {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .danger-zone {
+            background: rgba(255, 69, 58, 0.05);
+            border: 1px solid rgba(255, 69, 58, 0.15);
+            border-radius: 20px;
+            padding: 8px 20px;
+            margin-bottom: 60px;
+        }
+
+        .danger-title {
+            color: var(--accent-red);
+        }
+
+        .danger-title::after {
+            background: rgba(255, 69, 58, 0.15);
+        }
+
+        .danger-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 69, 58, 0.1);
+            cursor: pointer;
+            color: var(--accent-red);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .danger-item:last-child {
+            border-bottom: none;
+        }
+
+        .danger-desc {
+            font-size: 11px;
+            color: rgba(255, 69, 58, 0.6);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <div class="icon-btn" aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </div>
+    </div>
+
+    <div class="profile-hero">
+        <div class="avatar-container">
+            <div class="avatar-glow"></div>
+            <div class="profile-avatar"></div>
+        </div>
+        <h1 class="profile-name">Elena Rostova</h1>
+        <div class="profile-email">elena.rostova@example.com</div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Cities</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Countries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Journeys</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-section">
+
+        <div class="section-title">Personal Information</div>
+        <div class="settings-card">
+            <div class="setting-item">
+                <div class="setting-label">Display Name</div>
+                <div class="setting-value">
+                    Elena Rostova
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+            </div>
+            <div class="setting-item">
+                <div class="setting-label">Email Address</div>
+                <div class="setting-value">
+                    elena.r***@example.com
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+            </div>
+            <div class="setting-item">
+                <div class="setting-label">Password</div>
+                <div class="setting-value">
+                    ••••••••
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Preferences</div>
+        <div class="settings-card">
+            <div class="setting-item">
+                <div class="setting-label">Currency</div>
+                <div class="setting-value">
+                    USD ($)
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+            </div>
+            <div class="setting-item">
+                <div class="setting-label">Language</div>
+                <div class="setting-value">
+                    English
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title danger-title">Danger Zone</div>
+        <div class="danger-zone">
+            <div class="danger-item">
+                <div>Sign Out</div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            </div>
+            <div class="danger-item">
+                <div>
+                    Deactivate Account
+                    <div class="danger-desc">Temporarily hide your profile and journeys.</div>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

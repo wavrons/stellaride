@@ -1,0 +1,321 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Waypoint x TripFlow Mobile</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0F0F0F;
+            --text-light: #F5F5F7;
+            --accent-blue: #006AFF;
+            --panel-bg: #FFFFFF;
+            --radius-editorial: 12px;
+            --radius-panel: 32px;
+            --font-serif: 'DM+Serif+Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: var(--font-sans);
+            color: var(--text-light);
+            height: 960px;
+            width: 440px; 
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 100px rgba(0,0,0,0.5);
+        }
+
+        
+        .mobile-hero {
+            height: 100%;
+            width: 100%;
+            position: relative;
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.9) 100%), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=800');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .mobile-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .vertical-label-mobile {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            font-weight: 600;
+        }
+
+        .user-avatar-mobile {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop');
+            background-size: cover;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .mobile-meta {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .meta-item .label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 4px;
+        }
+
+        .meta-item .value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        
+        .cards-container {
+            margin-top: auto;
+            margin-bottom: 120px; 
+        }
+
+        .horizontal-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mobile-card {
+            width: 180px;
+            height: 240px;
+            flex-shrink: 0;
+            border-radius: var(--radius-editorial);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .mobile-card .city-name {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .mobile-card .city-desc {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        
+        .bottom-sheet {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--panel-bg);
+            border-top-left-radius: var(--radius-panel);
+            border-top-right-radius: var(--radius-panel);
+            padding: 32px 24px 40px 24px;
+            color: #000;
+            transform: translateY(350px); 
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.4);
+        }
+
+        .bottom-sheet:hover {
+            transform: translateY(0);
+        }
+
+        .handle {
+            width: 40px;
+            height: 4px;
+            background: #E5E5EA;
+            border-radius: 2px;
+            margin: -16px auto 24px auto;
+        }
+
+        .sheet-header {
+            margin-bottom: 24px;
+        }
+
+        .blue-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+
+        .sheet-header h2 {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            line-height: 1.2;
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        .field-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8E8E93;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .mobile-input {
+            background: #F2F2F7;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-generate {
+            background: #000;
+            color: #fff;
+            width: 100%;
+            padding: 18px;
+            border-radius: 100px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="mobile-hero" vid="7">
+        <nav class="mobile-nav" vid="8">
+            <div class="vertical-label-mobile" vid="9">VOL. 24 EXPLORATION</div>
+            <div class="user-avatar-mobile" vid="10"></div>
+        </nav>
+
+        <div class="hero-content" vid="11">
+            <h1 vid="12">Beyond the<br vid="13">Horizon.</h1>
+            <div class="mobile-meta" vid="14">
+                <div class="meta-item" vid="15">
+                    <div class="label" vid="16">City</div>
+                    <div class="value" vid="17">Osaka</div>
+                </div>
+                <div class="meta-item" vid="18">
+                    <div class="label" vid="19">Season</div>
+                    <div class="value" vid="20">Autumn</div>
+                </div>
+                <div class="meta-item" vid="21">
+                    <div class="label" vid="22">Elev.</div>
+                    <div class="value" vid="23">1.2k</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cards-container" vid="24">
+            <div class="horizontal-scroll" vid="25">
+                <div class="mobile-card" style="background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=400')" vid="26">
+                    <div class="city-name" vid="27">KYOTO</div>
+                    <div class="city-desc" vid="28">Cultural Heart</div>
+                </div>
+                <div class="mobile-card" style="background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=400')" vid="29">
+                    <div class="city-name" vid="30">SHIBUYA</div>
+                    <div class="city-desc" vid="31">Electric Pulse</div>
+                </div>
+                <div class="mobile-card" style="background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1490761668535-3148d43c79c5?w=400')" vid="32">
+                    <div class="city-name" vid="33">FUJI</div>
+                    <div class="city-desc" vid="34">Sacred Peak</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="bottom-sheet" vid="35">
+            <div class="handle" vid="36"></div>
+            <div class="sheet-header" vid="37">
+                <div class="blue-dot" vid="38"></div>
+                <h2 vid="39">Draft your<br vid="40">itinerary.</h2>
+            </div>
+
+            <div class="field-group" vid="41">
+                <label class="field-label" vid="42">Destination</label>
+                <div class="mobile-input" vid="43">
+                    <span vid="44">Search for a city...</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="45"><polyline points="6 9 12 15 18 9" vid="46"></polyline></svg>
+                </div>
+            </div>
+
+            <div class="mobile-grid field-group" vid="47">
+                <div vid="48">
+                    <label class="field-label" vid="49">Check In</label>
+                    <div class="mobile-input" vid="50">May 12</div>
+                </div>
+                <div vid="51">
+                    <label class="field-label" vid="52">Check Out</label>
+                    <div class="mobile-input" vid="53">May 20</div>
+                </div>
+            </div>
+
+            <button class="btn-generate" vid="54">
+                Generate Path
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" vid="55"><line x1="5" y1="12" x2="19" y2="12" vid="56"></line><polyline points="12 5 19 12 12 19" vid="57"></polyline></svg>
+            </button>
+            
+            <div style="margin-top: 24px; font-size: 11px; color: #AEAEB2; text-align: center;" vid="58">
+                Powered by Waypoint Curated Data v4.2
+            </div>
+        </div>
+    </div>
+
+</body></html>

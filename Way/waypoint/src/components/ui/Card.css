@@ -1,0 +1,23 @@
+/* Card Component */
+
+.card {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-hoverable {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.card-hoverable:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-hoverable:active {
+  transform: translateY(0);
+}

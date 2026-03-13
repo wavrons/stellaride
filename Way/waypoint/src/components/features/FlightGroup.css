@@ -1,0 +1,29 @@
+/* Flight Group Component - Multi-leg Flights */
+
+.flight-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.transfer-connector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  margin-left: var(--space-xl);
+}
+
+.connector-line {
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(to bottom, 
+    var(--color-accent-primary), 
+    transparent
+  );
+}
+
+.transfer-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}

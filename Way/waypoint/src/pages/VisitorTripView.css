@@ -1,0 +1,276 @@
+.visitor-trip-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  color: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+}
+
+.visitor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 24px 20px;
+  position: sticky;
+  top: 0;
+  background: #0f0f0f;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.visitor-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255, 149, 0, 0.15);
+  border: 1px solid rgba(255, 149, 0, 0.3);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff9500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.visitor-trip-info {
+  padding: 24px 24px 20px;
+  text-align: center;
+}
+
+.visitor-trip-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  margin: 0 0 8px;
+  font-weight: 400;
+}
+
+.visitor-trip-dates {
+  font-size: 14px;
+  color: #8e8e93;
+  letter-spacing: 0.02em;
+}
+
+.visitor-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.visitor-tab {
+  flex: 1;
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #8e8e93;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.visitor-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.visitor-tab.active {
+  background: rgba(0, 106, 255, 0.15);
+  border-color: rgba(0, 106, 255, 0.4);
+  color: #006aff;
+}
+
+.visitor-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.visitor-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.visitor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: #f5f5f7;
+}
+
+.destinations-list,
+.travelers-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.destination-item,
+.traveler-item {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  font-size: 14px;
+  color: #f5f5f7;
+}
+
+.flights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.visitor-notice {
+  margin-top: 24px;
+  padding: 20px;
+  background: rgba(255, 149, 0, 0.08);
+  border: 1px solid rgba(255, 149, 0, 0.2);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.visitor-notice p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #ff9500;
+  line-height: 1.5;
+}
+
+.visitor-itinerary {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.visitor-day-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.day-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.day-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.timeline-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.time-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f5f5f7;
+}
+
+.time-period {
+  font-size: 11px;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.timeline-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-category {
+  font-size: 11px;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.timeline-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #f5f5f7;
+}
+
+.timeline-description {
+  font-size: 14px;
+  color: #8e8e93;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.timeline-duration {
+  font-size: 12px;
+  color: #006aff;
+  font-weight: 500;
+}
+
+.empty-state {
+  padding: 60px 24px;
+  text-align: center;
+  color: #8e8e93;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .visitor-header {
+    padding: 40px 40px 20px;
+  }
+
+  .visitor-trip-info {
+    padding: 40px 40px 20px;
+  }
+
+  .visitor-tabs {
+    padding: 0 40px 20px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .visitor-content {
+    padding: 40px;
+  }
+
+  .visitor-overview {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}

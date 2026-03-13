@@ -203,16 +203,25 @@ Support light/dark themes + custom themes:
 
 ### **Phase 3: Shared Component Library**
 
-**Progress Tag:** `PARTIAL`
+**Progress Tag:** `COMPLETE`
 
-**Status (2026-03-08 17:58 UTC+08): Partial implementation**
+**Status (2026-03-13 23:00 UTC+08): Complete implementation**
 - ✅ **FlightCard** component with airline branding and multi-leg support
 - ✅ **Footer** component integrated across all pages
 - ✅ Basic card structures (flight, accommodation, itinerary, todo)
 - ✅ Interactive checkboxes with visual states
 - ✅ Tab navigation system with active states
 - ✅ Date selector with active/following states (blue/white)
-- ⚠️ Still needed: Button, IconButton, Input, Badge, Avatar, MarkdownPreview, FileUpload, BottomSheet, and other primitives
+- ✅ **Button** - Primary, secondary, ghost variants
+- ✅ **IconButton** - Circular icon-only buttons
+- ✅ **Input** - Text input with label and error states
+- ✅ **Badge** - Status badges with variants
+- ✅ **Avatar** - User profile image with fallback (initials/icon)
+- ✅ **MarkdownPreview** - Rendered markdown display
+- ✅ **FileUpload** - Drag-and-drop file upload
+- ✅ **Card** - Base card component
+- ✅ **AirlineLogo** - Circular airline logos with brand colors
+- ⚠️ Note: Generic BottomSheet not created - Trips page has custom implementation
 
 #### 3.1 Primitive UI Components
 - **`Button`**: Primary, secondary, ghost variants with loading states
@@ -1247,15 +1256,23 @@ function extractICAOFromFlightNumber(flightNumber: string): string | null {
 
 ### **Phase 8: Routing & Pages**
 
-**Progress Tag:** `SIGNIFICANT_PROGRESS`
+**Progress Tag:** `ADVANCED`
 
-**Status (2026-03-08 17:58 UTC+08): Significant progress on core pages**
-- ✅ **Trips page**: Trip listing with cards, responsive layout
-- ✅ **TripDetail (Overview)**: Flight cards, accommodation cards, meta pills, responsive swimlanes (max 640px cards)
-- ✅ **Daily (Itinerary)**: Multi-day timeline view (up to 3 days side-by-side), date selector with active/following states, responsive grid
-- ✅ **Todo page**: Task groups with interactive checkboxes, progress bar, 3-column responsive layout
-- ✅ All pages have: sticky headers with gradient fade, scrollable content with mask-image fade (30px), unified padding (40px top), footer
-- ⚠️ Still pending: Landing, Login, Signup, Visitor pages, Admin pages, TripSettings, NewTrip, EditTrip, UserProfile
+**Status (2026-03-13 23:00 UTC+08): Advanced implementation - all core pages complete**
+- ✅ **Landing**: Hero with CTA (existing)
+- ✅ **Login**: Email/password login form (existing)
+- ✅ **Signup**: Registration form with invitation code (existing)
+- ✅ **Trips**: Trip listing with cards, responsive layout, sophisticated bottom sheet
+- ✅ **TripDetail (Overview)**: Flight cards, accommodation cards, meta pills, responsive swimlanes
+- ✅ **Daily (Itinerary)**: Multi-day timeline view (up to 3 days side-by-side), date selector
+- ✅ **Todo**: Task groups with interactive checkboxes, progress bar, 3-column layout
+- ✅ **Profile**: User profile page (existing)
+- ✅ **NewTrip**: Markdown upload/paste/preview with template download
+- ✅ **TripSettings**: Share management, visitor PIN, trip metadata
+- ✅ **EditTrip**: Download trip as markdown for editing
+- ✅ **VisitorPinEntry**: 4-digit PIN input with validation
+- ✅ **VisitorTripView**: Read-only trip view (overview + itinerary tabs)
+- ⚠️ Still pending: Admin pages (Dashboard, Invitations, Users)
 
 #### 8.1 Route Structure
 ```typescript

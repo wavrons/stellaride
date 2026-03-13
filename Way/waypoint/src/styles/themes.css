@@ -1,0 +1,38 @@
+/* Theme System - Dark Mode (Default) */
+
+[data-theme="dark"] {
+  --bg-dark: #0F0F0F;
+  --bg-card: #1C1C1E;
+  --text-light: #F5F5F7;
+  --text-muted: #8E8E93;
+  --accent-blue: #006AFF;
+  --accent-red: #FF453A;
+  
+  /* Semantic mappings */
+  --color-bg-primary: var(--bg-dark);
+  --color-bg-secondary: var(--bg-card);
+  --color-text-primary: var(--text-light);
+  --color-text-secondary: var(--text-muted);
+  --color-accent-primary: var(--accent-blue);
+}
+
+/* Light Mode (Future) */
+[data-theme="light"] {
+  --bg-dark: #FFFFFF;
+  --bg-card: #F5F5F7;
+  --text-light: #0F0F0F;
+  --text-muted: #6E6E73;
+  --accent-blue: #006AFF;
+  --accent-red: #FF3B30;
+  
+  --color-bg-primary: var(--bg-dark);
+  --color-bg-secondary: var(--bg-card);
+  --color-text-primary: var(--text-light);
+  --color-text-secondary: var(--text-muted);
+  --color-accent-primary: var(--accent-blue);
+}
+
+/* Default to dark theme */
+:root {
+  color-scheme: dark;
+}

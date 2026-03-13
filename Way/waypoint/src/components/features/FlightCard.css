@@ -1,0 +1,128 @@
+/* Flight Card Component */
+
+.flight-card {
+  background: rgba(28, 28, 30, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 640px;
+}
+
+.flight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--airline-color, #006aff);
+}
+
+.flight-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.flight-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.airline-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f5f5f7;
+}
+
+.flight-number {
+  font-size: 12px;
+  color: #8e8e93;
+  font-family: 'SF Mono', 'Monaco', monospace;
+  letter-spacing: 0.02em;
+}
+
+.flight-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.airport-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.airport-code {
+  font-size: 32px;
+  font-weight: 400;
+  font-family: 'DM Serif Display', serif;
+  color: #f5f5f7;
+  line-height: 1;
+}
+
+.city-name {
+  font-size: 13px;
+  color: #8e8e93;
+  font-weight: 500;
+}
+
+.time {
+  font-size: 15px;
+  color: #f5f5f7;
+  font-weight: 600;
+  font-family: 'SF Mono', 'Monaco', monospace;
+  letter-spacing: -0.01em;
+}
+
+.terminal {
+  font-size: 11px;
+  color: #8e8e93;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.route-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 80px;
+  height: 1px;
+  border-top: 2px dashed;
+  position: relative;
+  opacity: 0.6;
+}
+
+.route-line svg {
+  position: absolute;
+  background: rgba(28, 28, 30, 0.9);
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.layover-badge {
+  margin-top: 16px;
+  padding: 8px 12px;
+  background: rgba(255, 165, 0, 0.12);
+  border: 1px solid rgba(255, 165, 0, 0.25);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #FFB340;
+  text-align: center;
+  font-weight: 600;
+}
+

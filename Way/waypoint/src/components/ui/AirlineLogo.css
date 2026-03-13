@@ -1,0 +1,23 @@
+/* Airline Logo Component */
+
+.airline-logo,
+.airline-logo-fallback {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.airline-logo-fallback {
+  background: var(--color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.airline-logo {
+  background: white;
+}
