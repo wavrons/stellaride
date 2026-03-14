@@ -16,7 +16,11 @@ export default function Trips() {
   const [sheetState, setSheetState] = useState<'collapsed' | 'prompted' | 'expanded'>('collapsed');
   const [sheetTranslate, setSheetTranslate] = useState(COLLAPSED_TRANSLATE);
   const [isDragging, setIsDragging] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(() => window.innerWidth > 640);
+  const [isDesktop, setIsDesktop] = useState(() => {
+    const desktop = window.innerWidth >= 641;
+    console.log('[Trips] Initial desktop check:', window.innerWidth, 'isDesktop:', desktop);
+    return desktop;
+  });
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const startY = useRef(0);
   const currentTranslate = useRef(COLLAPSED_TRANSLATE);
@@ -37,7 +41,7 @@ export default function Trips() {
   }, []);
 
   useEffect(() => {
-    const onResize = () => setIsDesktop(window.innerWidth > 640);
+    const onResize = () => setIsDesktop(window.innerWidth >= 641);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);

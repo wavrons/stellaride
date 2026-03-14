@@ -108,9 +108,9 @@
   z-index: 1;
 }
 
-.mobile-nav,
-.cards-container,
-.bottom-sheet {
+.trips-page .mobile-nav,
+.trips-page .cards-container,
+.trips-page .bottom-sheet {
   position: relative;
   z-index: 1;
 }
@@ -172,12 +172,12 @@
 .meta-item .label { font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.76); margin-bottom: 4px; }
 .meta-item .value { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.96); }
 
-.cards-container {
+.trips-page .cards-container {
   margin-top: auto;
   margin-bottom: 40px;
 }
 
-.horizontal-scroll {
+.trips-page .horizontal-scroll {
   display: flex;
   gap: 16px;
   overflow-x: auto;
@@ -185,7 +185,7 @@
   scrollbar-width: none;
 }
 
-.horizontal-scroll::-webkit-scrollbar {
+.trips-page .horizontal-scroll::-webkit-scrollbar {
   display: none;
 }
 
@@ -425,7 +425,7 @@
 .blue-dot {
   width: 6px;
   height: 6px;
-  background: #006aff;
+  background: #ff8c1a;
   border-radius: 50%;
   margin-bottom: 8px;
 }
@@ -606,7 +606,7 @@
     z-index: 4;
   }
 
-  .cards-container {
+  .trips-page .cards-container {
     position: relative;
     width: calc(100% - var(--floating-sheet-space));
     max-width: none;
@@ -614,12 +614,12 @@
     overflow: hidden;
   }
 
-  .horizontal-scroll {
+  .trips-page .horizontal-scroll {
     mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 140px), transparent 100%);
     -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 140px), transparent 100%);
   }
 
-  .bottom-sheet {
+  .trips-page .bottom-sheet {
     position: fixed;
     top: 50%;
     bottom: auto;
@@ -636,7 +636,7 @@
       box-shadow 0.25s ease;
   }
 
-  .bottom-sheet.desktop-floating {
+  .trips-page .bottom-sheet.desktop-floating {
     background: rgba(255, 255, 255, 0.16);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -647,16 +647,16 @@
     box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
   }
 
-  .bottom-sheet.desktop-floating .btn-ghost {
+  .trips-page .bottom-sheet.desktop-floating .btn-ghost {
     background: rgba(255, 255, 255, 0.08);
     color: rgba(255, 255, 255, 0.96);
     border-color: rgba(255, 255, 255, 0.56);
   }
 
-  .bottom-sheet.desktop-floating:hover,
-  .bottom-sheet.desktop-floating:focus-within,
-  .bottom-sheet.desktop-floating:active,
-  .bottom-sheet.desktop-floating.is-dragging {
+  .trips-page .bottom-sheet.desktop-floating:hover,
+  .trips-page .bottom-sheet.desktop-floating:focus-within,
+  .trips-page .bottom-sheet.desktop-floating:active,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging {
     background: #fff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -664,83 +664,83 @@
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
   }
 
-  .bottom-sheet.desktop-floating:hover .sheet-title,
-  .bottom-sheet.desktop-floating:focus-within .sheet-title,
-  .bottom-sheet.desktop-floating:active .sheet-title,
-  .bottom-sheet.desktop-floating.is-dragging .sheet-title {
+  .trips-page .bottom-sheet.desktop-floating:hover .sheet-title,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .sheet-title,
+  .trips-page .bottom-sheet.desktop-floating:active .sheet-title,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .sheet-title {
     color: #1c1c1e;
     text-shadow: none;
   }
 
-  .bottom-sheet.desktop-floating:hover .handle,
-  .bottom-sheet.desktop-floating:focus-within .handle,
-  .bottom-sheet.desktop-floating:active .handle,
-  .bottom-sheet.desktop-floating.is-dragging .handle {
+  .trips-page .bottom-sheet.desktop-floating:hover .handle,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .handle,
+  .trips-page .bottom-sheet.desktop-floating:active .handle,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .handle {
     background: #b3b3ba;
   }
 
-  .bottom-sheet.desktop-floating:hover .upload-area,
-  .bottom-sheet.desktop-floating:focus-within .upload-area,
-  .bottom-sheet.desktop-floating:active .upload-area,
-  .bottom-sheet.desktop-floating.is-dragging .upload-area {
+  .trips-page .bottom-sheet.desktop-floating:hover .upload-area,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .upload-area,
+  .trips-page .bottom-sheet.desktop-floating:active .upload-area,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .upload-area {
     background: #f2f2f7;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-color: #d1d1d6;
   }
 
-  .bottom-sheet.desktop-floating:hover .upload-icon,
-  .bottom-sheet.desktop-floating:focus-within .upload-icon,
-  .bottom-sheet.desktop-floating:active .upload-icon,
-  .bottom-sheet.desktop-floating.is-dragging .upload-icon {
+  .trips-page .bottom-sheet.desktop-floating:hover .upload-icon,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .upload-icon,
+  .trips-page .bottom-sheet.desktop-floating:active .upload-icon,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .upload-icon {
     color: #8e8e93;
   }
 
-  .bottom-sheet.desktop-floating:hover .upload-title,
-  .bottom-sheet.desktop-floating:focus-within .upload-title,
-  .bottom-sheet.desktop-floating:active .upload-title,
-  .bottom-sheet.desktop-floating.is-dragging .upload-title {
+  .trips-page .bottom-sheet.desktop-floating:hover .upload-title,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .upload-title,
+  .trips-page .bottom-sheet.desktop-floating:active .upload-title,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .upload-title {
     color: #1c1c1e;
   }
 
-  .bottom-sheet.desktop-floating:hover .upload-subtitle,
-  .bottom-sheet.desktop-floating:focus-within .upload-subtitle,
-  .bottom-sheet.desktop-floating:active .upload-subtitle,
-  .bottom-sheet.desktop-floating.is-dragging .upload-subtitle {
+  .trips-page .bottom-sheet.desktop-floating:hover .upload-subtitle,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .upload-subtitle,
+  .trips-page .bottom-sheet.desktop-floating:active .upload-subtitle,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .upload-subtitle {
     color: #8e8e93;
   }
 
-  .bottom-sheet.desktop-floating:hover .divider,
-  .bottom-sheet.desktop-floating:focus-within .divider,
-  .bottom-sheet.desktop-floating:active .divider,
-  .bottom-sheet.desktop-floating.is-dragging .divider {
+  .trips-page .bottom-sheet.desktop-floating:hover .divider,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .divider,
+  .trips-page .bottom-sheet.desktop-floating:active .divider,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .divider {
     color: #8e8e93;
   }
 
-  .bottom-sheet.desktop-floating:hover .divider::before,
-  .bottom-sheet.desktop-floating:hover .divider::after,
-  .bottom-sheet.desktop-floating:focus-within .divider::before,
-  .bottom-sheet.desktop-floating:focus-within .divider::after,
-  .bottom-sheet.desktop-floating:active .divider::before,
-  .bottom-sheet.desktop-floating:active .divider::after,
-  .bottom-sheet.desktop-floating.is-dragging .divider::before,
-  .bottom-sheet.desktop-floating.is-dragging .divider::after {
+  .trips-page .bottom-sheet.desktop-floating:hover .divider::before,
+  .trips-page .bottom-sheet.desktop-floating:hover .divider::after,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .divider::before,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .divider::after,
+  .trips-page .bottom-sheet.desktop-floating:active .divider::before,
+  .trips-page .bottom-sheet.desktop-floating:active .divider::after,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .divider::before,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .divider::after {
     border-bottom-color: #d1d1d6;
   }
 
-  .bottom-sheet.desktop-floating:hover .btn-ghost,
-  .bottom-sheet.desktop-floating:focus-within .btn-ghost,
-  .bottom-sheet.desktop-floating:active .btn-ghost,
-  .bottom-sheet.desktop-floating.is-dragging .btn-ghost {
+  .trips-page .bottom-sheet.desktop-floating:hover .btn-ghost,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .btn-ghost,
+  .trips-page .bottom-sheet.desktop-floating:active .btn-ghost,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .btn-ghost {
     background: #ffffff;
     color: #55555d;
     border-color: #8e8e93;
   }
 
-  .bottom-sheet.desktop-floating:hover .btn-ghost:hover,
-  .bottom-sheet.desktop-floating:focus-within .btn-ghost:hover,
-  .bottom-sheet.desktop-floating:active .btn-ghost:hover,
-  .bottom-sheet.desktop-floating.is-dragging .btn-ghost:hover {
+  .trips-page .bottom-sheet.desktop-floating:hover .btn-ghost:hover,
+  .trips-page .bottom-sheet.desktop-floating:focus-within .btn-ghost:hover,
+  .trips-page .bottom-sheet.desktop-floating:active .btn-ghost:hover,
+  .trips-page .bottom-sheet.desktop-floating.is-dragging .btn-ghost:hover {
     background: #f7f7f9;
     color: #4a4a52;
     border-color: #7f7f86;

@@ -21,14 +21,14 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(0, 106, 255, 0.15) 0%, rgba(0, 106, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(255, 140, 26, 0.15) 0%, rgba(255, 140, 26, 0.05) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .pin-icon {
-  color: #006aff;
+  color: #ff8c1a;
 }
 
 .pin-title {
@@ -69,8 +69,8 @@
 
 .pin-input:focus {
   outline: none;
-  border-color: #006aff;
-  background: rgba(0, 106, 255, 0.08);
+  border-color: #ff8c1a;
+  background: rgba(255, 140, 26, 0.08);
 }
 
 .pin-input-error {

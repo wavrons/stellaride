@@ -11,9 +11,9 @@
 .progress-container { margin-bottom: 40px; background:#1c1c1e; padding:20px; border-radius:20px; border:1px solid rgba(255,255,255,.05); }
 .progress-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px; }
 .progress-text { font-size:14px; font-weight:500; }
-.progress-percentage { font-family: var(--font-serif); font-size:24px; color:#006aff; }
+.progress-percentage { font-family: var(--font-serif); font-size:24px; color:#ff8c1a; }
 .progress-track { height:4px; background: rgba(255,255,255,.1); border-radius:2px; overflow:hidden; }
-.progress-fill { height:100%; width:40%; background:#006aff; }
+.progress-fill { height:100%; width:40%; background:#ff8c1a; }
 .task-group { margin-bottom: 32px; max-width: 640px; }
 .group-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#8e8e93; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
 .group-title::after { content:''; flex:1; height:1px; background: rgba(255,255,255,.1); }
@@ -22,10 +22,10 @@
 .task-content { flex:1; }
 .task-title { font-size:15px; font-weight:500; margin-bottom:4px; transition: color .3s ease; }
 .task-desc { font-size:12px; color:#8e8e93; }
-.task-item.completed .checkbox { background:#006aff; border-color:#006aff; }
+.task-item.completed .checkbox { background:#ff8c1a; border-color:#ff8c1a; }
 .task-item.completed .task-title { color:#8e8e93; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.2); }
 .task-item.completed .task-desc { opacity:.5; }
-.add-task-btn { border: none; background: transparent; display:flex; align-items:center; gap:12px; color:#006aff; font-size:14px; font-weight:600; padding:12px 0; cursor: pointer; }
+.add-task-btn { border: none; background: transparent; display:flex; align-items:center; gap:12px; color:#ff8c1a; font-size:14px; font-weight:600; padding:12px 0; cursor: pointer; }
 
 @media (min-width: 768px) {
   .todo-page { max-width: 100%; padding: 0 40px; }

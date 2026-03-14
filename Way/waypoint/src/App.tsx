@@ -12,6 +12,9 @@ import TripSettings from './pages/TripSettings';
 import EditTrip from './pages/EditTrip';
 import VisitorPinEntry from './pages/VisitorPinEntry';
 import VisitorTripView from './pages/VisitorTripView';
+import AdminDashboard from './pages/AdminDashboard';
+import InvitationManagement from './pages/InvitationManagement';
+import UserManagement from './pages/UserManagement';
 
 function App() {
   return (
@@ -31,6 +34,9 @@ function App() {
         <Route path="/daily/:tripId" element={<Daily />} />
         <Route path="/todo" element={<Todo />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/invitations" element={<InvitationManagement />} />
+        <Route path="/admin/users" element={<UserManagement />} />
       </Routes>
     </BrowserRouter>
   );

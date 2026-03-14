@@ -21,7 +21,7 @@
   left: 0;
   width: 4px;
   height: 100%;
-  background: var(--airline-color, #006aff);
+  background: var(--airline-color, #ff8c1a);
 }
 
 .flight-header {

@@ -37,8 +37,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(0, 106, 255, 0.2) 0%, rgba(0, 106, 255, 0.1) 100%);
-  color: #006aff;
+  background: linear-gradient(135deg, rgba(255, 140, 26, 0.2) 0%, rgba(255, 140, 26, 0.1) 100%);
+  color: #ff8c1a;
 }
 
 .avatar-initials {

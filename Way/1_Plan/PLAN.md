@@ -1578,7 +1578,142 @@ Store Supabase credentials in GitHub Secrets, inject at build time.
 9. **i18n Setup (Phase 5)** - Translation files for en/ja/zh-TW
 
 ### Current Status Summary
-- **Overall Progress**: ~30% complete
+- **Overall Progress**: ~32% complete
 - **UI/UX Foundation**: Strong (responsive layouts, design consistency, smooth interactions)
 - **Backend Integration**: Not started (Supabase, Zustand, authentication)
 - **Feature Completeness**: 4 of 15+ pages functional, core features pending
+- **CSS Architecture**: ✅ Fully scoped and collision-free
+
+### Recent Session Progress (2026-03-15)
+
+**Completed:**
+1. ✅ **CSS Scoping Implementation** - Resolved all CSS class name collisions across pages
+   - Scoped shared classes (`.cards-container`, `.horizontal-scroll`, `.info-panel`, etc.) under page wrapper classes
+   - Applied to: Profile, AdminDashboard, UserManagement, InvitationManagement, Trips pages
+   - Fixed Admin Dashboard alignment issues caused by CSS leaking from other pages
+
+2. ✅ **Trips Page Desktop Layout Fix**
+   - Fixed breakpoint mismatch: JavaScript `>= 641px` now matches CSS `@media (min-width: 641px)`
+   - Scoped all `.bottom-sheet` desktop styles under `.trips-page`
+   - Bottom sheet now correctly transforms to floating panel on desktop
+
+3. ✅ **AdminDashboard Header Collision Fix**
+   - Resolved `.admin-nav` class name collision between AdminNav component and AdminDashboard page header
+   - Renamed AdminDashboard header class to `.admin-header`
+   - Back button and title now align consistently with Profile page
+
+4. ✅ **CSS Scoping Documentation**
+   - Created comprehensive CSS scoping pattern guide in PLAN.md
+   - Documented enforcement rules, examples, and verification checklist
+   - Established pattern for all future CSS development
+
+---
+
+## CSS Scoping Pattern (CRITICAL - MUST FOLLOW)
+
+**Date Added**: 2026-03-15  
+**Status**: ✅ **ENFORCED** - All page CSS files have been scoped
+
+### Problem Solved
+CSS class name collisions were causing layout issues across pages. Shared class names like `.cards-container`, `.horizontal-scroll`, `.info-panel`, `.panel-handle`, etc. were defined in multiple page CSS files without scoping. When navigating between pages in the SPA, Vite keeps all loaded CSS active, causing styles from one page to leak into another.
+
+### Solution: Page-Scoped CSS Selectors
+
+**All shared CSS class names MUST be scoped under their page's wrapper class.**
+
+#### Scoping Pattern by Page
+
+| Page | Wrapper Class | Scoped Selectors |
+|------|--------------|------------------|
+| Profile | `.profile-page` | `.profile-page .cards-container`, `.profile-page .horizontal-scroll`, `.profile-page .info-panel`, etc. |
+| AdminDashboard | `.admin-dashboard-page` | `.admin-dashboard-page .cards-container`, `.admin-dashboard-page .horizontal-scroll`, `.admin-dashboard-page .info-panel`, etc. |
+| UserManagement | `.user-management-page` | `.user-management-page .cards-container`, `.user-management-page .horizontal-scroll`, `.user-management-page .info-panel`, etc. |
+| InvitationManagement | `.invitation-management-page` | `.invitation-management-page .cards-container`, `.invitation-management-page .horizontal-scroll`, `.invitation-management-page .info-panel`, etc. |
+| Trips | `.trips-page` | `.trips-page .cards-container`, `.trips-page .horizontal-scroll`, `.trips-page .bottom-sheet`, etc. |
+
+#### Shared Classes That MUST Be Scoped
+
+The following class names are commonly shared across pages and **MUST ALWAYS** be scoped:
+
+- `.cards-container`
+- `.horizontal-scroll`
+- `.info-panel` *(responsive: bottom sheet on mobile, floating panel on desktop ≥641px)*
+- `.info-panel.open`
+- `.panel-handle`
+- `.panel-title`
+- `.panel-close`
+- `.panel-content`
+- `.panel-content-detail`
+- `.panel-placeholder`
+- `.panel-tabs`
+- `.panel-tab`
+- `.page-overlay`
+- `.info-toggle`
+- `.bottom-sheet` (Trips page specific)
+
+#### Enforcement Rules
+
+**BEFORE adding any new CSS class to a page CSS file:**
+
+1. ✅ **Check if the class name is generic** (e.g., `.container`, `.card`, `.panel`, `.header`, etc.)
+2. ✅ **If generic, ALWAYS scope it** under the page wrapper class
+3. ✅ **Page-specific classes can remain unscoped** (e.g., `.profile-card`, `.admin-nav`, `.user-title`)
+
+**Example - CORRECT:**
+```css
+/* Profile.css */
+.profile-page .cards-container {
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.profile-page .horizontal-scroll {
+  display: flex;
+  gap: 16px;
+}
+
+/* Page-specific class - no scoping needed */
+.profile-card {
+  width: 180px;
+  height: 240px;
+}
+```
+
+**Example - INCORRECT:**
+```css
+/* Profile.css */
+.cards-container {  /* ❌ NOT SCOPED - will collide with other pages */
+  margin-top: auto;
+}
+
+.horizontal-scroll {  /* ❌ NOT SCOPED - will collide with other pages */
+  display: flex;
+}
+```
+
+#### Media Query Scoping
+
+Shared classes in media queries **MUST ALSO be scoped:**
+
+```css
+@media (min-width: 641px) {
+  .profile-page .cards-container {
+    width: calc(100% - var(--floating-sheet-space));
+  }
+  
+  .profile-page .horizontal-scroll {
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 140px), transparent 100%);
+  }
+}
+```
+
+#### Verification Checklist
+
+When editing page CSS files, verify:
+
+- [ ] All generic class names are scoped under page wrapper
+- [ ] Media query selectors are also scoped
+- [ ] Pseudo-selectors maintain scoping (e.g., `.profile-page .info-panel:hover`)
+- [ ] Nested selectors maintain scoping (e.g., `.profile-page .info-panel .panel-handle`)
+
+**This pattern prevents CSS collisions and ensures consistent styling across all pages.**

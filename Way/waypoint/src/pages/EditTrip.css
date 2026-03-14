@@ -36,8 +36,8 @@
 }
 
 .edit-info-card {
-  background: linear-gradient(135deg, rgba(0, 106, 255, 0.08) 0%, rgba(0, 106, 255, 0.02) 100%);
-  border: 1px solid rgba(0, 106, 255, 0.2);
+  background: linear-gradient(135deg, rgba(255, 140, 26, 0.08) 0%, rgba(255, 140, 26, 0.02) 100%);
+  border: 1px solid rgba(255, 140, 26, 0.2);
   border-radius: 16px;
   padding: 32px;
   display: flex;
@@ -48,7 +48,7 @@
 }
 
 .edit-icon {
-  color: #006aff;
+  color: #ff8c1a;
   opacity: 0.8;
 }
 
@@ -88,8 +88,8 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(0, 106, 255, 0.2);
-  color: #006aff;
+  background: rgba(255, 140, 26, 0.2);
+  color: #ff8c1a;
   display: flex;
   align-items: center;
   justify-content: center;
