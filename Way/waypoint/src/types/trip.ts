@@ -35,14 +35,34 @@ export interface TodoTask {
   category: string;
 }
 
+export interface Accommodation {
+  id: string;
+  name: string;
+  check_in: string;
+  check_out: string;
+  nights: number;
+  address?: string;
+  confirmation_code?: string;
+}
+
 export interface Trip {
   id: string;
+  owner_id?: string;
   title: string;
   destinations: string[];
-  startDate: string;
-  endDate: string;
+  // Supabase snake_case
+  start_date?: string;
+  end_date?: string;
+  // Legacy camelCase
+  startDate?: string;
+  endDate?: string;
   travelers: string[];
-  flights: FlightLeg[];
+  cover_image_url?: string;
+  created_at?: string;
+  updated_at?: string;
+  flights?: FlightLeg[];
+  itinerary_items?: ItineraryItem[];
   itinerary?: ItineraryItem[];
   todos?: TodoTask[];
+  accommodations?: Accommodation[];
 }

@@ -1,80 +1,52 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, FilePlus, ClipboardText, DownloadSimple } from '@phosphor-icons/react';
-import { IconButton, FileUpload, MarkdownPreview, Button } from '@/components/ui';
+import { useAuth, useTrips } from '@/hooks';
+import { generateMarkdownTemplate } from '@/lib/markdownParser';
+import {
+  buildAccountBackgroundImage,
+  getDisplayInitials,
+} from '@/lib/visuals';
+import plusCircleSvg from '@/icons/plus-circle-light.svg';
+import arrowLeftSvg from '@/icons/arrow-left-light.svg';
 import './NewTrip.css';
 
 export default function NewTrip() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<'upload' | 'paste' | 'preview'>('upload');
-  const [markdownContent, setMarkdownContent] = useState('');
-  const [fileName, setFileName] = useState('');
+  const { user } = useAuth();
+  const { createTripFromMarkdown } = useTrips();
+  const [creating, setCreating] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const handleFileUpload = (file: File) => {
-    setFileName(file.name);
+  const fallbackName =
+    String(user?.user_metadata?.display_name || user?.user_metadata?.full_name || '') ||
+    (user?.email ? user.email.split('@')[0] : 'Traveler');
+  const profileAvatarUrl = String(user?.user_metadata?.avatar_url || '');
+  const profileInitials = getDisplayInitials(fallbackName);
+
+  const handleFileUpload = async (file: File) => {
+    setCreating(true);
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = async (e) => {
       const content = e.target?.result as string;
-      setMarkdownContent(content);
-      setMode('preview');
+      try {
+        const trip = await createTripFromMarkdown(content);
+        if (trip) {
+          navigate(`/trips/${trip.id}`, { replace: true });
+        } else {
+          alert('Failed to create trip. Please check your markdown format.');
+          setCreating(false);
+        }
+      } catch (error) {
+        console.error('Error creating trip:', error);
+        alert('Failed to create trip. Please try again.');
+        setCreating(false);
+      }
     };
     reader.readAsText(file);
   };
 
-  const handlePaste = () => {
-    setMode('paste');
-  };
-
-  const handlePasteSubmit = () => {
-    if (markdownContent.trim()) {
-      setMode('preview');
-    }
-  };
-
   const handleDownloadTemplate = () => {
-    const template = [
-      '# Trip Itinerary',
-      '',
-      '## Overview',
-      '**Destination**: Tokyo, Osaka',
-      '**Dates**: 2026-04-01 to 2026-04-07',
-      '**Travelers**: You, Alice, Bob',
-      '',
-      '## TODO',
-      '### Connectivity',
-      '- [ ] Purchase eSIM or local SIM card',
-      '- [ ] Download offline maps',
-      '',
-      '### Gear',
-      '- [ ] Pack universal adapter',
-      '- [ ] Charge power bank',
-      '',
-      '## Current Bookings',
-      '### Flights',
-      '**EVA Air BR189**',
-      '- Departure: HKG 08:00 → NRT 13:30',
-      '- Date: 2026-04-01',
-      '',
-      '### Accommodations',
-      '**W Osaka**',
-      '- Check-in: 2026-04-03',
-      '- Check-out: 2026-04-07',
-      '- Nights: 4',
-      '',
-      '## Per Day Plan',
-      '### Day 1 (2026-04-01)',
-      '**08:00** - Depart Hong Kong',
-      '**13:30** - Arrive Tokyo Narita',
-      '**15:00** - Check-in at hotel',
-      '**18:00** - Dinner at Shibuya',
-      '',
-      '### Day 2 (2026-04-02)',
-      '**09:00** - Visit Senso-ji Temple',
-      '**12:00** - Lunch at Asakusa',
-      '**15:00** - Explore Akihabara',
-      '',
-    ].join('\n');
-
+    const template = generateMarkdownTemplate();
     const blob = new Blob([template], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -84,93 +56,74 @@ export default function NewTrip() {
     URL.revokeObjectURL(url);
   };
 
-  const handleCreateTrip = () => {
-    // TODO: Parse markdown and create trip in database
-    console.log('Creating trip from markdown:', markdownContent);
-    navigate('/trips');
-  };
-
   return (
     <main className="new-trip-page">
-      <header className="new-trip-header">
-        <IconButton variant="ghost" onClick={() => navigate('/trips')} ariaLabel="Go back">
-          <ArrowLeft size={20} />
-        </IconButton>
-        <h1 className="new-trip-title">New Trip</h1>
-        <div style={{ width: 40 }} />
-      </header>
+      {/* Background + gradient — same as Trips */}
+      <div className="nt-bg" style={{ backgroundImage: buildAccountBackgroundImage() }} />
+      <div className="nt-gradient" />
 
-      <div className="new-trip-content">
-        {mode === 'upload' && (
-          <div className="new-trip-upload-section">
-            <FileUpload
-              onFileSelect={handleFileUpload}
-              accept=".md,.markdown"
-              maxSizeMB={5}
+      {/* Content */}
+      <div className="nt-content">
+        {/* Header: back + NEW TRIP + avatar */}
+        <header className="nt-header">
+          <button className="nt-back" onClick={() => navigate('/trips')} aria-label="Back">
+            <img src={arrowLeftSvg} alt="" width={24} height={24} />
+          </button>
+          <h1 className="nt-title">NEW TRIP</h1>
+          <div
+            className={`nt-avatar${profileAvatarUrl ? ' has-image' : ''}`}
+            onClick={() => navigate('/profile')}
+            role="button"
+            aria-label="Profile"
+            style={profileAvatarUrl ? { backgroundImage: `url('${profileAvatarUrl}')` } : undefined}
+          />
+          {!profileAvatarUrl && <span className="nt-avatar-initials">{profileInitials}</span>}
+        </header>
+
+        {/* Upload card */}
+        <div className="nt-upload-card">
+          <h2 className="nt-upload-heading">
+            Upload Your Markdown (.md) File
+          </h2>
+
+          <div
+            className={`nt-drop-zone ${isDragging ? 'dragging' : ''} ${creating ? 'creating' : ''}`}
+            onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDragging(false);
+              const file = e.dataTransfer.files[0];
+              if (file) handleFileUpload(file);
+            }}
+          >
+            <img src={plusCircleSvg} alt="" className="nt-drop-icon" />
+            <input
+              type="file"
+              accept=".md,.markdown,text/markdown,text/plain"
+              className="nt-file-input"
+              disabled={creating}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) handleFileUpload(file);
+                e.target.value = '';
+              }}
             />
-            
-            <div className="new-trip-divider">
-              <span>or</span>
-            </div>
-
-            <div className="new-trip-actions">
-              <Button variant="secondary" onClick={handlePaste} fullWidth>
-                <ClipboardText size={18} weight="bold" />
-                Paste Markdown
-              </Button>
-              
-              <Button variant="ghost" onClick={handleDownloadTemplate} fullWidth>
-                <DownloadSimple size={18} weight="bold" />
-                Download Template
-              </Button>
-            </div>
+            {creating && <span className="nt-creating-text">Creating trip...</span>}
           </div>
-        )}
+        </div>
 
-        {mode === 'paste' && (
-          <div className="new-trip-paste-section">
-            <label className="paste-label">Paste your markdown content</label>
-            <textarea
-              className="paste-textarea"
-              value={markdownContent}
-              onChange={(e) => setMarkdownContent(e.target.value)}
-              placeholder="Paste your trip markdown here..."
-              rows={20}
-            />
-            <div className="paste-actions">
-              <Button variant="ghost" onClick={() => setMode('upload')}>
-                Cancel
-              </Button>
-              <Button variant="primary" onClick={handlePasteSubmit}>
-                Preview
-              </Button>
-            </div>
-          </div>
-        )}
+        {/* Divider */}
+        <div className="nt-divider" />
 
-        {mode === 'preview' && (
-          <div className="new-trip-preview-section">
-            <div className="preview-header">
-              <h2 className="preview-title">Preview</h2>
-              {fileName && <span className="preview-filename">{fileName}</span>}
-            </div>
-            
-            <div className="preview-content">
-              <MarkdownPreview content={markdownContent} />
-            </div>
-
-            <div className="preview-actions">
-              <Button variant="ghost" onClick={() => setMode('upload')}>
-                Cancel
-              </Button>
-              <Button variant="primary" onClick={handleCreateTrip}>
-                <FilePlus size={18} weight="bold" />
-                Create Trip
-              </Button>
-            </div>
-          </div>
-        )}
+        {/* Download template button */}
+        <button className="nt-template-btn" onClick={handleDownloadTemplate}>
+          Download Template (.md)
+        </button>
       </div>
+
+      {/* Bottom scroll edge */}
+      <div className="nt-scroll-edge" />
     </main>
   );
 }

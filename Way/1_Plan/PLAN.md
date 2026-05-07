@@ -20,13 +20,14 @@
 
 **Progress Tag:** `IMPROVED`
 
-**Status (2026-03-08 17:58 UTC+08): Significantly improved**
+**Status (2026-03-29 11:00 UTC+08): Substantially complete**
 - ✅ Core React + Vite app fully functional with TypeScript
 - ✅ React Router v6 routing structure implemented
 - ✅ Phosphor Icons integrated and in use
 - ✅ Build pipeline stable and tested (`npm run build`)
 - ✅ Component structure established (ui/, features/, pages/)
-- ⚠️ Still pending: Zustand store scaffolding, i18n setup, CI/CD workflow, formal folder restructuring
+- ✅ `src/styles/tokens.css`, `themes.css`, `animations.css` created
+- ⚠️ Still pending: Zustand store scaffolding, i18n setup, CI/CD workflow
 
 #### 1.1 Project Structure
 ```
@@ -100,9 +101,9 @@ waypoint/
 
 ### **Phase 2: Design System**
 
-**Progress Tag:** `ADVANCED`
+**Progress Tag:** `COMPLETE`
 
-**Status (2026-03-08 17:58 UTC+08): Advanced implementation**
+**Status (2026-04-19 14:20 UTC+08): Complete with recent visual polish**
 - ✅ Design tokens actively used (`var(--font-serif)`, semantic colors, spacing/radius patterns)
 - ✅ Consistent visual language across all pages (Trips, TripDetail, Daily, Todo)
 - ✅ Glass morphism effects, gradients, backdrop blur implemented
@@ -110,7 +111,10 @@ waypoint/
 - ✅ Unified padding system (40px top, 24px sides on desktop)
 - ✅ Smooth scroll fade effects using CSS mask-image (30px gradient)
 - ✅ Max-width constraints (640px for cards, 1400px for pages)
-- ⚠️ Still pending: Centralized `tokens.css`, `themes.css`, `animations.css` files for formal extraction
+- ✅ Centralized `tokens.css`, `themes.css`, `animations.css` created and populated
+- ✅ **Shared background system**: Landing page background baseline applied to trips, accounts, and all subpages (Trips, TripOverview, TripDetail, Itinerary, Todo, NewTrip, TripSettings, EditTrip, Profile)
+- ✅ **Avatar with initials fallback**: Profile and header avatars support uploaded images with serif initials fallback in glass-circle design
+- ✅ **Profile text styling**: Display name uses serif font with orange color (#FF9900)
 
 #### 2.1 Design Tokens (`src/styles/tokens.css`)
 Extract all CSS variables into a centralized token system:
@@ -205,13 +209,13 @@ Support light/dark themes + custom themes:
 
 **Progress Tag:** `COMPLETE`
 
-**Status (2026-03-13 23:00 UTC+08): Complete implementation**
-- ✅ **FlightCard** component with airline branding and multi-leg support
+**Status (2026-04-19 14:20 UTC+08): Complete implementation with UX improvements**
+- ✅ **FlightCard** component with airline branding and multi-leg support (compact layout, enlarged airplane icon)
 - ✅ **Footer** component integrated across all pages
 - ✅ Basic card structures (flight, accommodation, itinerary, todo)
 - ✅ Interactive checkboxes with visual states
 - ✅ Tab navigation system with active states
-- ✅ Date selector with active/following states (blue/white)
+- ✅ Date selector with active (orange) / displayed (darker orange) states, responsive multi-day display
 - ✅ **Button** - Primary, secondary, ghost variants
 - ✅ **IconButton** - Circular icon-only buttons
 - ✅ **Input** - Text input with label and error states
@@ -221,7 +225,13 @@ Support light/dark themes + custom themes:
 - ✅ **FileUpload** - Drag-and-drop file upload
 - ✅ **Card** - Base card component
 - ✅ **AirlineLogo** - Circular airline logos with brand colors
-- ⚠️ Note: Generic BottomSheet not created - Trips page has custom implementation
+- ✅ **ConfirmDialog** - Reusable confirmation modal
+- ✅ **DropdownMenu** - Context menu with icon items
+- ✅ **Accordion** - Collapsible content sections
+- ✅ **ItineraryItemModal** - Add/edit itinerary items
+- ✅ **Menu dismissal behavior**: True outside-click dismissal and Escape key dismissal for dots menus on TripOverview, TripDetail, Itinerary, and Todo pages using menu wrapper refs and event listeners
+- ✅ **Profile layout improvements**: Edit button moved to bottom action slot, duplicate back button removed, header back button navigates contextually (Edit → Profile → Account → /trips)
+- ⚠️ Note: Generic BottomSheet component exists but Trips page has custom implementation
 
 #### 3.1 Primitive UI Components
 - **`Button`**: Primary, secondary, ghost variants with loading states
@@ -267,13 +277,15 @@ Support light/dark themes + custom themes:
 
 **Progress Tag:** `PARTIAL`
 
-**Status (2026-03-08 03:17 UTC+08): Partially complete (CSS-first implementation)**
-- Implemented practical animation behavior for current pages using CSS transitions/keyframes:
-  - Hero image transition choreography
+**Status (2026-03-29 11:00 UTC+08): CSS-first implementation complete, Framer Motion not adopted**
+- ✅ Implemented practical animation behavior using CSS transitions/keyframes:
+  - Hero image transition choreography (Trips page auto-cycling backgrounds)
   - Content fade timing and sequence
-  - Bottom-sheet prompt/bounce interactions
+  - Bottom-sheet prompt/bounce interactions with pointer drag
   - Landing/Auth fade transitions
-- Framer Motion-specific migration is still pending.
+  - `src/styles/animations.css` with reusable utility classes (fadeIn, slideUp, slideDown, scaleIn, pulse, spin)
+- ❌ Framer Motion not installed or used. CSS animations sufficient for current needs.
+- ⚠️ Decision point: Adopt Framer Motion for page transitions and spring physics, or continue CSS-only?
 
 #### 4.1 Page Transitions
 ```typescript
@@ -331,7 +343,31 @@ public/locales/
 
 ### **Phase 6: Supabase Integration**
 
-**Progress Tag:** `NOT_STARTED`
+**Progress Tag:** `ADVANCED`
+
+**Status (2026-04-19 14:20 UTC+08): Complete implementation with media upload flows**
+- ✅ Supabase project created and configured
+- ✅ Database schema migrated with all tables
+- ✅ Row Level Security (RLS) policies applied
+- ✅ Storage buckets created (`trips`, `avatars`)
+- ✅ Auth configuration (email/password, OAuth providers)
+- ✅ Realtime subscriptions enabled
+- ✅ `supabase-js` client initialized in `src/lib/supabase.ts`
+- ✅ All CRUD operations implemented via `useTrips`, `useItinerary`, `useAuth` hooks
+- ✅ Flight, accommodation, and booking data persisted to Supabase
+- ✅ Trip metadata (destination, dates, notes) persisted
+- ✅ **Trip cover upload/remove flow**: Validated image type/size (JPEG/PNG, max 5MB), centered square crop before upload, stored in `trips` bucket, metadata persisted to `trips.cover_image_url`
+- ✅ **Profile avatar upload flow**: Validated image type/size, centered square crop, stored in `avatars` bucket with user-id path, metadata persisted to `profiles.avatar_url`
+- ✅ **Shared visual utilities**: `src/lib/visuals.ts` provides landing/trip background helpers, image validation, center cropping, and initials extraction
+- ✅ Role management (make/remove admin)
+- ✅ Trips page connected to database via useTrips hook
+- ✅ Authentication hooks: useAuth, useUserRole, useInvitationCodes
+- ✅ Data hooks: useTrips (with CRUD + createTripFromMarkdown), useItinerary (CRUD)
+- ✅ RLS policies fixed: separate SELECT/INSERT/UPDATE/DELETE policies with proper WITH CHECK for INSERT (migration 005)
+- ✅ Race condition in useUserRole fixed for proper admin access
+- ✅ Markdown parser date extraction bug fixed (was sending "Day 1 (2026-04-01)" instead of "2026-04-01")
+- ✅ Batch insertion for itinerary items (batches of 10) to avoid timeout
+- ⚠️ Missing hooks: useTodos (todo toggle is local-only, not persisted to Supabase), useComments, useTripShares, useVisitorSession, useMarkdownExport
 
 #### 6.1 Database Schema
 ```sql
@@ -1236,7 +1272,16 @@ function extractICAOFromFlightNumber(flightNumber: string): string | null {
 
 ### **Phase 7: State Management**
 
-**Progress Tag:** `NOT_STARTED`
+**Progress Tag:** `PARTIAL`
+
+**Status (2026-03-29 11:00 UTC+08): React hooks-based, Zustand not adopted**
+- ✅ Auth state managed via `useAuth` hook (Supabase auth listener)
+- ✅ Trip state managed via `useTrips` hook (fetches with relations, CRUD ops)
+- ✅ Itinerary state managed via `useItinerary` hook (CRUD ops)
+- ✅ `src/store/` directory exists but is empty - no Zustand stores created
+- ❌ Zustand not installed or used. All state managed via `useState`/`useEffect` hooks.
+- ⚠️ Decision point: Migrate to Zustand for optimistic updates and shared state, or continue hooks-only?
+- ⚠️ Todo toggles are local-only (not persisted to Supabase) - needs `useTodos` hook
 
 #### 7.1 Zustand Stores
 ```typescript
@@ -1258,21 +1303,24 @@ function extractICAOFromFlightNumber(flightNumber: string): string | null {
 
 **Progress Tag:** `ADVANCED`
 
-**Status (2026-03-13 23:00 UTC+08): Advanced implementation - all core pages complete**
-- ✅ **Landing**: Hero with CTA (existing)
-- ✅ **Login**: Email/password login form (existing)
-- ✅ **Signup**: Registration form with invitation code (existing)
-- ✅ **Trips**: Trip listing with cards, responsive layout, sophisticated bottom sheet
-- ✅ **TripDetail (Overview)**: Flight cards, accommodation cards, meta pills, responsive swimlanes
-- ✅ **Daily (Itinerary)**: Multi-day timeline view (up to 3 days side-by-side), date selector
-- ✅ **Todo**: Task groups with interactive checkboxes, progress bar, 3-column layout
-- ✅ **Profile**: User profile page (existing)
-- ✅ **NewTrip**: Markdown upload/paste/preview with template download
+**Status (2026-03-29 11:00 UTC+08): All pages exist, functional issues remain**
+- ✅ **Landing**: Hero with CTA
+- ✅ **Login**: Email/password login form
+- ✅ **Signup**: Registration form with invitation code
+- ✅ **Trips**: Trip listing with hero, cards, responsive bottom sheet, auto-import markdown flow
+- ✅ **TripDetail (Overview)**: Flight cards from DB, meta pills, responsive swimlanes
+- ✅ **Daily (Itinerary)**: Responsive multi-day timeline (3 desktop / 2 tablet / 1 phone), date selector with active/displayed pills, drag-to-reorder
+- ✅ **Todo**: Task groups with interactive checkboxes, progress bar
+- ✅ **Profile**: User profile page
+- ✅ **NewTrip**: Markdown upload/paste/preview with template download, auto-create on upload
 - ✅ **TripSettings**: Share management, visitor PIN, trip metadata
 - ✅ **EditTrip**: Download trip as markdown for editing
 - ✅ **VisitorPinEntry**: 4-digit PIN input with validation
-- ✅ **VisitorTripView**: Read-only trip view (overview + itinerary tabs)
-- ⚠️ Still pending: Admin pages (Dashboard, Invitations, Users)
+- ✅ **VisitorTripView**: Read-only trip view
+- ✅ **AdminDashboard**: Overview stats
+- ✅ **InvitationManagement**: Create/view/deactivate codes
+- ✅ **UserManagement**: View users, change roles
+- ⚠️ Functional issues: See QA findings below
 
 #### 8.1 Route Structure
 ```typescript
@@ -1353,17 +1401,18 @@ function extractICAOFromFlightNumber(flightNumber: string): string | null {
 
 **Progress Tag:** `ADVANCED`
 
-**Status (2026-03-08 17:58 UTC+08): Advanced responsive implementation**
+**Status (2026-03-29 11:00 UTC+08): Substantially complete**
 - ✅ Mobile-first approach implemented across all pages
-- ✅ Responsive breakpoints: mobile (<768px), tablet (768-1199px), desktop (1200px+)
-- ✅ Multi-column layouts: Daily (3 days side-by-side), Todo (3 columns)
-- ✅ Card constraints: max-width 640px for all cards (flight, accommodation, itinerary, todo)
+- ✅ Responsive breakpoints: phone (<640px), tablet (640-1023px), desktop (1024px+)
+- ✅ Daily page: 3 columns desktop, 2 columns tablet, 1 column phone with day headers
+- ✅ Trips page: desktop detection at 641px for floating bottom sheet panel
+- ✅ Card constraints: max-width 640px for all cards
 - ✅ Page max-width: 1400px on desktop with centered layout
 - ✅ Unified padding system: 24px mobile, 40px desktop
 - ✅ Smooth scroll fade effects: 30px gradient mask-image on all scrollable sections
 - ✅ Fixed headers with gradient backgrounds extending full width
 - ✅ Left-aligned headers and tabs on desktop
-- ⚠️ Still pending: Tablet-specific optimizations, touch gesture refinements
+- ⚠️ Breakpoint inconsistency: Trips page uses 641px, Daily uses 640px/1024px - should unify
 
 #### 9.1 Breakpoints
 ```css
@@ -1436,10 +1485,20 @@ Store Supabase credentials in GitHub Secrets, inject at build time.
 
 **Progress Tag:** `IN_PROGRESS`
 
-**Status (2026-03-08 03:17 UTC+08): Started (incremental)**
-- Improved interactive readability/contrast for floating sheet controls.
-- Reduced accidental text selection during Trips interactions.
-- Isolated style scopes to avoid unintended cross-component typography coupling.
+**Status (2026-03-29 11:00 UTC+08): Partially complete**
+- ✅ Improved interactive readability/contrast for floating sheet controls
+- ✅ Reduced accidental text selection during Trips interactions
+- ✅ Isolated style scopes to avoid unintended cross-component typography coupling (CSS scoping pattern enforced)
+- ✅ ConfirmDialog for destructive actions (delete trip)
+- ✅ Loading states on Trips, TripDetail, Daily, Todo pages
+- ✅ Empty states ("No plans for this day", "Trip not found")
+- ✅ Semantic HTML (`<main>`, `<article>`, `<nav>`, `<section>`, `<header>`)
+- ✅ ARIA labels on IconButtons
+- ❌ No error boundaries
+- ❌ No toast notifications
+- ❌ No loading skeletons (just text "Loading...")
+- ❌ No keyboard navigation for modals/sheets (escape to close)
+- ❌ No WCAG contrast audit
 
 #### 11.1 Error Handling
 - **Error boundaries**: Catch React errors, show fallback UI
@@ -1539,73 +1598,79 @@ Store Supabase credentials in GitHub Secrets, inject at build time.
 
 ## Next Steps
 
-**Updated recommendations based on current progress (2026-03-08 17:58 UTC+08):**
-
-### Immediate Priority (Next 1-2 sessions)
-1. **Formalize Design System (Phase 2 completion)**
-   - Create `src/styles/tokens.css` with centralized design tokens
-   - Create `src/styles/themes.css` for theme support
-   - Create `src/styles/animations.css` for reusable animations
-   - Refactor existing pages to use centralized tokens
-
-2. **Build Core Component Library (Phase 3)**
-   - Button, IconButton, Input, Badge components
-   - Card base component with variants
-   - MarkdownPreview component (for future MD features)
-
-### Short-term Priority (Next 2-4 weeks)
-3. **Supabase Integration (Phase 6)**
-   - Set up Supabase project and database schema
-   - Implement authentication (signup with invitation codes, login)
-   - Set up Row Level Security policies
-   - Create Supabase client and hooks
-
-4. **State Management (Phase 7)**
-   - Set up Zustand stores (auth, trips, UI)
-   - Migrate from sample data to Supabase queries
-   - Implement real-time subscriptions
-
-5. **Complete Page Matrix (Phase 8)**
-   - Landing, Login, Signup pages
-   - Visitor PIN access pages
-   - TripSettings, NewTrip, EditTrip pages
-   - Admin dashboard pages
-
-### Medium-term Priority (Next 1-2 months)
-6. **Markdown System (Phase 9)** - Upload/paste/parse/export with multi-city support
-7. **Commenting System (Phase 6.4)** - Real-time comments synced to MD
-8. **Framer Motion Integration (Phase 4)** - Page transitions and micro-interactions
-9. **i18n Setup (Phase 5)** - Translation files for en/ja/zh-TW
+**Updated recommendations based on QA review (2026-03-29 11:00 UTC+08):**
 
 ### Current Status Summary
-- **Overall Progress**: ~32% complete
+- **Overall Progress**: ~55% complete
 - **UI/UX Foundation**: Strong (responsive layouts, design consistency, smooth interactions)
-- **Backend Integration**: Not started (Supabase, Zustand, authentication)
-- **Feature Completeness**: 4 of 15+ pages functional, core features pending
+- **Backend Integration**: Functional (Supabase auth, trips, flights, itinerary items, todos all insert correctly)
+- **Feature Completeness**: 16 pages exist, core CRUD flow works end-to-end (import MD → view trip → itinerary → todo)
 - **CSS Architecture**: ✅ Fully scoped and collision-free
+- **Key Gap**: Data persistence for todo toggles, accommodation parsing, and several planned features (comments, sharing, visitor sessions) not yet wired up
 
-### Recent Session Progress (2026-03-15)
+### QA Findings (2026-03-29)
 
-**Completed:**
-1. ✅ **CSS Scoping Implementation** - Resolved all CSS class name collisions across pages
-   - Scoped shared classes (`.cards-container`, `.horizontal-scroll`, `.info-panel`, etc.) under page wrapper classes
-   - Applied to: Profile, AdminDashboard, UserManagement, InvitationManagement, Trips pages
-   - Fixed Admin Dashboard alignment issues caused by CSS leaking from other pages
+**Critical Bugs:**
+1. **Todo toggles not persisted** - `Todo.tsx` uses local `useState` for checkbox toggles. No `useTodos` hook exists. Toggling a todo checkbox resets on page refresh.
+2. **TripDetail accommodation is hardcoded** - `TripDetail.tsx:115-121` has a hardcoded "W Osaka" accommodation card. No accommodation data is parsed from markdown or fetched from Supabase. The `accommodations` table exists in the schema but is never populated.
+3. **TripDetail hero image hardcoded** - `tripBackgrounds` map at `TripDetail.tsx:110-113` only maps two hardcoded trip IDs to images. Dynamic trips from import get fallback images only.
 
-2. ✅ **Trips Page Desktop Layout Fix**
-   - Fixed breakpoint mismatch: JavaScript `>= 641px` now matches CSS `@media (min-width: 641px)`
-   - Scoped all `.bottom-sheet` desktop styles under `.trips-page`
-   - Bottom sheet now correctly transforms to floating panel on desktop
+**Functional Issues:**
+4. **Markdown parser doesn't parse accommodations** - The `parseMarkdown` function in `markdownParser.ts` doesn't extract accommodation/hotel data from the markdown. The "Current Bookings" section parsing is incomplete.
+5. **NewTrip page duplicates Trips import flow** - Both `Trips.tsx` (bottom sheet) and `NewTrip.tsx` have independent markdown upload + auto-create flows. The NewTrip page still has the full preview/paste flow which may confuse users about which path to use.
+6. **No `useTodos` hook** - Planned in the hooks list but never created. Todo operations (toggle, add, delete) need Supabase persistence.
+7. **Flight departure/arrival times stored as text** - The DB schema has `departure_time` and `arrival_time` as TEXT, but the PLAN.md schema shows TIMESTAMPTZ. The parser sends time strings like "08:00", not full timestamps. This works but the date context is lost.
+8. **Console.log debug statements still present** - `useTrips.ts:177-189` and `Trips.tsx:24` have console.log statements that should be removed for production.
 
-3. ✅ **AdminDashboard Header Collision Fix**
-   - Resolved `.admin-nav` class name collision between AdminNav component and AdminDashboard page header
-   - Renamed AdminDashboard header class to `.admin-header`
-   - Back button and title now align consistently with Profile page
+**UX Issues:**
+9. **"Add new item" button on Todo page uses `alert()`** - `Todo.tsx:159` shows `alert('Add new todo functionality - coming soon!')` - should either implement or hide.
+10. **No trip cover images from markdown** - Trips page hero and cards use a hardcoded array of 2 local images that cycle. No cover image is parsed or stored from markdown.
+11. **Breakpoint inconsistency** - Trips page uses `641px` for desktop detection, Daily page uses `640px`/`1024px`. Should unify around the tokens defined in `tokens.css`.
 
-4. ✅ **CSS Scoping Documentation**
-   - Created comprehensive CSS scoping pattern guide in PLAN.md
-   - Documented enforcement rules, examples, and verification checklist
-   - Established pattern for all future CSS development
+**Missing Planned Features (not yet started):**
+12. i18n (Phase 5) - not started
+13. Zustand state management (Phase 7) - not adopted, hooks-only approach
+14. Commenting system - not started
+15. Trip sharing / traveler assignment - UI exists but no real backend wiring
+16. Visitor session validation - PIN entry page exists but session management not implemented
+17. GitHub Pages deployment / CI/CD (Phase 10) - not started
+18. Error boundaries, toast notifications, loading skeletons (Phase 11) - not started
+
+### Immediate Priority (Next 1-2 sessions)
+1. **Create `useTodos` hook** - Persist todo toggles to Supabase. This is the most visible broken feature.
+2. **Parse accommodations from markdown** - Extract hotel/accommodation data from the "Current Bookings" section and populate the `accommodations` table.
+3. **Wire TripDetail to real accommodation data** - Replace hardcoded "W Osaka" card with data from Supabase.
+4. **Clean up debug console.logs** - Remove development logging from `useTrips.ts` and `Trips.tsx`.
+
+### Short-term Priority (Next 2-4 sessions)
+5. **Dynamic trip cover images** - Parse or auto-assign cover images for trips.
+6. **Unify breakpoints** - Standardize all responsive breakpoints to match `tokens.css` values.
+7. **Implement "Add new item" on Todo page** - Create a todo add modal instead of alert().
+8. **Remove or clarify duplicate import flows** - Decide between Trips bottom sheet vs NewTrip page for markdown import.
+
+### Medium-term Priority (Next 1-2 months)
+9. **Commenting system** - Real-time comments on itinerary items
+10. **Trip sharing** - Traveler assignment, shared trip access
+11. **Visitor session management** - PIN validation, session tokens, expiry
+12. **Error boundaries + toast notifications** - Production-grade error handling
+13. **i18n** - Translation files for en/ja/zh-TW
+14. **Deployment** - GitHub Pages CI/CD pipeline
+
+### Previous Session Progress
+
+**Session 2026-03-18:**
+- ✅ Fixed markdown parser date extraction bug (was sending "Day 1 (2026-04-01)" instead of "2026-04-01")
+- ✅ Fixed RLS INSERT policies (migration 005 - separate policies with WITH CHECK)
+- ✅ Implemented responsive Daily page (3 columns desktop, 2 tablet, 1 phone)
+- ✅ Added "displayed" date pill styling (darker orange for visible adjacent dates)
+- ✅ Added day column headers for multi-day view
+- ✅ Compact FlightCard layout with enlarged airplane icon
+
+**Session 2026-03-15:**
+- ✅ CSS scoping pattern enforced across all pages
+- ✅ Trips page desktop layout fix (breakpoint mismatch)
+- ✅ AdminDashboard header collision fix
+- ✅ Auto-import markdown flow on Trips page (drop file → create trip → redirect)
 
 ---
 

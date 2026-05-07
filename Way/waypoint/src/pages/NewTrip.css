@@ -1,160 +1,263 @@
+/* ═══════════════════════════════════════════
+   New Trip Page — Matches Figma: 402 × 874
+   Glassmorphic upload card with drop zone
+   ═══════════════════════════════════════════ */
+
 .new-trip-page {
+  position: relative;
   min-height: 100vh;
-  background: #0f0f0f;
-  color: #f5f5f7;
-  display: flex;
-  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.new-trip-header {
+/* Layer 1: Background image — full bleed */
+.nt-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* Layer 2: Dark gradient overlay */
+.nt-gradient {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    360deg,
+    rgba(60, 60, 68, 0) 38.46%,
+    rgba(15, 15, 15, 0.6) 68.75%,
+    rgba(15, 15, 15, 0.6) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Content layer */
+.nt-content {
+  position: relative;
+  z-index: 2;
+  padding: 89px 26px 120px;
+  max-width: 402px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Header: back + NEW TRIP + avatar ── */
+.nt-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 40px 24px 20px;
-  position: sticky;
-  top: 0;
-  background: #0f0f0f;
-  z-index: 10;
-}
-
-.new-trip-title {
-  font-family: var(--font-serif);
-  font-size: 24px;
-  margin: 0;
-  font-weight: 400;
-}
-
-.new-trip-content {
-  flex: 1;
-  padding: 24px;
-  max-width: 800px;
-  margin: 0 auto;
   width: 100%;
+  margin-bottom: 60px;
 }
 
-.new-trip-upload-section {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.new-trip-divider {
+.nt-back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
   display: flex;
   align-items: center;
-  gap: 16px;
-  color: #8e8e93;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  justify-content: center;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
 }
 
-.new-trip-divider::before,
-.new-trip-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.08);
+.nt-back:hover {
+  opacity: 1;
 }
 
-.new-trip-actions {
+.nt-title {
+  font-family: 'SF Pro', -apple-system, BlinkMacSystemFont, var(--font-sans);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38px;
+  color: #F5F5F7;
+  margin: 0;
+  text-align: center;
+}
+
+.nt-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(245, 245, 247, 0.2);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.nt-avatar:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.nt-avatar.has-image {
+  background-size: cover;
+  background-position: center;
+}
+
+.nt-avatar-initials {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', var(--font-serif);
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* ── Upload card: 349 × 325, glassmorphic ── */
+.nt-upload-card {
+  width: 100%;
+  max-width: 349px;
+  background: rgba(245, 245, 247, 0.2);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  border-radius: 20px;
+  padding: 25px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.new-trip-paste-section {
-  display: flex;
-  flex-direction: column;
   gap: 16px;
 }
 
-.paste-label {
+.nt-upload-heading {
+  font-family: 'DM Serif Display', var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #F5F5F7;
+  margin: 0;
+}
+
+/* ── Drop zone: dashed border ── */
+.nt-drop-zone {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  border: 3px dashed #F5F5F7;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nt-drop-zone:hover,
+.nt-drop-zone.dragging {
+  background: rgba(245, 245, 247, 0.1);
+  border-color: #FFFFFF;
+}
+
+.nt-drop-zone.creating {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.nt-drop-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.nt-file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nt-creating-text {
+  font-family: 'Avenir Next', var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  color: #f5f5f7;
+  color: #F5F5F7;
+  margin-top: 8px;
 }
 
-.paste-textarea {
-  width: 100%;
-  min-height: 400px;
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  color: #f5f5f7;
-  font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
-  font-size: 13px;
-  line-height: 1.6;
-  resize: vertical;
+/* ── Divider line ── */
+.nt-divider {
+  width: calc(100% - 14px);
+  max-width: 336px;
+  height: 0;
+  border-top: 1px solid #F5F5F7;
+  margin: 40px 0 30px;
 }
 
-.paste-textarea::placeholder {
-  color: #8e8e93;
-}
-
-.paste-textarea:focus {
-  outline: none;
-  border-color: #ff8c1a;
-}
-
-.paste-actions {
-  display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-}
-
-.new-trip-preview-section {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.preview-header {
+/* ── Download template button: blue glass pill ── */
+.nt-template-btn {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.preview-title {
-  font-size: 18px;
+  justify-content: center;
+  padding: 16px 32px;
+  background: rgba(0, 134, 255, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 9999px;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
   font-weight: 600;
-  margin: 0;
+  line-height: 19px;
+  color: #F5F5F7;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-.preview-filename {
-  font-size: 13px;
-  color: #8e8e93;
+.nt-template-btn:hover {
+  background: rgba(0, 134, 255, 0.65);
 }
 
-.preview-content {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 24px;
-  max-height: 600px;
-  overflow-y: auto;
+.nt-template-btn:active {
+  background: rgba(0, 134, 255, 0.8);
 }
 
-.preview-actions {
-  display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+/* ── Bottom scroll edge effect ── */
+.nt-scroll-edge {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 86px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 3;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+/* ── Responsive ── */
+@media (min-width: 440px) {
+  .nt-content {
+    max-width: 520px;
+  }
 }
 
 @media (min-width: 768px) {
-  .new-trip-header {
-    padding: 40px 40px 20px;
-  }
-
-  .new-trip-content {
-    padding: 40px;
-  }
-
-  .new-trip-actions {
-    flex-direction: row;
+  .nt-content {
+    max-width: 600px;
+    padding-top: 100px;
   }
 }

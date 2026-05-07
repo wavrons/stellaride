@@ -2,27 +2,28 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck, User, Trash, X } from '@phosphor-icons/react';
 import { IconButton, Footer } from '@/components/ui';
+import { supabase } from '@/lib/supabase';
+import { useAuth } from '@/hooks';
 import './UserManagement.css';
 
 interface UserData {
   id: string;
   email: string;
-  displayName: string;
+  display_name: string | null;
   role: 'admin' | 'user';
-  invitationCode: string;
-  tripCount: number;
-  createdAt: string;
-  lastActive: string;
-  isActive: boolean;
-  profileImage?: string;
+  invitation_code: string | null;
+  created_at: string;
 }
 
 export default function UserManagement() {
   const navigate = useNavigate();
+  const { user: currentUser } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedUser, setSelectedUser] = useState<UserData | null>(null);
   const [showPanel, setShowPanel] = useState(false);
   const [filterRole, setFilterRole] = useState<'all' | 'users' | 'admins'>('all');
+  const [users, setUsers] = useState<UserData[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const filter = searchParams.get('filter') as 'all' | 'users' | 'admins' | null;
@@ -31,56 +32,22 @@ export default function UserManagement() {
     }
   }, [searchParams]);
 
-  const [users] = useState<UserData[]>([
-    {
-      id: '1',
-      email: 'admin@waypoint.app',
-      displayName: 'Admin User',
-      role: 'admin',
-      invitationCode: 'ADMIN_INIT',
-      tripCount: 0,
-      createdAt: '2026-01-01',
-      lastActive: '2 hours ago',
-      isActive: true,
-      profileImage: '/waypoint/profile-1.jpg',
-    },
-    {
-      id: '2',
-      email: 'alice@example.com',
-      displayName: 'Alice Chen',
-      role: 'user',
-      invitationCode: 'WELCOME2026',
-      tripCount: 5,
-      createdAt: '2026-02-15',
-      lastActive: '1 day ago',
-      isActive: true,
-      profileImage: '/waypoint/profile-2.jpg',
-    },
-    {
-      id: '3',
-      email: 'bob@example.com',
-      displayName: 'Bob Smith',
-      role: 'user',
-      invitationCode: 'WELCOME2026',
-      tripCount: 3,
-      createdAt: '2026-03-01',
-      lastActive: '3 days ago',
-      isActive: true,
-      profileImage: '/waypoint/profile-3.jpg',
-    },
-    {
-      id: '4',
-      email: 'charlie@example.com',
-      displayName: 'Charlie Davis',
-      role: 'user',
-      invitationCode: 'BETA_ACCESS',
-      tripCount: 1,
-      createdAt: '2026-03-10',
-      lastActive: '1 week ago',
-      isActive: false,
-      profileImage: '/waypoint/profile-4.jpg',
-    },
-  ]);
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  const fetchUsers = async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('user_profiles')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && data) {
+      setUsers(data);
+    }
+    setLoading(false);
+  };
 
   const handleCardClick = (user: UserData) => {
     setSelectedUser(user);
@@ -104,16 +71,27 @@ export default function UserManagement() {
     return true;
   });
 
-  const handleRoleChange = (userId: string, newRole: 'admin' | 'user') => {
-    console.log('Changing role:', userId, newRole);
+  const handleRoleChange = async (userId: string, newRole: 'admin' | 'user') => {
+    const { error } = await supabase
+      .from('user_profiles')
+      .update({ role: newRole })
+      .eq('id', userId);
+
+    if (!error) {
+      await fetchUsers();
+      if (selectedUser?.id === userId) {
+        setSelectedUser({ ...selectedUser, role: newRole });
+      }
+    }
   };
 
-  const handleDeactivate = (userId: string) => {
+  const handleDeactivate = async (userId: string) => {
     console.log('Deactivating user:', userId);
+    // TODO: Implement user deactivation
   };
 
   const heroStyle = {
-    backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(/waypoint/admin-users-bg.jpg)`,
+    backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(/admin-users-bg.jpg)`,
     backgroundSize: 'cover',
     backgroundPosition: '50% 50%',
   } as React.CSSProperties;
@@ -153,22 +131,21 @@ export default function UserManagement() {
             </div>
 
             <div className="horizontal-scroll">
-              {filteredUsers.map((user) => (
+              {loading ? (
+                <div className="user-card">Loading...</div>
+              ) : filteredUsers.map((user) => (
                 <article
                   key={user.id}
-                  className={`user-card ${!user.isActive ? 'inactive' : ''}`}
+                  className="user-card"
                   onClick={() => handleCardClick(user)}
                 >
-                  {user.profileImage && (
-                    <div className="card-profile-image" style={{ backgroundImage: `url(${user.profileImage})` }} />
-                  )}
                   <div className="card-status">
                     <span className={`badge badge-${user.role === 'admin' ? 'primary' : 'default'} badge-md`}>
                       {user.role === 'admin' ? 'Admin' : 'User'}
                     </span>
                   </div>
                   <div className="card-content">
-                    <div className="card-user-name">{user.displayName}</div>
+                    <div className="card-user-name">{user.display_name || 'User'}</div>
                     <div className="card-user-email">{user.email}</div>
                   </div>
                 </article>
@@ -191,7 +168,7 @@ export default function UserManagement() {
                 <div className="panel-content-detail">
                   <div className="detail-group">
                     <div className="detail-label">Name</div>
-                    <div className="detail-value">{selectedUser.displayName}</div>
+                    <div className="detail-value">{selectedUser.display_name || 'Not set'}</div>
                   </div>
 
                   <div className="detail-group">
@@ -210,31 +187,12 @@ export default function UserManagement() {
 
                   <div className="detail-group">
                     <div className="detail-label">Invitation Code</div>
-                    <div className="detail-value">{selectedUser.invitationCode}</div>
-                  </div>
-
-                  <div className="detail-group">
-                    <div className="detail-label">Trip Count</div>
-                    <div className="detail-value">{selectedUser.tripCount} trips</div>
+                    <div className="detail-value">{selectedUser.invitation_code || 'N/A'}</div>
                   </div>
 
                   <div className="detail-group">
                     <div className="detail-label">Joined</div>
-                    <div className="detail-value">{new Date(selectedUser.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
-                  </div>
-
-                  <div className="detail-group">
-                    <div className="detail-label">Last Active</div>
-                    <div className="detail-value">{selectedUser.lastActive}</div>
-                  </div>
-
-                  <div className="detail-group">
-                    <div className="detail-label">Status</div>
-                    <div className="detail-value">
-                      <span className={`badge badge-${selectedUser.isActive ? 'success' : 'error'} badge-md`}>
-                        {selectedUser.isActive ? 'Active' : 'Inactive'}
-                      </span>
-                    </div>
+                    <div className="detail-value">{new Date(selectedUser.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
                   </div>
 
                   <div className="user-actions">
@@ -247,7 +205,7 @@ export default function UserManagement() {
                         Make Admin
                       </button>
                     )}
-                    {selectedUser.role === 'admin' && selectedUser.id !== '1' && (
+                    {selectedUser.role === 'admin' && selectedUser.id !== currentUser?.id && (
                       <button
                         className="action-button secondary"
                         onClick={() => handleRoleChange(selectedUser.id, 'user')}
@@ -256,7 +214,7 @@ export default function UserManagement() {
                         Remove Admin
                       </button>
                     )}
-                    {selectedUser.isActive && selectedUser.id !== '1' && (
+                    {selectedUser.id !== currentUser?.id && (
                       <button
                         className="action-button danger"
                         onClick={() => handleDeactivate(selectedUser.id)}

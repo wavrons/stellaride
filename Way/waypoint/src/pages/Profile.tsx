@@ -1,236 +1,416 @@
-import { useState } from 'react';
-import { ArrowLeft, SignOut, XCircle, CaretRight, X, ArrowUpRight } from '@phosphor-icons/react';
+import { useEffect, useMemo, useState } from 'react';
+import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { clearLocalSession } from '@/lib/localAuth';
-import { IconButton, Footer } from '@/components/ui';
+import { useAuth, useTrips, useUserRole } from '@/hooks';
+import { supabase } from '@/lib/supabase';
+import {
+  AVATAR_MAX_BYTES,
+  buildAccountBackgroundImage,
+  createCenteredSquareBlob,
+  SUPPORTED_IMAGE_TYPES,
+} from '@/lib/visuals';
+import arrowLeftSvg from '@/icons/arrow-left-light.svg';
 import './Profile.css';
 
-type CardType = 'profile' | 'admin' | 'language' | 'danger' | null;
+type ProfileView = 'account' | 'profile' | 'edit';
+type CardKey = 'profile' | 'admin' | 'settings' | 'language' | 'logout' | 'deactivate';
 
-type WatermarkPosition = {
-  x: number;
-  y: number;
-  rotation: number;
-};
+interface UserProfile {
+  display_name: string | null;
+  email: string;
+}
 
-type WatermarkPositions = {
-  english: WatermarkPosition;
-  japanese: WatermarkPosition;
-  chinese: WatermarkPosition;
-};
-
-const WATERMARK_POSITIONS: WatermarkPositions = {
-  english: { x: -20, y: 5, rotation: -12 },
-  japanese: { x: 83, y: 6, rotation: -30 },
-  chinese: { x: 104, y: 8, rotation: -30 },
-};
+function getSingleInitial(name: string): string {
+  const cleaned = name.trim();
+  if (!cleaned) return '?';
+  return cleaned[0].toUpperCase();
+}
 
 export default function Profile() {
   const navigate = useNavigate();
-  const [selectedCard, setSelectedCard] = useState<CardType>('profile');
-  const [showPanel, setShowPanel] = useState(true);
-  
-  // TODO: Get actual user role from auth context
-  const userRole = 'admin'; // Mock for now
+  const { user, signOut } = useAuth();
+  const { trips } = useTrips();
+  const { role } = useUserRole();
+  const [view, setView] = useState<ProfileView>('account');
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [displayName, setDisplayName] = useState('');
+  const [email, setEmail] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  const handleCardClick = (cardType: CardType) => {
-    if (cardType === 'admin') {
+  const fallbackName = useMemo(() => {
+    if (userProfile?.display_name?.trim()) return userProfile.display_name.trim();
+    if (user?.user_metadata?.full_name) return String(user.user_metadata.full_name);
+    if (user?.email) return user.email.split('@')[0] || 'Traveler';
+    return 'Traveler';
+  }, [userProfile?.display_name, user?.user_metadata, user?.email]);
+
+  const greetingName = useMemo(() => {
+    if (displayName.trim()) return displayName.trim();
+    return fallbackName;
+  }, [displayName, fallbackName]);
+
+  const profileInitials = useMemo(() => getSingleInitial(displayName || fallbackName), [displayName, fallbackName]);
+
+  const primaryTripId = trips[0]?.id;
+
+  useEffect(() => {
+    if (!user) return;
+
+    const fetchProfile = async () => {
+      const { data, error } = await supabase
+        .from('user_profiles')
+        .select('display_name, email')
+        .eq('id', user.id)
+        .single();
+
+      if (!error && data) {
+        setUserProfile(data);
+        setEmail(data.email || user.email || '');
+        setDisplayName(data.display_name || fallbackName);
+      } else {
+        setEmail(user.email || '');
+        setDisplayName(fallbackName);
+      }
+    };
+
+    fetchProfile();
+  }, [user, fallbackName]);
+
+  useEffect(() => {
+    setAvatarUrl(String(user?.user_metadata?.avatar_url || ''));
+  }, [user?.user_metadata?.avatar_url]);
+
+  useEffect(() => {
+    return () => {
+      if (avatarPreview?.startsWith('blob:')) {
+        URL.revokeObjectURL(avatarPreview);
+      }
+    };
+  }, [avatarPreview]);
+
+  const handleAvatarSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+
+    if (!file) {
+      return;
+    }
+
+    if (!SUPPORTED_IMAGE_TYPES.includes(file.type)) {
+      window.alert('Please upload a JPG, PNG, or WEBP image.');
+      return;
+    }
+
+    if (file.size > AVATAR_MAX_BYTES) {
+      window.alert('Image is too large. Max file size is 5MB.');
+      return;
+    }
+
+    if (avatarPreview?.startsWith('blob:')) {
+      URL.revokeObjectURL(avatarPreview);
+    }
+
+    setAvatarFile(file);
+    setAvatarPreview(URL.createObjectURL(file));
+  };
+
+  const accountCards = useMemo(() => {
+    const cards: Array<{ key: CardKey; tag?: string; title: string; smallTitle?: boolean; danger?: boolean }> = [
+      { key: 'profile', title: 'Profile', smallTitle: true },
+      role === 'admin'
+        ? { key: 'admin', tag: 'ADMIN', title: 'Manage Users' }
+        : { key: 'settings', tag: 'TRIP SETTINGS', title: 'Sharing & Settings' },
+      { key: 'language', title: 'Language' },
+      { key: 'logout', tag: 'DANGER ZONE', title: 'Logout', danger: true },
+      { key: 'deactivate', tag: 'DANGER ZONE', title: 'Deactivate Account', danger: true },
+    ];
+    return cards;
+  }, [role]);
+
+  const handleCardClick = async (card: CardKey) => {
+    if (card === 'profile') {
+      setView('profile');
+      return;
+    }
+
+    if (card === 'admin') {
       navigate('/admin/dashboard');
       return;
     }
-    setSelectedCard(cardType);
-    setShowPanel(true);
-  };
 
-  const handleClosePanel = () => {
-    // Don't allow closing if profile is selected
-    if (selectedCard === 'profile') return;
-    setShowPanel(false);
-    setSelectedCard(null);
-  };
-
-  const profileCards = [
-    { 
-      type: 'profile' as CardType,
-      label: 'USER PROFILE', 
-      value: 'Elena Rostova', 
-      subtitle: 'elena.rostova@example.com',
-      bgImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop',
-    },
-    ...(userRole === 'admin' ? [{ 
-      type: 'admin' as CardType,
-      label: 'ADMIN DASHBOARD', 
-      value: 'Manage', 
-      subtitle: 'Users & Settings',
-      bgImage: '/waypoint/admin-users-bg.jpg',
-    }] : []),
-    { 
-      type: 'language' as CardType,
-      label: 'LANGUAGE', 
-      value: 'English', 
-      subtitle: 'Change Language',
-      bgImage: '/waypoint/admin-invitations-bg.jpg',
-    },
-    { 
-      type: 'danger' as CardType,
-      label: 'DANGER ZONE', 
-      value: 'Danger Zone', 
-      subtitle: 'Account Settings',
-      bgImage: '/waypoint/admin-admins-bg.jpg',
-      isDanger: true,
-    },
-  ];
-
-  const getPanelTitle = () => {
-    switch (selectedCard) {
-      case 'profile': return 'Personal Information';
-      case 'language': return 'Language';
-      case 'danger': return 'Danger Zone';
-      default: return 'Profile';
+    if (card === 'settings') {
+      if (primaryTripId) navigate(`/trips/${primaryTripId}/settings`);
+      else navigate('/trips');
+      return;
     }
+
+    if (card === 'language') {
+      window.alert('Language settings are coming soon.');
+      return;
+    }
+
+    if (card === 'logout') {
+      await signOut();
+      navigate('/login');
+      return;
+    }
+
+    window.alert('Please contact support to deactivate this account.');
   };
 
-  const heroStyle = {
-    backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(/waypoint/profile-bg.png)`,
-    backgroundSize: 'cover',
-    backgroundPosition: '50% 50%',
-  } as React.CSSProperties;
+  const handleHeaderBack = () => {
+    if (view === 'edit') {
+      setView('profile');
+      return;
+    }
+
+    if (view === 'profile') {
+      setView('account');
+      return;
+    }
+
+    navigate('/trips');
+  };
+
+  const handleSave = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!user || saving) return;
+
+    if ((currentPassword || newPassword || confirmPassword) && newPassword !== confirmPassword) {
+      window.alert('New password and confirmation do not match.');
+      return;
+    }
+
+    setSaving(true);
+    const nextDisplayName = displayName.trim() || 'Traveler';
+    let nextAvatarUrl = avatarUrl;
+
+    if (avatarFile) {
+      try {
+        const processedBlob = await createCenteredSquareBlob(avatarFile, 800, 0.9);
+        const filePath = `profile-avatars/${user.id}-${Date.now()}.jpg`;
+
+        const { error: uploadError } = await supabase.storage
+          .from('trip-images')
+          .upload(filePath, processedBlob, {
+            contentType: 'image/jpeg',
+            upsert: true,
+          });
+
+        if (uploadError) {
+          throw uploadError;
+        }
+
+        const {
+          data: { publicUrl },
+        } = supabase.storage.from('trip-images').getPublicUrl(filePath);
+
+        nextAvatarUrl = publicUrl;
+      } catch (error) {
+        console.error('Avatar upload failed:', error);
+        setSaving(false);
+        window.alert('Unable to upload profile image right now. Please try again.');
+        return;
+      }
+    }
+
+    const { error: profileError } = await supabase
+      .from('user_profiles')
+      .update({ display_name: nextDisplayName })
+      .eq('id', user.id);
+
+    if (profileError) {
+      setSaving(false);
+      window.alert('Unable to save profile right now.');
+      return;
+    }
+
+    if (newPassword) {
+      const { error: passwordError } = await supabase.auth.updateUser({ password: newPassword });
+      if (passwordError) {
+        setSaving(false);
+        window.alert('Profile updated, but password update failed.');
+        return;
+      }
+    }
+
+    const { error: metadataError } = await supabase.auth.updateUser({
+      data: {
+        display_name: nextDisplayName,
+        avatar_url: nextAvatarUrl || null,
+      },
+    });
+
+    if (metadataError) {
+      setSaving(false);
+      window.alert('Profile updated, but account photo sync failed.');
+      return;
+    }
+
+    setUserProfile((prev) => ({
+      display_name: nextDisplayName,
+      email: prev?.email || email || user.email || '',
+    }));
+    setAvatarUrl(nextAvatarUrl);
+    setAvatarFile(null);
+    if (avatarPreview?.startsWith('blob:')) {
+      URL.revokeObjectURL(avatarPreview);
+    }
+    setAvatarPreview(null);
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmPassword('');
+    setSaving(false);
+    setView('profile');
+  };
+
+  const displayAvatarUrl = avatarPreview || avatarUrl;
 
   return (
-    <main className="profile-page">
-      <section className="profile-hero" style={heroStyle}>
-        <nav className="profile-nav">
-          <IconButton variant="ghost" onClick={() => navigate('/trips')} ariaLabel="Go back">
-            <ArrowLeft size={20} />
-          </IconButton>
-          <h1 className="profile-title">Profile</h1>
-          <div style={{ width: '40px' }} />
-        </nav>
+    <main className="pf-page">
+      <div
+        className="pf-bg"
+        style={{
+          backgroundImage: buildAccountBackgroundImage(),
+        }}
+      />
+      <div className="pf-gradient" />
 
-        <div className="cards-container">
-          <div className="horizontal-scroll">
-            {profileCards.map((card) => (
-              <article
-                key={card.type}
-                className={`profile-card ${card.isDanger ? 'danger-card' : ''}`}
-                onClick={() => handleCardClick(card.type)}
-                style={{
-                  backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(${card.bgImage})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: '50% 50%',
-                }}
+      <section className="pf-content">
+        <header className="pf-header">
+          <button className="pf-back" onClick={handleHeaderBack} aria-label="Go back">
+            <img src={arrowLeftSvg} alt="" width={35} height={35} />
+          </button>
+          <h1 className="pf-title">
+            {view === 'account'
+              ? (<>Hello <span className="pf-title-name">{greetingName},</span></>)
+              : 'Profile'}
+          </h1>
+        </header>
+
+        {view === 'account' && (
+          <div className="pf-grid">
+            {accountCards.map((card) => (
+              <button
+                type="button"
+                key={card.key}
+                className={`pf-grid-card${card.danger ? ' danger' : ''}`}
+                onClick={() => void handleCardClick(card.key)}
               >
-                {card.type === 'admin' && (
-                  <ArrowUpRight size={24} weight="bold" className="card-route-arrow" />
-                )}
-                <div className="card-value">{card.value}</div>
-                <div className="card-subtitle">{card.subtitle}</div>
-              </article>
+                {card.tag && <span className="pf-card-tag">{card.tag}</span>}
+                <span className={`pf-card-title${card.smallTitle ? ' small' : ''}`}>{card.title}</span>
+              </button>
             ))}
           </div>
-        </div>
+        )}
 
-        <section className={`info-panel ${showPanel ? 'open' : ''}`}>
-          <div className="panel-handle" />
-          {selectedCard && (
-            <button className="panel-close" onClick={handleClosePanel} aria-label="Close">
-              <X size={20} weight="bold" />
-            </button>
-          )}
-          <h2 className="panel-title">{getPanelTitle()}</h2>
-          <div className="panel-content">
-            {selectedCard === 'profile' ? (
-              <div className="panel-content-detail">
-                <div className="detail-group">
-                  <div className="detail-label">Display Name</div>
-                  <div className="detail-value setting-row" onClick={() => console.log('Edit display name')}>Elena Rostova <CaretRight size={16} className="caret-icon" /></div>
-                </div>
-                <div className="detail-group">
-                  <div className="detail-label">Email Address</div>
-                  <div className="detail-value setting-row" onClick={() => console.log('Edit email')}>elena.r***@example.com <CaretRight size={16} className="caret-icon" /></div>
-                </div>
-                <div className="detail-group">
-                  <div className="detail-label">Password</div>
-                  <div className="detail-value setting-row" onClick={() => console.log('Edit password')}>•••••••• <CaretRight size={16} className="caret-icon" /></div>
-                </div>
+        {view === 'profile' && (
+          <>
+            <div className="pf-panel pf-panel-view">
+              <div
+                className={`pf-avatar${displayAvatarUrl ? ' has-image' : ' is-fallback'}`}
+                style={displayAvatarUrl ? { backgroundImage: `url('${displayAvatarUrl}')` } : undefined}
+              >
+                {!displayAvatarUrl && <span className="pf-avatar-initials">{profileInitials}</span>}
               </div>
-            ) : selectedCard === 'language' ? (
-              <div className="panel-content-detail">
-                <div className="language-options-vertical">
-                  <button className="language-option active">
-                    English
-                    <span
-                      className="watermark-draggable watermark-hover-only"
-                      style={{
-                        position: 'absolute',
-                        left: `${WATERMARK_POSITIONS.english.x}px`,
-                        top: `${WATERMARK_POSITIONS.english.y}px`,
-                        transform: `rotate(${WATERMARK_POSITIONS.english.rotation}deg)`,
-                      }}
-                    >
-                      Good <br /> Morning
-                    </span>
-                  </button>
-                  <div className="language-options-bottom">
-                    <button className="language-option">
-                      日本語
-                      <div className="watermark-overlay">
-                        <span
-                          className="watermark-draggable watermark-vertical watermark-hover-only"
-                          style={{
-                            position: 'absolute',
-                            left: `${WATERMARK_POSITIONS.japanese.x}px`,
-                            top: `${WATERMARK_POSITIONS.japanese.y}px`,
-                            transform: `rotate(${WATERMARK_POSITIONS.japanese.rotation}deg)`,
-                          }}
-                        >
-                          おはよう
-                        </span>
-                      </div>
-                    </button>
-                    <button className="language-option">
-                      中文繁體
-                      <div className="watermark-overlay">
-                        <span
-                          className="watermark-draggable watermark-vertical watermark-hover-only"
-                          style={{
-                            position: 'absolute',
-                            left: `${WATERMARK_POSITIONS.chinese.x}px`,
-                            top: `${WATERMARK_POSITIONS.chinese.y}px`,
-                            transform: `rotate(${WATERMARK_POSITIONS.chinese.rotation}deg)`,
-                          }}
-                        >
-                          早安
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-                </div>
+              <h2 className="pf-display-name">{displayName || fallbackName}</h2>
+              <span className="pf-verified-badge">Verified</span>
+              <div className="pf-field-block pf-field-email">
+                <span className="pf-info-label">Email</span>
+                <span className="pf-info-value">{email || userProfile?.email || user?.email || '—'}</span>
               </div>
-            ) : selectedCard === 'danger' ? (
-              <div className="panel-content-detail">
-                <button className="danger-action" onClick={() => { clearLocalSession(); navigate('/login'); }}>
-                  <SignOut size={18} weight="bold" />
-                  Sign Out
-                </button>
-                <button className="danger-action">
-                  <XCircle size={18} weight="bold" />
-                  <div>
-                    <div>Deactivate Account</div>
-                    <div className="danger-desc">Temporarily hide your profile and journeys.</div>
-                  </div>
-                </button>
+              <div className="pf-field-block pf-field-password">
+                <span className="pf-info-label">Password</span>
+                <span className="pf-info-value">********</span>
               </div>
-            ) : (
-              <div className="panel-placeholder">
-                Select a card
+              <div className="pf-field-block pf-field-trips">
+                <span className="pf-info-label">Trips</span>
+                <span className="pf-info-value">{trips.length}</span>
               </div>
-            )}
-          </div>
-        </section>
+            </div>
+            <div className="pf-profile-actions">
+              <button type="button" className="pf-edit-btn" onClick={() => setView('edit')}>
+                Edit
+              </button>
+            </div>
+          </>
+        )}
+
+        {view === 'edit' && (
+          <form className="pf-panel pf-panel-edit" onSubmit={handleSave}>
+            <div className="pf-profile-top">
+              <label
+                className={`pf-avatar-upload${displayAvatarUrl ? ' has-image' : ' is-fallback'}`}
+                style={displayAvatarUrl ? { backgroundImage: `url('${displayAvatarUrl}')` } : undefined}
+              >
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleAvatarSelect}
+                />
+                {!displayAvatarUrl && <span className="pf-avatar-initials">{profileInitials}</span>}
+                <span className="pf-avatar-upload-hint">Tap to Upload</span>
+              </label>
+
+              <div className="pf-name-inputs">
+                <input
+                  className="pf-name-input"
+                  value={displayName}
+                  onChange={(event) => setDisplayName(event.target.value)}
+                  placeholder="Display name"
+                />
+              </div>
+            </div>
+
+            <div className="pf-field-block pf-field-block-edit">
+              <span className="pf-info-label">Email</span>
+              <input className="pf-input-dark" value={email || user?.email || ''} readOnly />
+            </div>
+
+            <div className="pf-field-block pf-field-block-edit">
+              <span className="pf-info-label">Password</span>
+              <input
+                className="pf-input-dark"
+                type="password"
+                value={currentPassword}
+                onChange={(event) => setCurrentPassword(event.target.value)}
+                placeholder="Enter current password"
+              />
+              <input
+                className="pf-input-dark"
+                type="password"
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
+                placeholder="Enter new password"
+              />
+              <input
+                className="pf-input-dark"
+                type="password"
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                placeholder="Enter new password again"
+              />
+            </div>
+
+            <div className="pf-actions-row">
+              <button type="button" className="pf-secondary-btn" onClick={() => setView('profile')}>
+                Cancel
+              </button>
+              <button type="submit" className="pf-primary-btn" disabled={saving}>
+                {saving ? 'Saving...' : 'Save'}
+              </button>
+            </div>
+          </form>
+        )}
       </section>
 
-      <Footer />
+      <div className="pf-scroll-edge" />
     </main>
   );
 }

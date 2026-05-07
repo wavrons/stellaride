@@ -55,10 +55,13 @@
   text-align: center;
   max-width: 800px;
   padding: 0 40px;
+  transition: transform 420ms cubic-bezier(0.2, 0.76, 0.24, 1);
 }
 
 .quote-container {
   margin-bottom: 64px;
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.2, 0.76, 0.24, 1),
+    filter 320ms ease;
 }
 
 .quote-text {
@@ -98,6 +101,7 @@
   flex-direction: column;
   align-items: center;
   gap: 24px;
+  perspective: 1200px;
 }
 
 .btn-start {
@@ -116,9 +120,14 @@
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), 
               background 0.3s ease,
-              border 0.3s ease;
+              border 0.3s ease,
+              box-shadow 460ms ease,
+              opacity 200ms ease;
   text-decoration: none;
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  min-height: 72px;
+  transform-origin: center;
+  will-change: transform, opacity;
 }
 
 .btn-start:hover {
@@ -133,6 +142,48 @@
 
 .btn-start:hover svg {
   transform: translateX(4px);
+}
+
+.btn-start-label,
+.btn-start-icon {
+  transition: opacity 220ms ease, transform 320ms ease;
+}
+
+.landing-page.to-auth .quote-container,
+.landing-page.to-auth .scroll-hint,
+.landing-page.to-auth .footer-info {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.99);
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+
+.landing-page.to-auth .content-wrapper {
+  transform: translateY(6px) scale(0.992);
+}
+
+.landing-page.to-auth .btn-start {
+  animation: landingButtonMorphToAuth 460ms cubic-bezier(0.2, 0.82, 0.24, 1) both;
+}
+
+.landing-page.to-auth .btn-start-label,
+.landing-page.to-auth .btn-start-icon {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.landing-page.to-auth .btn-start:hover {
+  transform: none;
+}
+
+.landing-page.from-auth .quote-container,
+.landing-page.from-auth .scroll-hint,
+.landing-page.from-auth .footer-info {
+  animation: landingContentReturn 520ms cubic-bezier(0.21, 0.75, 0.3, 1) both;
+}
+
+.landing-page.from-auth .btn-start {
+  animation: landingButtonReturn 580ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
 }
 
 .nav-header {
@@ -177,6 +228,7 @@
   font-size: 12px;
   color: rgba(255, 255, 255, 0.4);
   letter-spacing: 0.05em;
+  transition: opacity 280ms ease, transform 360ms ease;
 }
 
 .scroll-hint {
@@ -190,12 +242,74 @@
   gap: 12px;
   opacity: 0.6;
   z-index: 3;
+  transition: opacity 280ms ease, transform 360ms ease;
 }
 
 .dot-line {
   width: 1px;
   height: 40px;
   background: linear-gradient(to bottom, white, transparent);
+}
+
+@keyframes landingButtonReturn {
+  0% {
+    min-height: 420px;
+    width: min(420px, calc(100vw - 64px));
+    border-radius: 20px;
+    transform: translateY(8px) scale(0.99);
+  }
+  60% {
+    min-height: 82px;
+    border-radius: 110px;
+    transform: translateY(2px) scale(1.02);
+  }
+  100% {
+    min-height: 72px;
+    width: auto;
+    border-radius: 100px;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes landingButtonMorphToAuth {
+  0% {
+    width: auto;
+    min-height: 72px;
+    border-radius: 100px;
+    padding: 24px 56px;
+    transform: translateY(0) scale(1);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  58% {
+    width: min(360px, calc(100vw - 88px));
+    min-height: 112px;
+    border-radius: 74px;
+    padding: 1.15rem 1.5rem;
+    transform: translateY(4px) scale(1.01);
+    background: rgba(255, 255, 255, 0.115);
+  }
+  100% {
+    width: min(420px, calc(100vw - 64px));
+    min-height: 420px;
+    border-radius: 20px;
+    padding: 1.75rem;
+    transform: translateY(8px) scale(0.99);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.36);
+  }
+}
+
+@keyframes landingContentReturn {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsive adjustments */

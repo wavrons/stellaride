@@ -6,6 +6,7 @@
   --text-light: #F5F5F7;
   --text-muted: #8E8E93;
   --accent-blue: #006AFF;
+  --accent-orange: #FF9F0A;
   --accent-red: #FF453A;
   
   /* Semantic mappings */
@@ -13,7 +14,7 @@
   --color-bg-secondary: var(--bg-card);
   --color-text-primary: var(--text-light);
   --color-text-secondary: var(--text-muted);
-  --color-accent-primary: var(--accent-blue);
+  --color-accent-primary: var(--accent-orange);
 }
 
 /* Light Mode (Future) */
@@ -23,13 +24,14 @@
   --text-light: #0F0F0F;
   --text-muted: #6E6E73;
   --accent-blue: #006AFF;
+  --accent-orange: #FF9F0A;
   --accent-red: #FF3B30;
   
   --color-bg-primary: var(--bg-dark);
   --color-bg-secondary: var(--bg-card);
   --color-text-primary: var(--text-light);
   --color-text-secondary: var(--text-muted);
-  --color-accent-primary: var(--accent-blue);
+  --color-accent-primary: var(--accent-orange);
 }
 
 /* Default to dark theme */

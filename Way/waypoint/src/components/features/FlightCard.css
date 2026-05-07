@@ -1,128 +1,234 @@
-/* Flight Card Component */
+/* ═══════════════════════════════════════════
+   Flight Card — Matches Figma: Flight_Card
+   358 × 176, boarding-pass style
+   ═══════════════════════════════════════════ */
 
 .flight-card {
-  background: rgba(28, 28, 30, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
-  overflow: hidden;
   width: 100%;
-  max-width: 640px;
+  max-width: 358px;
+  height: 176px;
+  border-radius: 24px;
+  overflow: hidden;
 }
 
-.flight-card::before {
-  content: '';
+/* Layer 1: Airline color — fills entire card */
+.fc-bg-airline {
+  position: absolute;
+  inset: 0;
+  background: var(--airline-color, #05A551);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  border-radius: 24px;
+}
+
+/* Layer 2: Glass overlay — top ~78% (bottom: 22.16%) */
+.fc-bg-glass {
   position: absolute;
   top: 0;
   left: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--airline-color, #ff8c1a);
+  right: 0;
+  bottom: 22.16%;
+  background: rgba(245, 245, 247, 0.2);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  border-radius: 24px;
 }
 
-.flight-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.flight-info {
+/* Content sits above both layers */
+.fc-content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  flex: 1;
+  height: 176px;
 }
 
-.airline-name {
-  font-size: 15px;
-  font-weight: 600;
-  color: #f5f5f7;
+/* ── Row 1: Header — logo + airline/flight# left, confirmation right ── */
+.fc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 18px 0 15px;
 }
 
-.flight-number {
-  font-size: 12px;
-  color: #8e8e93;
-  font-family: 'SF Mono', 'Monaco', monospace;
-  letter-spacing: 0.02em;
+.fc-airline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.flight-route {
+/* Airline logo circle: ~33px at top: 7.95% ≈ 14px */
+.fc-logo {
+  width: 33px;
+  height: 33px;
+  border-radius: 9999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #D9D9D9;
+}
+
+.fc-airline-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.fc-airline-name {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #FFFFFF;
+}
+
+.fc-flight-number {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #0F0F0F;
+}
+
+/* Confirmation code: top: 12.5% ≈ 22px */
+.fc-confirmation {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  color: #F5F5F7;
+  letter-spacing: 0.13em;
+  text-align: right;
+  margin-top: 8px;
+}
+
+/* ── Row 2: Route — HKG T3 ----✈---- T1 NRT ── */
+.fc-route {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 4px;
+  padding: 0 18px 0 15px;
+  margin-top: 2px;
 }
 
-.airport-info {
+.fc-endpoint {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
   gap: 4px;
-  flex: 1;
+  flex-shrink: 0;
 }
 
-.airport-code {
+.fc-endpoint-right {
+  justify-content: flex-end;
+}
+
+/* Airport codes: 32px/700, top: 36.36% ≈ 64px */
+.fc-airport {
+  font-family: 'Avenir Next', var(--font-sans);
   font-size: 32px;
-  font-weight: 400;
-  font-family: 'DM Serif Display', serif;
-  color: #f5f5f7;
-  line-height: 1;
+  font-weight: 700;
+  line-height: 44px;
+  color: #F5F5F7;
 }
 
-.city-name {
-  font-size: 13px;
-  color: #8e8e93;
-  font-weight: 500;
+/* Terminal labels: 14px/700 dark */
+.fc-terminal {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #0F0F0F;
 }
 
-.time {
-  font-size: 15px;
-  color: #f5f5f7;
-  font-weight: 600;
-  font-family: 'SF Mono', 'Monaco', monospace;
-  letter-spacing: -0.01em;
-}
-
-.terminal {
-  font-size: 11px;
-  color: #8e8e93;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.route-line {
+/* Dashed route line with airplane */
+.fc-route-line {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 80px;
-  height: 1px;
-  border-top: 2px dashed;
+  gap: 4px;
+  flex: 1;
+  min-width: 50px;
+  padding: 0 2px;
+}
+
+.fc-dash {
+  flex: 1;
+  height: 0;
+  border-top: 1px dashed #F5F5F7;
+}
+
+.fc-plane {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transform: rotate(90deg);
+}
+
+/* ── Row 3: Times — 08:00 left, 12:00 right ── */
+.fc-times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 14px;
+  margin-top: 0;
+}
+
+.fc-time {
+  font-family: 'IBM Plex Mono', 'SF Mono', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  color: #F5F5F7;
+}
+
+/* ── Row 4: Banner (airline color shows through) ── */
+.fc-banner {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  margin-left: 11px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  height: 24px;
+  gap: 4px;
+  background: #F5F5F7;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.fc-banner-text {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--airline-color, #05A551);
+}
+
+/* Time badge inside the banner pill */
+.fc-banner-time {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #0F0F0F;
+  text-align: center;
+}
+
+/* ── Layover stripe ── */
+.fc-layover {
   position: relative;
-  opacity: 0.6;
-}
-
-.route-line svg {
-  position: absolute;
-  background: rgba(28, 28, 30, 0.9);
-  padding: 4px;
-  border-radius: 4px;
-}
-
-.layover-badge {
-  margin-top: 16px;
-  padding: 8px 12px;
-  background: rgba(255, 165, 0, 0.12);
-  border: 1px solid rgba(255, 165, 0, 0.25);
-  border-radius: 8px;
-  font-size: 12px;
-  color: #FFB340;
+  z-index: 1;
+  padding: 10px 24px;
+  background: var(--color-accent-orange);
+  font-size: 13px;
+  color: var(--color-bg-primary);
   text-align: center;
   font-weight: 600;
 }
 
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .flight-card {
+    max-width: 100%;
+  }
+}

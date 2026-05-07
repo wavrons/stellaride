@@ -1,10 +1,13 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { AdminRoute } from './components/auth/AdminRoute';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Trips from './pages/Trips';
+import TripOverview from './pages/TripOverview';
 import TripDetail from './pages/TripDetail';
-import Daily from './pages/Daily';
+import Itinerary from './pages/Itinerary';
 import Todo from './pages/Todo';
 import Profile from './pages/Profile';
 import NewTrip from './pages/NewTrip';
@@ -18,25 +21,31 @@ import UserManagement from './pages/UserManagement';
 
 function App() {
   return (
-    <BrowserRouter basename="/waypoint">
+    <BrowserRouter>
       <Routes>
+        {/* Public routes */}
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/trips" element={<Trips />} />
-        <Route path="/trips/new" element={<NewTrip />} />
-        <Route path="/trips/:tripId" element={<TripDetail />} />
-        <Route path="/trips/:tripId/settings" element={<TripSettings />} />
-        <Route path="/trips/:tripId/edit" element={<EditTrip />} />
         <Route path="/visitor/:tripId" element={<VisitorPinEntry />} />
         <Route path="/visitor/:tripId/view" element={<VisitorTripView />} />
-        <Route path="/daily" element={<Daily />} />
-        <Route path="/daily/:tripId" element={<Daily />} />
-        <Route path="/todo" element={<Todo />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/invitations" element={<InvitationManagement />} />
-        <Route path="/admin/users" element={<UserManagement />} />
+
+        {/* Protected routes (require authentication) */}
+        <Route path="/trips" element={<ProtectedRoute><Trips /></ProtectedRoute>} />
+        <Route path="/trips/new" element={<ProtectedRoute><NewTrip /></ProtectedRoute>} />
+        <Route path="/trips/:tripId" element={<ProtectedRoute><TripOverview /></ProtectedRoute>} />
+        <Route path="/trips/:tripId/overview" element={<ProtectedRoute><TripDetail /></ProtectedRoute>} />
+        <Route path="/trips/:tripId/itinerary" element={<ProtectedRoute><Itinerary /></ProtectedRoute>} />
+        <Route path="/trips/:tripId/settings" element={<ProtectedRoute><TripSettings /></ProtectedRoute>} />
+        <Route path="/trips/:tripId/edit" element={<ProtectedRoute><EditTrip /></ProtectedRoute>} />
+        <Route path="/todo" element={<ProtectedRoute><Todo /></ProtectedRoute>} />
+        <Route path="/todo/:tripId" element={<ProtectedRoute><Todo /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+
+        {/* Admin-only routes */}
+        <Route path="/admin/dashboard" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+        <Route path="/admin/invitations" element={<AdminRoute><InvitationManagement /></AdminRoute>} />
+        <Route path="/admin/users" element={<AdminRoute><UserManagement /></AdminRoute>} />
       </Routes>
     </BrowserRouter>
   );

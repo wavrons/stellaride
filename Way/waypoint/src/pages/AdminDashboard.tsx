@@ -1,18 +1,54 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Users, Ticket, ShieldCheck, ArrowUpRight } from '@phosphor-icons/react';
 import { IconButton, Footer } from '@/components/ui';
+import { supabase } from '@/lib/supabase';
 import './AdminDashboard.css';
+
+interface Stats {
+  totalUsers: number;
+  invitationCodes: number;
+  adminUsers: number;
+}
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'health' | 'activity'>('health');
-  const [showPanel, setShowPanel] = useState(false); // Panel closed by default
+  const [showPanel, setShowPanel] = useState(false);
+  const [stats, setStats] = useState<Stats>({ totalUsers: 0, invitationCodes: 0, adminUsers: 0 });
 
-  const stats = [
-    { label: 'TOTAL USERS', value: '127', icon: Users, path: '/admin/users', bgImage: '/waypoint/admin-users-bg.jpg' },
-    { label: 'INVITATION CODES', value: '15', icon: Ticket, path: '/admin/invitations', bgImage: '/waypoint/admin-invitations-bg.jpg' },
-    { label: 'ADMIN USERS', value: '3', icon: ShieldCheck, path: '/admin/users', bgImage: '/waypoint/admin-admins-bg.jpg' },
+  useEffect(() => {
+    const fetchStats = async () => {
+      // Fetch total users
+      const { count: totalUsers } = await supabase
+        .from('user_profiles')
+        .select('*', { count: 'exact', head: true });
+
+      // Fetch invitation codes
+      const { count: invitationCodes } = await supabase
+        .from('invitation_codes')
+        .select('*', { count: 'exact', head: true });
+
+      // Fetch admin users
+      const { count: adminUsers } = await supabase
+        .from('user_profiles')
+        .select('*', { count: 'exact', head: true })
+        .eq('role', 'admin');
+
+      setStats({
+        totalUsers: totalUsers || 0,
+        invitationCodes: invitationCodes || 0,
+        adminUsers: adminUsers || 0,
+      });
+    };
+
+    fetchStats();
+  }, []);
+
+  const statsCards = [
+    { label: 'TOTAL USERS', value: stats.totalUsers.toString(), icon: Users, path: '/admin/users', bgImage: '/admin-users-bg.jpg' },
+    { label: 'INVITATION CODES', value: stats.invitationCodes.toString(), icon: Ticket, path: '/admin/invitations', bgImage: '/admin-invitations-bg.jpg' },
+    { label: 'ADMIN USERS', value: stats.adminUsers.toString(), icon: ShieldCheck, path: '/admin/users', bgImage: '/admin-admins-bg.jpg' },
   ];
 
   const recentActivity = [
@@ -31,7 +67,7 @@ export default function AdminDashboard() {
   ];
 
   const heroStyle = {
-    backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(/waypoint/darkness_s-umbrella-5244883_1920.jpg)`,
+    backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(/darkness_s-umbrella-5244883_1920.jpg)`,
     backgroundSize: 'cover',
     backgroundPosition: '50% 50%',
   } as React.CSSProperties;
@@ -49,7 +85,7 @@ export default function AdminDashboard() {
 
         <div className="cards-container">
           <div className="horizontal-scroll">
-            {stats.map((stat) => (
+            {statsCards.map((stat) => (
               <article
                 key={stat.label}
                 className="mobile-card"

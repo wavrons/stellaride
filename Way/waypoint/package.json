@@ -8,12 +8,16 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "env:dev:pull": "npx vercel env pull .env.development.local --environment=development --scope alninos-projects",
+    "deploy:dev": "node vercel-deploy-dev.mjs",
+    "predeploy:prod": "npm run deploy:dev",
+    "deploy:prod": "node vercel-deploy-prod.mjs",
+    "deploy": "npm run deploy:prod"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/supabase-js": "^2.98.0",
+    "@vercel/speed-insights": "^2.0.0",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.35.1",
     "i18next": "^25.8.14",
@@ -35,7 +39,6 @@
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
-    "gh-pages": "^6.3.0",
     "globals": "^16.5.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",

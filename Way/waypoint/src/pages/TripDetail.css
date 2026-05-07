@@ -1,129 +1,416 @@
-.trip-detail-page {
-  --trip-bg-image: none;
-  min-height: 100vh;
-  width: 100%;
-  margin: 0;
-  color: #f5f5f7;
+/* ═══════════════════════════════════════════
+   Trip Details Overview — Matches Figma: Trip_Details_Overview
+   Tab bar, info pills, flight swimlane, hotel card
+   ═══════════════════════════════════════════ */
+
+.td-page {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.trip-detail-page::before {
-  content: '';
-  position: absolute;
+/* Layer 1: Background image — full bleed */
+.td-bg {
+  position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(180deg, rgba(8, 9, 13, 0.3) 0%, rgba(8, 9, 13, 0.6) 38%, rgba(8, 9, 13, 0.8) 100%),
-    linear-gradient(120deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%),
-    var(--trip-bg-image);
   background-size: cover;
   background-position: center;
-  z-index: -2;
+  z-index: 0;
 }
 
-.trip-detail-page::after {
-  content: '';
-  position: absolute;
+/* Layer 2: Darker gradient overlay per Figma */
+.td-gradient {
+  position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 20% -10%, rgba(255, 255, 255, 0.08), transparent 45%);
-  z-index: -1;
+  background: linear-gradient(
+    360deg,
+    rgba(60, 60, 68, 0) 2.88%,
+    rgba(15, 15, 15, 0.8) 16.83%,
+    rgba(15, 15, 15, 0.8) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
 }
 
-.header-section { display: flex; flex-direction: column; align-items: stretch; padding: 40px 24px 20px; position: sticky; top: 0; z-index: 10; flex-shrink: 0; background: rgba(8, 9, 13, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; width: 100%; }
-.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.1); color: #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
-.trip-title { font-family: var(--font-serif); font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
-.trip-dates { margin-bottom: 24px; font-size: 13px; color: #8e8e93; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
-.tabs-container { display: flex; gap: 8px; margin: 0; background: rgba(255,255,255,.05); padding: 4px; border-radius: 100px; width: 100%; }
-.tab { flex: 1; border: none; background: transparent; color: #8e8e93; text-align: center; padding: 12px 0; font-size: 13px; font-weight: 600; border-radius: 100px; cursor: pointer; }
-.tab.active { background: #fff; color: #000; }
+/* Content layer */
+.td-content {
+  position: relative;
+  z-index: 2;
+  max-width: 402px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
-.content-section { padding: 40px 24px 60px; overflow-y: auto; flex: 1; position: relative; -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 30px); mask-image: linear-gradient(to bottom, transparent 0px, black 30px); }
-.meta-pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-.meta-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; color: rgba(245,245,247,.95); background: rgba(255,255,255,.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.12); }
+/* Fixed zone: header + title + tabs — floats above scroll */
+.td-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 62px 0 20px;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom,
+    rgba(15, 15, 15, 0.92) 0%,
+    rgba(15, 15, 15, 0.75) 75%,
+    transparent 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 
-.section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #8e8e93; margin: 28px 0 16px; }
+.td-fixed-inner {
+  max-width: 402px;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+}
 
-.swimlane { margin-bottom: 6px; }
-.swimlane-track { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.swimlane-track::-webkit-scrollbar { display: none; }
-.swimlane-track.single-item { padding-right: 0; }
-.swimlane-track.single-item .flight-lane-item { width: 100%; max-width: 640px; }
-.swimlane-track.single-item .reservation-card { width: 100%; max-width: 640px; }
-
-.reservation-card { width: 100%; max-width: 640px; min-width: 400px; scroll-snap-align: start; background: rgba(28, 28, 30, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,.08); }
-.flight-route { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.flight-point { text-align: center; }
-.airport-code { font-family: var(--font-serif); font-size: 32px; line-height: 1; margin-bottom: 4px; }
-.time { font-size: 14px; font-weight: 600; color: #8e8e93; }
-.flight-line { flex: 1; height: 1px; border-top: 1px dashed #8e8e93; margin: 0 16px; position: relative; }
-.flight-line::after { content: '✈'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); color: #8e8e93; font-size: 11px; }
-.flight-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #8e8e93; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); }
-.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.card-type { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #ff8c1a; }
-.card-type.hotel { color: #f5f5f7; }
-.card-status { font-size: 11px; padding: 4px 10px; background: rgba(255,255,255,.1); border-radius: 100px; color: rgba(245,245,247,.95); }
-
-.flight-lane-item {
+/* Scrollable zone below fixed header */
+.td-scroll {
+  padding: 300px 22px 120px;
   width: 100%;
-  max-width: 640px;
-  min-width: 400px;
-  scroll-snap-align: start;
-  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Header: back arrow + dots-three + avatar ── */
+.td-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.td-back {
+  background: none;
   border: none;
-  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
 }
 
-.flight-lane-item .flight-card {
-  margin-bottom: 0;
+.td-back:hover {
+  opacity: 1;
 }
 
-.arrival-suggestion {
-  margin-top: 12px;
-  font-size: 12px;
-  color: #8e8e93;
+.td-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Dots-three button in a blurred circle */
+.td-menu-wrap {
+  position: relative;
+}
+
+.td-dots-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 15, 15, 0.2);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.td-dots-btn:hover {
+  background: rgba(15, 15, 15, 0.35);
+}
+
+/* Dropdown menu */
+.td-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  min-width: 160px;
+  background: rgba(28, 28, 30, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 6px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.td-dropdown button {
+  background: none;
+  border: none;
+  color: #F5F5F7;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  padding-left: 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
 }
 
-.hotel-info { display: flex; gap: 16px; }
-.hotel-image { width: 80px; height: 80px; border-radius: 12px; flex-shrink: 0; background-image: url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&q=80&w=200'); background-size: cover; background-position: center; }
-.hotel-details { flex: 1; }
-.hotel-name { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-.hotel-dates { font-size: 13px; color: #8e8e93; margin-bottom: 10px; }
-.btn-outline { width: 100%; border: 1px solid rgba(255,255,255,.2); border-radius: 100px; background: rgba(255,255,255,.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #f5f5f7; font-size: 13px; font-weight: 600; padding: 10px 16px; cursor: pointer; transition: all 0.2s ease; }
-.btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.3); }
+.td-dropdown button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
 
-.lane-dots { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 4px 0 2px; }
-.lane-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); }
-.lane-dot.active { background: #f5f5f7; }
-.lane-dots-connected { gap: 0; }
-.lane-dot-wrap { display: inline-flex; align-items: center; }
-.lane-link { width: 18px; height: 1px; background: rgba(255,255,255,.34); margin: 0 4px; }
+.td-dropdown-danger {
+  color: #FF453A !important;
+}
 
-.back-link {
-  display: inline-flex;
+
+/* ── Trip title ── */
+.td-title {
+  font-family: 'DM Serif Display', var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #F5F5F7;
+  margin: 0 0 20px 5px;
+  word-break: break-word;
+  width: 353px;
+  max-width: 100%;
+}
+
+/* ── Tab bar: 329 × 51, glass pill ── */
+.td-tab-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  width: 100%;
+  height: 51px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 9999px;
+}
+
+/* Shared tab styles */
+.td-tab-active,
+.td-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  height: 100%;
+  border-radius: 9999px;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Active tab: blue glass pill */
+.td-tab-active {
+  background: rgba(0, 134, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F5F5F7;
+}
+
+/* Inactive tabs */
+.td-tab {
+  background: transparent;
+  color: #8E8E93;
+  flex: 1;
+}
+
+.td-tab:hover {
+  color: #C7C7CC;
+}
+
+/* ── Info pills: glass capsules with icons ── */
+.td-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 8px;
+  margin-bottom: 28px;
+  align-self: flex-start;
+  margin-left: 5px;
+}
+
+.td-pill {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 9999px;
+  height: 38px;
+}
+
+.td-pill-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.td-pill span {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #F5F5F7;
+  white-space: nowrap;
+}
+
+/* ── Flight cards swimlane ── */
+.td-flights {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.td-flight-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 22px 4px 0;
+  margin: 0 -22px 0 0;
+}
+
+.td-flight-track::-webkit-scrollbar {
+  display: none;
+}
+
+.td-flight-item {
+  flex: 0 0 100%;
+  max-width: 358px;
+  scroll-snap-align: start;
+}
+
+/* Page dots */
+.td-page-dots {
+  display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
-  margin: 24px;
-  color: rgba(245, 245, 247, 0.88);
+  padding: 12px 0 4px;
 }
 
-@media (min-width: 640px) {
-  .reservation-card { min-width: auto; }
-  .flight-lane-item { min-width: auto; }
+.td-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50px;
+  background: #FFFFFF;
+  opacity: 0.3;
+  transition: opacity 0.2s ease;
+}
+
+.td-dot.active {
+  opacity: 1;
+}
+
+/* ── Hotel cards swimlane ── */
+.td-hotels {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.td-hotel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 22px 4px 0;
+  margin: 0 -22px 0 0;
+}
+
+.td-hotel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.td-hotel-item {
+  flex: 0 0 100%;
+  max-width: 358px;
+  scroll-snap-align: start;
+}
+
+/* ── Bottom scroll edge effect ── */
+.td-scroll-edge {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 86px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 3;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+/* ── Back link (error state) ── */
+.td-back-link {
+  background: none;
+  border: none;
+  color: #F5F5F7;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 12px;
+}
+
+/* ── Responsive ── */
+@media (min-width: 440px) {
+  .td-content,
+  .td-fixed-inner {
+    max-width: 520px;
+  }
+
+  .td-flight-item,
+  .td-hotel-item {
+    max-width: 420px;
+  }
 }
 
 @media (min-width: 768px) {
-  .trip-detail-page { padding: 0 40px; }
-  .header-section { padding: 40px 40px 20px; margin: 0 -40px; }
-  .content-section { padding: 40px 40px 60px; }
-}
+  .td-content,
+  .td-fixed-inner {
+    max-width: 600px;
+  }
 
-@media (min-width: 1200px) {
-  .trip-detail-page { max-width: 1400px; margin: 0 auto; }
+  .td-fixed {
+    padding-top: 80px;
+  }
+
+  .td-flight-item,
+  .td-hotel-item {
+    max-width: 500px;
+  }
 }

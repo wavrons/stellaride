@@ -91,7 +91,7 @@ export default function InvitationManagement() {
   };
 
   const heroStyle = {
-    backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(/waypoint/admin-invitations-bg.jpg)`,
+    backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.9) 100%), url(/admin-invitations-bg.jpg)`,
     backgroundSize: 'cover',
     backgroundPosition: '50% 50%',
   } as React.CSSProperties;

@@ -79,7 +79,7 @@ export function extractICAOFromFlightNumber(flightNumber: string): string | null
 }
 
 export function getAirlineLogoPath(icaoCode: string): string {
-  return `/waypoint/airline-logos/flightaware/${icaoCode}.png`;
+  return `/airline-logos/flightaware/${icaoCode}.png`;
 }
 
 export function getAirlineColors(icaoCode: string): AirlineColors {

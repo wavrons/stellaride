@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, DownloadSimple, FileText } from '@phosphor-icons/react';
 import { getTripById } from '@/data/sampleTrips';
+import { buildAccountBackgroundImage } from '@/lib/visuals';
 import { IconButton, Button } from '@/components/ui';
 import './EditTrip.css';
 
@@ -33,10 +34,10 @@ export default function EditTrip() {
       '### Flights',
     ];
 
-    trip.flights.forEach((flight) => {
+    trip.flights?.forEach((flight) => {
       lines.push(`**${flight.airline} ${flight.flight_number}**`);
       lines.push(`- Departure: ${flight.departure_airport} ${flight.departure_time} → ${flight.arrival_airport} ${flight.arrival_time}`);
-      lines.push(`- Date: ${trip.startDate}`);
+      lines.push(`- Date: ${trip.startDate || trip.start_date}`);
       lines.push('');
     });
 
@@ -87,6 +88,9 @@ export default function EditTrip() {
 
   return (
     <main className="edit-trip-page">
+      <div className="edit-bg" style={{ backgroundImage: buildAccountBackgroundImage() }} />
+      <div className="edit-gradient" />
+
       <header className="edit-header">
         <IconButton variant="ghost" onClick={() => navigate(`/trips/${tripId}`)} ariaLabel="Go back">
           <ArrowLeft size={20} />

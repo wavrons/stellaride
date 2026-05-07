@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Copy, ArrowsClockwise, UserPlus, Trash } from '@phosphor-icons/react';
 import { getTripById } from '@/data/sampleTrips';
+import { buildAccountBackgroundImage } from '@/lib/visuals';
 import { IconButton, Button, Input, Badge, Avatar } from '@/components/ui';
 import './TripSettings.css';
 
@@ -26,7 +27,7 @@ export default function TripSettings() {
   };
 
   const handleCopyVisitorLink = () => {
-    const link = `${window.location.origin}/waypoint/visitor/${tripId}`;
+    const link = `${window.location.origin}/visitor/${tripId}`;
     navigator.clipboard.writeText(link);
   };
 
@@ -49,6 +50,9 @@ export default function TripSettings() {
 
   return (
     <main className="trip-settings-page">
+      <div className="settings-bg" style={{ backgroundImage: buildAccountBackgroundImage() }} />
+      <div className="settings-gradient" />
+
       <header className="settings-header">
         <IconButton variant="ghost" onClick={() => navigate(`/trips/${tripId}`)} ariaLabel="Go back">
           <ArrowLeft size={20} />

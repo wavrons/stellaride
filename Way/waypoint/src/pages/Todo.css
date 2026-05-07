@@ -1,41 +1,470 @@
-.todo-page { min-height: 100vh; width: 100%; max-width: 440px; margin: 0 auto; background: #0f0f0f; color: #f5f5f7; }
-.header-section { padding: 40px 24px 20px; background: linear-gradient(180deg, rgba(15,15,15,1) 0%, rgba(15,15,15,.9) 80%, rgba(15,15,15,0) 100%); position: sticky; top: 0; z-index: 10; flex-shrink: 0; }
-.nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.05); color: #fff; display:flex; align-items:center; justify-content:center; cursor: pointer; backdrop-filter: blur(10px); }
-.trip-title { font-family: var(--font-serif); font-size: 32px; line-height: 1.1; margin-bottom: 16px; }
-.tabs-container { display:flex; gap:8px; background: rgba(255,255,255,.05); padding:4px; border-radius:100px; backdrop-filter: blur(10px); }
-.tab { flex:1; border:none; background:transparent; color:#8e8e93; padding:10px 0; border-radius:100px; font-size:13px; font-weight:600; cursor: pointer; }
-.tab.active { background:#fff; color:#000; }
-.content-section { padding: 40px 24px 60px; position: relative; -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 30px); mask-image: linear-gradient(to bottom, transparent 0px, black 30px); }
-.task-groups-grid { display: flex; flex-direction: column; gap: 32px; }
-.progress-container { margin-bottom: 40px; background:#1c1c1e; padding:20px; border-radius:20px; border:1px solid rgba(255,255,255,.05); }
-.progress-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px; }
-.progress-text { font-size:14px; font-weight:500; }
-.progress-percentage { font-family: var(--font-serif); font-size:24px; color:#ff8c1a; }
-.progress-track { height:4px; background: rgba(255,255,255,.1); border-radius:2px; overflow:hidden; }
-.progress-fill { height:100%; width:40%; background:#ff8c1a; }
-.task-group { margin-bottom: 32px; max-width: 640px; }
-.group-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#8e8e93; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
-.group-title::after { content:''; flex:1; height:1px; background: rgba(255,255,255,.1); }
-.task-item { display:flex; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.05); cursor: pointer; transition: opacity .3s ease; }
-.checkbox { width:24px; height:24px; border-radius:8px; border:1.5px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.task-content { flex:1; }
-.task-title { font-size:15px; font-weight:500; margin-bottom:4px; transition: color .3s ease; }
-.task-desc { font-size:12px; color:#8e8e93; }
-.task-item.completed .checkbox { background:#ff8c1a; border-color:#ff8c1a; }
-.task-item.completed .task-title { color:#8e8e93; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.2); }
-.task-item.completed .task-desc { opacity:.5; }
-.add-task-btn { border: none; background: transparent; display:flex; align-items:center; gap:12px; color:#ff8c1a; font-size:14px; font-weight:600; padding:12px 0; cursor: pointer; }
+/* ═══════════════════════════════════════════
+   Todo Page — Same design system as TripDetail / Itinerary
+   ═══════════════════════════════════════════ */
 
-@media (min-width: 768px) {
-  .todo-page { max-width: 100%; padding: 0 40px; }
-  .header-section { padding: 40px 40px 20px; }
-  .content-section { padding: 40px 40px 60px; }
-  .task-groups-grid { flex-direction: row; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
-  .task-group { flex: 1; min-width: calc(33.333% - 16px); max-width: min(640px, calc(33.333% - 16px)); }
-  .progress-container { margin-bottom: 40px; }
+.todo-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-@media (min-width: 1200px) {
-  .todo-page { max-width: 1400px; }
+.todo-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.todo-gradient {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(360deg, rgba(60, 60, 68, 0) 2.88%, rgba(15, 15, 15, 0.8) 16.83%, rgba(15, 15, 15, 0.8) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.todo-content {
+  position: relative;
+  z-index: 2;
+  max-width: 402px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Fixed zone: header + title + tabs — floats above scroll */
+.todo-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 62px 0 20px;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom,
+    rgba(15, 15, 15, 0.92) 0%,
+    rgba(15, 15, 15, 0.75) 75%,
+    transparent 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.todo-fixed-inner {
+  max-width: 402px;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollable zone below fixed header */
+.todo-scroll {
+  padding: 300px 22px 120px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Header ── */
+.todo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.todo-back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.todo-back:hover { opacity: 1; }
+
+.todo-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-menu-wrap { position: relative; }
+
+.todo-dots-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 15, 15, 0.2);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.todo-dots-btn:hover {
+  background: rgba(15, 15, 15, 0.35);
+}
+
+.todo-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  min-width: 160px;
+  background: rgba(28, 28, 30, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 6px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-dropdown button {
+  background: none;
+  border: none;
+  color: #F5F5F7;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.todo-dropdown button:hover { background: rgba(255, 255, 255, 0.08); }
+.todo-dropdown-danger { color: #FF453A !important; }
+
+/* ── Title ── */
+.todo-title {
+  font-family: 'DM Serif Display', var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #F5F5F7;
+  margin: 0 0 20px 5px;
+  word-break: break-word;
+  width: 353px;
+  max-width: 100%;
+}
+
+/* ── Tab bar (identical to TripDetail / Itinerary) ── */
+.todo-tab-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  width: 100%;
+  height: 51px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 9999px;
+}
+
+.todo-tab-active,
+.todo-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  height: 100%;
+  border-radius: 9999px;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.todo-tab-active {
+  background: rgba(0, 134, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F5F5F7;
+}
+
+.todo-tab {
+  background: transparent;
+  color: #8E8E93;
+  flex: 1;
+}
+
+.todo-tab:hover { color: #C7C7CC; }
+
+/* ── Progress bar ── */
+.todo-progress {
+  margin-bottom: 28px;
+  background: rgba(245, 245, 247, 0.1);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.todo-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.todo-progress-label {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: #F5F5F7;
+}
+
+.todo-progress-pct {
+  font-family: 'DM Serif Display', var(--font-serif);
+  font-size: 24px;
+  color: #FF9900;
+}
+
+.todo-progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.todo-progress-fill {
+  height: 100%;
+  background: #FF9900;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ── Task groups ── */
+.todo-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.todo-group-title {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8E8E93;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Task item ── */
+.todo-task {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.todo-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.todo-task.completed .todo-checkbox {
+  background: #FF9900;
+  border-color: #FF9900;
+}
+
+.todo-task-body { flex: 1; }
+
+.todo-task-title {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: #F5F5F7;
+  margin-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.todo-task.completed .todo-task-title {
+  color: #8E8E93;
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
+}
+
+.todo-task-desc {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 12px;
+  color: #8E8E93;
+}
+
+.todo-task.completed .todo-task-desc { opacity: 0.5; }
+
+.todo-add-task {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FF9900;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+/* ── Bottom scroll edge ── */
+.todo-scroll-edge {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 86px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 3;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+/* ── Back link ── */
+.todo-back-link {
+  background: none;
+  border: none;
+  color: #0086FF;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+/* ── Add todo modal ── */
+.todo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.todo-modal {
+  background: rgba(28, 28, 30, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.todo-modal h3 {
+  font-family: 'DM Serif Display', var(--font-serif);
+  font-size: 20px;
+  color: #F5F5F7;
+  margin: 0 0 16px;
+}
+
+.todo-modal label {
+  display: block;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 12px;
+  color: #8E8E93;
+  margin-bottom: 8px;
+}
+
+.todo-modal input {
+  width: 100%;
+  padding: 12px;
+  background: rgba(28, 28, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #F5F5F7;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.todo-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.todo-modal-cancel,
+.todo-modal-confirm {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.todo-modal-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #F5F5F7;
+}
+
+.todo-modal-confirm {
+  background: rgba(0, 134, 255, 0.65);
+  color: #F5F5F7;
+}
+
+.todo-modal-confirm:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }

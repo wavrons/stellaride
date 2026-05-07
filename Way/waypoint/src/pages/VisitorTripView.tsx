@@ -51,7 +51,9 @@ export default function VisitorTripView() {
       <div className="visitor-trip-info">
         <h1 className="visitor-trip-title">{trip.title}.</h1>
         <div className="visitor-trip-dates">
-          {toDisplayDate(trip.startDate)} — {toDisplayDate(trip.endDate)}, {trip.startDate.slice(0, 4)}
+          {trip.startDate && trip.endDate && (
+            <>{toDisplayDate(trip.startDate)} — {toDisplayDate(trip.endDate)}, {trip.startDate.slice(0, 4)}</>
+          )}
         </div>
       </div>
 
@@ -95,7 +97,7 @@ export default function VisitorTripView() {
               </div>
             </section>
 
-            {trip.flights.length > 0 && (
+            {trip.flights && trip.flights.length > 0 && (
               <section className="visitor-section">
                 <h2 className="section-title">Flights</h2>
                 <div className="flights-list">

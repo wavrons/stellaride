@@ -1,16 +1,44 @@
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight } from '@phosphor-icons/react';
-import { useState } from 'react';
 import './Landing.css';
+
+type LandingNavState = {
+  fromAuthBack?: boolean;
+} | null;
 
 export default function Landing() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isLeaving, setIsLeaving] = useState(false);
+  const [isMorphingToAuth, setIsMorphingToAuth] = useState(false);
+  const [isReturningFromAuth, setIsReturningFromAuth] = useState(false);
 
   const navigateWithFade = (path: string) => {
     setIsLeaving(true);
     window.setTimeout(() => navigate(path), 180);
   };
+
+  const startAuthMorph = () => {
+    if (isMorphingToAuth) {
+      return;
+    }
+    setIsMorphingToAuth(true);
+    window.setTimeout(() => navigate('/login'), 460);
+  };
+
+  useEffect(() => {
+    const navState = location.state as LandingNavState;
+    if (!navState?.fromAuthBack) {
+      return;
+    }
+
+    setIsReturningFromAuth(true);
+    const timer = window.setTimeout(() => setIsReturningFromAuth(false), 580);
+    navigate(location.pathname, { replace: true, state: null });
+
+    return () => window.clearTimeout(timer);
+  }, [location.pathname, location.state, navigate]);
   
   // Detect user language (simple detection, can be enhanced with i18next)
   const userLang = navigator.language.toLowerCase();
@@ -41,7 +69,11 @@ export default function Landing() {
       };
 
   return (
-    <div className={`landing-page ${isLeaving ? 'leaving' : ''}`}>
+    <div
+      className={`landing-page ${isLeaving ? 'leaving' : ''} ${
+        isMorphingToAuth ? 'to-auth' : ''
+      } ${isReturningFromAuth ? 'from-auth' : ''}`}
+    >
       <div className="background-overlay" />
 
       <header className="nav-header">
@@ -64,10 +96,11 @@ export default function Landing() {
         <div className="cta-container">
           <button 
             className="btn-start"
-            onClick={() => navigateWithFade('/login')}
+            onClick={startAuthMorph}
+            disabled={isMorphingToAuth}
           >
-            Start Exploring
-            <ArrowRight size={24} weight="bold" />
+            <span className="btn-start-label">Start Exploring</span>
+            <ArrowRight className="btn-start-icon" size={24} weight="bold" />
           </button>
         </div>
       </div>

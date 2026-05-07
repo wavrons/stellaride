@@ -423,7 +423,7 @@
   background: #b3b3ba;
 }
 
-@media (min-width: 641px) {
+@media (min-width: 640px) {
   .admin-hero {
     --floating-sheet-width: 360px;
     --floating-sheet-offset: 24px;
