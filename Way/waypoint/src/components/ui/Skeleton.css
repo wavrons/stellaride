@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════
+   Skeleton — pulse shimmer loading placeholders
+   ═══════════════════════════════════════════ */
+
+@keyframes skeleton-pulse {
+  0%   { opacity: 0.15; }
+  50%  { opacity: 0.3; }
+  100% { opacity: 0.15; }
+}
+
+.skel {
+  background: rgba(245, 245, 247, 0.2);
+  border-radius: 8px;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.skel-circle {
+  border-radius: 50%;
+}
+
+.skel-pill {
+  border-radius: 9999px;
+}
+
+.skel-card {
+  border-radius: 24px;
+}
+
+/* ── Page-level skeleton layouts ── */
+
+/* TripDetail skeleton */
+.td-skel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 22px 0;
+}
+
+.td-skel-title {
+  margin: 24px 22px 16px;
+}
+
+.td-skel-tabs {
+  margin: 0 22px 24px;
+}
+
+.td-skel-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 300px 22px 0;
+}
+
+.td-skel-flight {
+  margin: 24px 22px 0;
+}
+
+.td-skel-hotel {
+  margin: 16px 22px 0;
+}
+
+/* Itinerary skeleton */
+.it-skel-days {
+  display: flex;
+  gap: 10px;
+  padding: 300px 22px 0;
+  overflow: hidden;
+}
+
+.it-skel-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 0;
+}
+
+/* Todo skeleton */
+.todo-skel-progress {
+  margin: 300px 22px 0;
+}
+
+.todo-skel-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px 0;
+}
+
+.todo-skel-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Trips skeleton */
+.trips-skel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 89px 23px 0;
+}
+
+.trips-skel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 21px;
+  padding: 60px 23px 0;
+}
