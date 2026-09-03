@@ -322,16 +322,7 @@
   max-height: min(85dvh, 760px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  animation: wp-landing-sheet-in 260ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-@keyframes wp-landing-sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
+  transform-origin: bottom center;
 }
 
 .wp-landing-sheet__grabber {
@@ -346,6 +337,10 @@
   margin: 0;
 }
 
+.wp-landing-sheet__content {
+  min-height: 1px;
+}
+
 .wp-landing-sheet__form {
   margin-top: 0;
 }
@@ -356,6 +351,11 @@
 
 .wp-landing-sheet .wp-auth__alt--back {
   color: var(--wp-text-tertiary);
+}
+
+.wp-landing-sheet .wp-auth__alt:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .wp-landing-sheet__loading {
