@@ -12,12 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Secrets. Note *.local above does NOT match bookings.local.json.
-.env
-.env.*
-!.env.example
-scripts/bookings.local.json
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -28,9 +22,3 @@ scripts/bookings.local.json
 *.njsproj
 *.sln
 *.sw?
-
-# vite-plugin-pwa build output
-dist-ssr
-public/sw.js
-public/workbox-*.js
-*.bak

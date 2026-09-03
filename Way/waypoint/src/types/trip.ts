@@ -35,15 +35,6 @@ export interface TodoTask {
   category: string;
 }
 
-export interface Accommodation {
-  name: string;
-  check_in: string;
-  check_out: string;
-  nights: number;
-  address?: string;
-  confirmation_code?: string;
-}
-
 export interface Trip {
   id: string;
   title: string;

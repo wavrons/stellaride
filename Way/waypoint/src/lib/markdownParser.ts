@@ -1,4 +1,4 @@
-import type { Accommodation, FlightLeg, ItineraryItem, TodoTask } from '@/types/trip';
+import type { FlightLeg, ItineraryItem, TodoTask } from '@/types/trip';
 
 export interface ParsedTrip {
   title: string;
@@ -9,9 +9,6 @@ export interface ParsedTrip {
   flights: FlightLeg[];
   itinerary: ItineraryItem[];
   todos: TodoTask[];
-  // Parsed from the "### Accommodations" section. The parser does not populate
-  // this yet, so it is always empty — see the dormant insert in useTrips.createTrip.
-  accommodations: Accommodation[];
 }
 
 export function parseMarkdown(markdown: string): ParsedTrip {
@@ -26,7 +23,6 @@ export function parseMarkdown(markdown: string): ParsedTrip {
     flights: [],
     itinerary: [],
     todos: [],
-    accommodations: [],
   };
 
   let currentSection = '';
