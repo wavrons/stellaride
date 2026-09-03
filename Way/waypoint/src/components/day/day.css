@@ -1,0 +1,438 @@
+/*
+ * Day screen (design-spec §5, §12).
+ * Reference viewport: iPhone 17 Pro, 402 × 874 CSS at 3×. Page inset 16px.
+ *
+ * No fixed text heights anywhere — Dynamic Type and browser zoom must be able to grow
+ * the type without clipping (§11.5).
+ */
+
+.wp-day {
+  padding: 0 var(--wp-page-inset);
+}
+
+/* ── Header (§5.2) ──────────────────────────────────────────────────────────── */
+
+.wp-day-header {
+  position: relative;
+  padding: 18px 0 26px;
+}
+
+.wp-day-header::before {
+  content: '';
+  position: absolute;
+  inset: -18px calc(var(--wp-page-inset) * -1) auto;
+  height: 172px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wp-accent-supplement) 10%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.wp-day-header__row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wp-day-header__date {
+  font-family: var(--wp-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--wp-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+ * City is SANS (§11.4 retired the serif). Scale 36–44px per §11.5, clamped down because
+ * the bookend days hold "Taipei → Istanbul" and "Milan → Venice" rather than one word.
+ */
+/* Family stated explicitly: the legacy global heading rule sets a serif, and inheriting
+   the answer from a specificity tie is how this broke twice. */
+.wp-day-header__city {
+  position: relative;
+  font-family: var(--wp-font-sans);
+  margin-top: 20px;
+  font-size: var(--wp-page-title-size);
+  line-height: var(--wp-page-title-line);
+  font-weight: var(--wp-page-title-weight);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.wp-day-header__subtitle {
+  position: relative;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--wp-text-secondary);
+}
+
+/* Compact operational line — deliberately NOT a tile (hard rule 11). */
+.wp-day-header__constraint {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--wp-accent-lime);
+}
+
+/* ── Flow: cluster previews interleaved with event runs (§5.5) ───────────────── */
+
+.wp-day__flow {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: calc(var(--wp-nav-height) + env(safe-area-inset-bottom) + 32px);
+}
+
+/* ── Fixed events (§5.5, §14.10) ────────────────────────────────────────────── */
+
+/*
+ * No rail: no border-left, no ::before dot, no connector. The time column is the only
+ * chronological device.
+ */
+.wp-event-group {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wp-event {
+  display: grid;
+  /* Time column holds its width even when empty, so untimed rows stay aligned. */
+  grid-template-columns: 44px 18px 1fr;
+  align-items: start;
+  gap: 8px;
+}
+
+.wp-event__time {
+  font-family: var(--wp-font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--wp-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-event__icon {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  color: var(--wp-text-tertiary);
+}
+
+.wp-event__icon--transport {
+  color: var(--wp-accent-blue);
+}
+
+.wp-event__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wp-event__label {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--wp-text-secondary);
+}
+
+/* Source-backed leg duration / distance. Mono so the numbers align down the column. */
+.wp-event__meta {
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--wp-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-event__note {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--wp-text-tertiary);
+}
+
+/* Travel-only bookends: facts without a timeline. */
+.wp-day-bookend {
+  border-top: 1px solid color-mix(in srgb, var(--wp-accent-supplement) 30%, var(--wp-border-subtle));
+  padding-top: 18px;
+}
+
+.wp-day-bookend__copy {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--wp-text-secondary);
+  text-wrap: pretty;
+}
+
+/* ── Cluster preview (§5.3, §14.8) ──────────────────────────────────────────── */
+
+.wp-preview__hit {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wp-preview__hit:hover {
+  opacity: 1;
+}
+
+/*
+ * Geometry is reserved before the image resolves, so a slow connection cannot shift the
+ * layout (asset tracker: wrapper owns the aspect ratio, not the asset).
+ * Portrait-ish crop per §13.1 — explicitly not the retired 16:9 assumption.
+ */
+.wp-preview__hero {
+  position: relative;
+  /* PORTRAIT. Design-spec §13.1 calls for a strong portrait-ish crop and explicitly
+     retires the 16:9 assumption; 4/3 was a wrong turn. */
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  /* Inset card. Full bleed was asked for on the CLUSTER page; applying it here too was
+     my error. */
+  border-radius: var(--wp-radius-card);
+  background: var(--wp-bg-surface);
+}
+
+.wp-preview__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * While the real hero is being fetched and decoded. The supplied CL-PL0.webp is fully
+ * transparent, so this shimmer is what actually holds the space — if a placeholder with
+ * artwork is dropped in later it shows through on top with no code change.
+ */
+.wp-preview__hero.is-loading {
+  background: linear-gradient(
+    100deg,
+    var(--wp-bg-surface) 30%,
+    var(--wp-bg-elevated) 50%,
+    var(--wp-bg-surface) 70%
+  );
+  background-size: 220% 100%;
+  animation: wp-hero-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes wp-hero-shimmer {
+  from { background-position: 140% 0; }
+  to { background-position: -40% 0; }
+}
+
+/* Fade the real image in over the placeholder rather than swapping hard. */
+.wp-preview__hero:not(.is-loading) img {
+  animation: wp-hero-fade 220ms ease-out;
+}
+
+@keyframes wp-hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-preview__hero.is-loading {
+    animation: none;
+  }
+  .wp-preview__hero:not(.is-loading) img {
+    animation: none;
+  }
+}
+
+.wp-preview__identity {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Size comes from .wp-num. */
+.wp-preview__no {
+  color: var(--wp-accent-lime);
+}
+
+/* Scale comes from .wp-script; only colour is local. */
+.wp-preview__title {
+  color: var(--wp-text-primary);
+}
+
+/*
+ * With a hero, the handwritten title overlaps the image boundary (§5.3). Without one it
+ * simply sits inline — the overlap is an enhancement, not a requirement.
+ */
+/*
+ * The identity LEADS: number then script title, with the hero pulled up beneath so the
+ * title's lower portion overlaps the top of the image.
+ *
+ * The overlap is expressed in `em` of the title, not pixels, so it stays proportional
+ * across the clamp(40px, 13vw, 72px) range instead of drifting on narrow screens — the
+ * failure that clipped the title when a fixed -28px was used.
+ *
+ * The identity is a sibling of the hero rather than a child, so nothing depends on the
+ * hero's overflow:hidden and the title can never be clipped by its own frame.
+ */
+.wp-preview__identity--lead {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-align: left;
+  padding-left: 2px;
+  /*
+   * No overlap on the GROUP. The number must never be dragged over the photograph — it
+   * is an eyebrow and has to stay legible on the page background. The overlap lives on
+   * the title alone, below, so deepening it can only ever move the script.
+   */
+}
+
+.wp-preview__identity--lead .wp-preview__no {
+  display: block;
+  margin-bottom: -0.06em;
+}
+
+/*
+ * ONLY the script title overlaps the image. -0.24em is measured, not eyeballed:
+ * Stalemate's ink fills ~80% of its line box, so the box overlaps before the visible
+ * strokes do, and this lands the lower strokes about a fifth of the ink height over the
+ * top edge. In em so it holds across the clamp(82px, 22vw, 132px) range.
+ */
+/*
+ * 1. Indented past the number. The number is 24px mono, so "01" is a predictable ~29px
+ *    advance; 38px clears it plus a gap, and the script's tall letters no longer climb
+ *    into it.
+ * 2. -0.42em (was -0.24em) pulls the IMAGE further up without changing the title's own
+ *    height, which is what "keep the title, raise the image" means.
+ */
+.wp-preview__identity--lead .wp-preview__title {
+  display: inline-block;
+  margin-left: 38px;
+  /* Deep enough that the word BODY sits over the photograph, not just the descender of
+     a 'p'. At ~78px this puts roughly the lower half of the ink on the image. */
+  margin-bottom: -1.5em;
+}
+
+/* Scrim at the TOP now, where the title crosses the image. */
+.wp-preview__hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 34%;
+  background: linear-gradient(to bottom, rgba(8, 9, 11, 0.72), rgba(8, 9, 11, 0));
+  pointer-events: none;
+}
+
+.wp-preview--hero .wp-preview__title {
+  text-shadow: 0 2px 18px rgba(8, 9, 11, 0.7);
+}
+
+/* One inline contextual line replaces the old event rows. Quiet, and it must never
+   grow back into a schedule component. */
+/*
+ * Transport context is metadata, not a paragraph. Kept small and clamped to two lines
+ * so it can never grow into a block that pushes the first Cluster off the first screen.
+ */
+.wp-day__context {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--wp-text-tertiary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Apple Event and sunset: contextual copy belonging to its Cluster, never a schedule. */
+.wp-preview__context {
+  margin: 8px 0 0;
+  font-family: var(--wp-font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  color: var(--wp-text-secondary);
+}
+
+/* Optional cluster stays visually distinct but quiet (PRD P1.5). */
+.wp-preview__optional {
+  font-family: var(--wp-font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wp-text-tertiary);
+  border: 1px solid var(--wp-border-subtle);
+  border-radius: var(--wp-radius-pill);
+  padding: 1px 7px;
+}
+
+.wp-preview .wp-pill-row {
+  margin-top: 12px;
+}
+
+.wp-preview__facts {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+
+.wp-preview__fact {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.wp-preview__fact dt {
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  color: var(--wp-text-tertiary);
+}
+
+.wp-preview__fact dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--wp-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Way out of the Day page. Small and neutral — the accent belongs to the day's own
+   content, not to the exit. */
+.wp-day-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--wp-text-tertiary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sits under the image with the other metadata, not over the photograph. */
+.wp-preview__optional {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--wp-radius-pill);
+  border: 1px solid var(--wp-border-subtle);
+  color: var(--wp-text-tertiary);
+}

@@ -1,0 +1,365 @@
+/* ═══════════════════════════════════════════
+   Itinerary Page — Matches Figma: Trip_Details_Itinerary
+   Same header/bg pattern as TripDetail, Itinerary tab active
+   ═══════════════════════════════════════════ */
+
+.it-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Full-bleed background image */
+.it-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* Dark gradient overlay */
+.it-gradient {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(360deg, rgba(60, 60, 68, 0) 2.88%, rgba(15, 15, 15, 0.8) 16.83%, rgba(15, 15, 15, 0.8) 100%);
+  z-index: 0;
+}
+
+/* Content wrapper */
+.it-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 402px;
+  margin: 0 auto;
+}
+
+/* Fixed zone: header + title + tabs — floats above scroll */
+.it-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 62px 0 20px;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom,
+    rgba(15, 15, 15, 0.92) 0%,
+    rgba(15, 15, 15, 0.75) 75%,
+    transparent 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.it-fixed-inner {
+  max-width: 402px;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollable zone below fixed header */
+.it-scroll {
+  padding: 300px 22px 120px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Header ── */
+.it-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.it-back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.it-back:hover {
+  opacity: 1;
+}
+
+.it-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.it-menu-wrap {
+  position: relative;
+}
+
+.it-dots-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 15, 15, 0.2);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.it-dots-btn:hover {
+  background: rgba(15, 15, 15, 0.35);
+}
+
+.it-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 14px;
+  padding: 6px;
+  z-index: 20;
+  min-width: 160px;
+}
+
+.it-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #F5F5F7;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.it-dropdown button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.it-dropdown-danger {
+  color: #FF453A !important;
+}
+
+/* ── Trip title ── */
+.it-title {
+  font-family: 'DM Serif Display', var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 100%;
+  color: #F5F5F7;
+  margin: 0 0 20px 5px;
+}
+
+/* ── Tab bar ── */
+.it-tab-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  width: 100%;
+  height: 51px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 9999px;
+}
+
+.it-tab-active,
+.it-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  height: 100%;
+  border-radius: 9999px;
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.it-tab-active {
+  background: rgba(0, 134, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F5F5F7;
+}
+
+.it-tab {
+  background: transparent;
+  color: #8E8E93;
+  flex: 1;
+}
+
+.it-tab:hover {
+  color: #C7C7CC;
+}
+
+/* ── Day selector pills ── */
+.it-days {
+  display: flex;
+  gap: 9px;
+  margin: 0 -22px 24px 0;
+  padding: 4px 22px 4px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.it-days::-webkit-scrollbar {
+  display: none;
+}
+
+.it-day {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 32px;
+  gap: 10px;
+  width: 65px;
+  height: 85px;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  background: rgba(142, 142, 147, 0.4);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  border-radius: 9999px;
+}
+
+.it-day-label {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+  text-transform: uppercase;
+  color: #F5F5F7;
+  text-align: center;
+}
+
+.it-day-num {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 100%;
+  color: #F5F5F7;
+  text-align: center;
+}
+
+/* Selected day pill */
+.it-day.selected {
+  background: rgba(255, 153, 0, 0.8);
+}
+
+.it-day.selected .it-day-label {
+  color: #2C2C2E;
+  font-weight: 700;
+}
+
+.it-day.selected .it-day-num {
+  color: #0F0F0F;
+}
+
+/* Day with items (not selected) */
+.it-day.has-items .it-day-label {
+  color: #FF9900;
+}
+
+.it-day.has-items .it-day-num {
+  color: #FF9900;
+}
+
+/* ── Activity cards list ── */
+.it-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.it-empty {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.it-empty p {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  color: #8E8E93;
+}
+
+/* ── Add activity button ── */
+.it-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto 0;
+  padding: 12px 24px;
+  background: rgba(245, 245, 247, 0.15);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  border: 1px dashed rgba(245, 245, 247, 0.3);
+  border-radius: 16px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 358px;
+}
+
+.it-add-btn span {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: #F5F5F7;
+}
+
+.it-add-btn:active {
+  background: rgba(245, 245, 247, 0.25);
+}
+
+/* ── Bottom scroll edge effect ── */
+.it-scroll-edge {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 86px;
+  background: linear-gradient(360deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Back link ── */
+.it-back-link {
+  background: none;
+  border: none;
+  color: #0086FF;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+}

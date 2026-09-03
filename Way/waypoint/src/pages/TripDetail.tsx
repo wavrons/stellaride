@@ -3,8 +3,8 @@ import { ArrowLeft, DotsThree, UsersThree, MapPin, HouseLine } from '@phosphor-i
 import { getTripById } from '@/data/sampleTrips';
 import { FlightCard } from '@/components/features/FlightCard';
 import { Footer, IconButton } from '@/components/ui';
-import cityTripImage from '../../../2_local-img/binmassam-tokyo-4807294_1920.jpg';
-import springTripImage from '../../../2_local-img/deltaworks-cherry-blossoms-301253_1920.jpg';
+import cityTripImage from '@/assets/binmassam-tokyo-4807294_1920.jpg';
+import springTripImage from '@/assets/deltaworks-cherry-blossoms-301253_1920.jpg';
 import type { CSSProperties } from 'react';
 import './TripDetail.css';
 

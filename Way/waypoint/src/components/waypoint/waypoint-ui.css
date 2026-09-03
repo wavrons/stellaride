@@ -1,0 +1,151 @@
+/* Shared v5.5 chrome: compact pills and the Liquid Glass bottom nav. */
+
+/* ── MetaPill (design-spec §5.4, §14.9) ─────────────────────────────────────── */
+
+.wp-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.wp-pill {
+  --wp-pill-tone: var(--wp-text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--wp-pill-tone) 28%, transparent);
+  border-radius: var(--wp-radius-pill);
+  background: color-mix(in srgb, var(--wp-pill-tone) 7%, transparent);
+  color: var(--wp-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.wp-pill__icon {
+  display: inline-flex;
+  color: var(--wp-pill-tone);
+}
+
+.wp-pill--transport {
+  --wp-pill-tone: var(--wp-accent-secondary);
+}
+
+.wp-pill--duration {
+  --wp-pill-tone: var(--wp-accent-cyan);
+}
+
+.wp-pill--price {
+  --wp-pill-tone: var(--wp-accent-gold);
+}
+
+.wp-pill--time,
+.wp-pill--info {
+  --wp-pill-tone: var(--wp-accent-supplement);
+}
+
+.wp-pill--accent {
+  --wp-pill-tone: var(--wp-accent-lime);
+  color: var(--wp-accent-lime);
+}
+
+.wp-pill__label {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── BottomNav (design-spec §3.1, §14.2) ────────────────────────────────────── */
+
+/*
+ * Floating Liquid Glass pill, not an edge-to-edge bar: inset from all sides so content
+ * shows through around it, which is what makes the material read as glass at all.
+ * A full-bleed bar with a top border reads as a solid footer no matter how much blur
+ * is applied.
+ */
+.wp-nav {
+  --wp-nav-padding: 5px;
+  --wp-nav-count: 3;
+  --wp-nav-index: 0;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(var(--wp-nav-count), minmax(74px, 1fr));
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: var(--wp-nav-padding);
+  border-radius: var(--wp-radius-pill);
+  background: rgba(28, 30, 36, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  /* The inset highlight is what gives the rim its lit edge. */
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+
+.wp-nav__indicator {
+  position: absolute;
+  top: var(--wp-nav-padding);
+  bottom: var(--wp-nav-padding);
+  left: var(--wp-nav-padding);
+  z-index: 0;
+  width: calc((100% - (var(--wp-nav-padding) * 2)) / var(--wp-nav-count));
+  border-radius: var(--wp-radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateX(calc(var(--wp-nav-index) * 100%));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* No backdrop-filter (older iOS / reduced transparency): fall back to an opaque pill
+   rather than a washed-out translucent one that makes the labels unreadable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .wp-nav {
+    background: rgba(21, 23, 27, 0.97);
+  }
+}
+
+.wp-nav__item {
+  position: relative;
+  z-index: 1;
+  /* 44px minimum touch target (design-spec §18). */
+  min-width: 72px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--wp-radius-pill);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--wp-text-tertiary);
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.wp-nav__item:hover {
+  opacity: 1;
+  color: var(--wp-text-secondary);
+}
+
+/* Active nav state is one of the few sanctioned lime uses (§10.2). */
+/* The active tab gets its own lit capsule inside the pill, as in the iOS treatment. */
+.wp-nav__item.active {
+  color: var(--wp-accent-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-nav__indicator,
+  .wp-nav__item {
+    transition: none;
+  }
+}

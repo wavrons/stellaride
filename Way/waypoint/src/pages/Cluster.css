@@ -1,0 +1,39 @@
+@import '../styles/waypoint.css';
+
+.wp-cluster-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/*
+ * The layer that blurs (design-spec §8.2, hard rule 17).
+ *
+ * `will-change: filter` matters here: blurring a full page is GPU-heavy, and without the
+ * hint Safari re-rasterises the layer mid-animation and the transition visibly stutters
+ * on a phone.
+ *
+ * No `overflow: hidden` and no fixed height — the page scrolls normally, so its scroll
+ * position is inherently preserved while an overlay is open and Item Detail closes back
+ * to the exact prior context (§15.1) with no save/restore bookkeeping.
+ */
+.wp-page-layer {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  will-change: filter;
+}
+
+.wp-cluster-page__status {
+  padding: 48px var(--wp-page-inset);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--wp-text-tertiary);
+}
+
+/* Wide viewport keeps a readable measure; the Side Panel slides in beside it (§8.3). */
+@media (min-width: 700px) {
+  .wp-cluster {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}

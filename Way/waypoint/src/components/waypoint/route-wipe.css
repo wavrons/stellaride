@@ -1,0 +1,64 @@
+@import '../../styles/waypoint.css';
+
+.wp-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--wp-accent-supplement) 100%, white 10%),
+      var(--wp-accent-supplement)
+    );
+  overflow: hidden;
+}
+
+.wp-wipe__quote {
+  width: min(680px, calc(100vw - 48px));
+  margin: 0;
+  color: #08090b;
+  font-family: var(--wp-font-script);
+  font-size: clamp(54px, 17vw, 104px);
+  line-height: 0.8;
+  text-align: center;
+  letter-spacing: 0;
+  transform: translateY(-2vh);
+}
+
+.wp-wipe--cover {
+  clip-path: inset(0 0 100% 0);
+  animation: wp-wipe-cover 500ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.wp-wipe--reveal {
+  clip-path: inset(0 0 0 0);
+  animation: wp-wipe-reveal 500ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes wp-wipe-cover {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes wp-wipe-reveal {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-wipe {
+    animation-duration: 1ms;
+    opacity: 0;
+  }
+}

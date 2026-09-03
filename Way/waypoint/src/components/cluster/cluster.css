@@ -1,0 +1,362 @@
+/* Cluster full page (design-spec §6). No bottom nav here — hard rule 14. */
+
+.wp-cluster {
+  padding: 0 var(--wp-page-inset) 48px;
+}
+
+/* ── Header (§6.2) ──────────────────────────────────────────────────────────── */
+
+.wp-cluster-header {
+  position: relative;
+  padding: 12px 0 18px;
+}
+
+.wp-cluster-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12px calc(var(--wp-page-inset) * -1) auto;
+  height: 150px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wp-accent-supplement) 9%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.wp-cluster-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  /* 44px tall target (§18) without pushing the layout down. */
+  min-height: 44px;
+  margin-left: -4px;
+  padding: 0 4px;
+  font-family: var(--wp-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--wp-text-tertiary);
+  text-decoration: none;
+}
+
+.wp-cluster-header__back:hover {
+  color: var(--wp-text-primary);
+  opacity: 1;
+}
+
+.wp-cluster-header__eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.wp-cluster-header__theme {
+  color: var(--wp-accent-supplement);
+}
+
+/* Scale comes from .wp-script, so the Day preview and this page cannot drift apart. */
+/* Same composition as the Day preview: clear of the number, one editorial group. */
+.wp-cluster-header__title {
+  margin-top: 4px;
+  margin-left: 38px;
+}
+
+/*
+ * The header overlaps the Primary Place image below it, same composition as the Day
+ * preview. That image is 4/3 rather than 4/5, so its height is 0.75x the content width:
+ *
+ *   image height = 0.75 x (100vw - 2 x inset)
+ *   20% of it    = 0.15 x (100vw - 2 x inset)
+ */
+.wp-cluster-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(-0.15 * (100vw - 2 * var(--wp-page-inset)));
+}
+
+/* ── Shared place media: its own hit target (§7, hard rule 9) ───────────────── */
+
+.wp-media {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--wp-radius-card);
+  background: var(--wp-bg-surface);
+}
+
+.wp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Geometry is reserved before the image resolves, so nothing shifts on a slow network. */
+.wp-media--primary {
+  aspect-ratio: 4 / 3;
+  /* Full bleed, matching the Day hero. */
+  margin-left: calc(var(--wp-page-inset) * -1);
+  margin-right: calc(var(--wp-page-inset) * -1);
+  width: calc(100% + var(--wp-page-inset) * 2);
+  border-radius: 0;
+}
+
+/* Geometry only. No background, no shimmer — the transparent placeholder shows the
+   page beneath, and the frame exists purely so nothing shifts when the image lands. */
+.wp-media--reserved {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  pointer-events: none;
+}
+
+.wp-media--reserved img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-media--thumb {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  aspect-ratio: 1;
+}
+
+.wp-media--card {
+  aspect-ratio: 3 / 2;
+}
+
+/* ── Primary place (§6.3) ───────────────────────────────────────────────────── */
+
+.wp-primary__body {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+
+.wp-primary__title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.wp-primary__summary {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--wp-text-secondary);
+}
+
+.wp-primary__more {
+  color: var(--wp-text-tertiary);
+}
+
+.wp-primary .wp-pill-row {
+  margin-top: 12px;
+}
+
+.wp-cluster__intro {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--wp-text-secondary);
+}
+
+/* ── Walkthrough rows (§6.5) ────────────────────────────────────────────────── */
+
+.wp-cluster__flow {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.wp-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  /* Keeps the body a comfortable target even as a text-only row (§18). */
+  min-height: 44px;
+  justify-content: center;
+  text-align: left;
+  color: inherit;
+}
+
+.wp-row__title {
+  font-size: 17px;
+  line-height: 23px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wp-row__copy {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--wp-text-secondary);
+  /* Short recognition copy only — the full prose is in Item Detail. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wp-row__meta {
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--wp-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Decision swimlane (§6.6) ───────────────────────────────────────────────── */
+
+.wp-lane__label {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--wp-text-primary);
+}
+
+/*
+ * Local horizontal scroll, LEFT-ALIGNED with the section heading and body copy.
+ *
+ * Previously this bled to both edges (negative margin on left and right). The left
+ * bleed put the first card's origin at the viewport edge, so at any scroll offset — and
+ * on any browser that drops the compensating scroll padding — the first card was clipped
+ * against text that is inset. The rail now starts exactly on the content inset and
+ * bleeds only to the RIGHT, which still lets a partially visible card signal more
+ * content without ever cutting the first one.
+ */
+.wp-lane__track {
+  margin: 10px calc(var(--wp-page-inset) * -1) 0 0;
+  padding: 0 var(--wp-page-inset) 0 0;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.wp-lane__track::-webkit-scrollbar {
+  display: none;
+}
+
+.wp-lane__card {
+  flex: none;
+  width: 62%;
+  max-width: 240px;
+  scroll-snap-align: start;
+  border: 1px solid var(--wp-border-subtle);
+  border-radius: var(--wp-radius-card);
+  padding: 10px;
+  background: var(--wp-bg-surface);
+}
+
+.wp-lane__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+
+.wp-lane__card .wp-media {
+  margin-bottom: 8px;
+}
+
+.wp-lane__title {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.wp-lane__meta {
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--wp-text-tertiary);
+}
+
+@media (min-width: 700px) {
+  .wp-lane__card {
+    width: 220px;
+  }
+}
+
+/* Bottom Sheet trigger for the cluster's long-form description. Quiet: the preview
+   above is the page's copy, this is the way to the rest of it. */
+.wp-cluster__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: -4px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--wp-accent-lime);
+  font-family: var(--wp-font-sans);
+  font-size: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Walkthrough row head ───────────────────────────────────────────────────
+   Title left, walk time as a tag on the same line, right-aligned. */
+.wp-row__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+/*
+ * Blue carries transport and information (§10.1). A walk leg is transport, so it takes
+ * the secondary accent — the same language as the transport pill, rather than colour
+ * appearing on exactly one component and nowhere else.
+ */
+.wp-row__walk {
+  flex: 0 0 auto;
+  font-family: var(--wp-font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  padding: 2px 8px;
+  border-radius: var(--wp-radius-pill);
+  border: 1px solid rgba(110, 167, 255, 0.28);
+  color: var(--wp-accent-secondary);
+  white-space: nowrap;
+}
+
+/*
+ * The primary image fades into the page at its top edge instead of ending on a hard
+ * line under the title. A mask, not an overlay, so it works over any background.
+ */
+.wp-media--primary,
+.wp-media--reserved {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+}

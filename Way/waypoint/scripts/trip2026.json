@@ -1,0 +1,4824 @@
+{
+  "trip": {
+    "title": "Project Croatia 2026",
+    "startDate": "2026-09-05",
+    "endDate": "2026-09-14",
+    "destinations": [
+      "Venice",
+      "Pula",
+      "Rovinj",
+      "Milan"
+    ],
+    "editorial": {
+      "intro": {
+        "zh-Hant": "這趟十天的旅程從台北出發，經 Istanbul 轉機抵達 Venice，再沿亞得里亞海進入 Istria。幾天以 Pula 為基地，在 Rovinj 的 9/9 傍晚保留給 Old Town、19:00 Apple Special Event 與 19:28 日落，接著轉往 Milan，最後回到 Venice 踏上返程。"
+      },
+      "introMarks": {
+        "zh-Hant": [
+          {
+            "text": "Pula",
+            "style": "underline"
+          },
+          {
+            "text": "Rovinj",
+            "style": "circle"
+          },
+          {
+            "text": "9/9",
+            "style": "circle"
+          },
+          {
+            "text": "19:00",
+            "style": "circle"
+          },
+          {
+            "text": "Apple Special Event",
+            "style": "underline"
+          },
+          {
+            "text": "Milan",
+            "style": "underline"
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "no": "00",
+          "title": "DEPARTURE",
+          "dateStart": "2026-09-05",
+          "dateEnd": "2026-09-05",
+          "base": null,
+          "intro": {
+            "zh-Hant": "從台北出發，搭 TK25 前往 Istanbul，隔日轉機前往 Venice。"
+          },
+          "introMarks": {
+            "zh-Hant": [
+              {
+                "text": "TK25",
+                "style": "underline"
+              }
+            ]
+          },
+          "dayNos": [
+            1
+          ],
+          "ord": 0
+        },
+        {
+          "no": "01",
+          "title": "VENICE",
+          "dateStart": "2026-09-06",
+          "dateEnd": "2026-09-06",
+          "base": null,
+          "intro": {
+            "zh-Hant": "抵達 Venice 後先完成 Mestre 的行李與住宿流程，再進入 San Marco、Rialto；Dorsoduro 視時間與體力保留彈性。"
+          },
+          "introMarks": {
+            "zh-Hant": [
+              {
+                "text": "Venice",
+                "style": "underline"
+              },
+              {
+                "text": "San Marco",
+                "style": "circle"
+              }
+            ]
+          },
+          "dayNos": [
+            2
+          ],
+          "ord": 1
+        },
+        {
+          "no": "02",
+          "title": "ISTRIA",
+          "dateStart": "2026-09-07",
+          "dateEnd": "2026-09-10",
+          "base": {
+            "en": "Pula",
+            "zh-Hant": "普拉"
+          },
+          "intro": {
+            "zh-Hant": "以 Pula 為基地，先在 Verudela 放慢腳步，接著走進 Pula 的羅馬遺跡，再前往 Rovinj 舊城與日落，最後把一天留給 Kamenjak 的海岸。"
+          },
+          "introMarks": {
+            "zh-Hant": [
+              {
+                "text": "Pula",
+                "style": "underline"
+              },
+              {
+                "text": "Rovinj",
+                "style": "circle"
+              },
+              {
+                "text": "Kamenjak",
+                "style": "underline"
+              }
+            ]
+          },
+          "dayNos": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "ord": 2
+        },
+        {
+          "no": "03",
+          "title": "MILAN",
+          "dateStart": "2026-09-11",
+          "dateEnd": "2026-09-12",
+          "base": {
+            "en": "Milan",
+            "zh-Hant": "米蘭"
+          },
+          "intro": {
+            "zh-Hant": "從 Pula 經 Mestre 抵達 Milan，第一晚先完成 RIMOWA 購物與市中心夜間散步；隔天早上上 Duomo Rooftop，再走向 Castello 與 Sempione，晚上返回 Venice。"
+          },
+          "introMarks": {
+            "zh-Hant": [
+              {
+                "text": "RIMOWA",
+                "style": "circle"
+              },
+              {
+                "text": "Duomo Rooftop",
+                "style": "underline"
+              }
+            ]
+          },
+          "dayNos": [
+            7,
+            8
+          ],
+          "ord": 3
+        },
+        {
+          "no": "04",
+          "title": "VENICE RETURN",
+          "dateStart": "2026-09-13",
+          "dateEnd": "2026-09-13",
+          "base": null,
+          "intro": {
+            "zh-Hant": "返程前把上午留給 Cannaregio，之後回 Mestre 取行李並前往 VCE，晚間飛往 Istanbul。"
+          },
+          "introMarks": {
+            "zh-Hant": [
+              {
+                "text": "Cannaregio",
+                "style": "underline"
+              },
+              {
+                "text": "VCE",
+                "style": "circle"
+              }
+            ]
+          },
+          "dayNos": [
+            9
+          ],
+          "ord": 4
+        },
+        {
+          "no": "05",
+          "title": "HOME",
+          "dateStart": "2026-09-14",
+          "dateEnd": "2026-09-14",
+          "base": null,
+          "intro": {
+            "zh-Hant": "從 Istanbul 搭 TK24 返回 Taipei。"
+          },
+          "introMarks": {
+            "zh-Hant": [
+              {
+                "text": "TK24",
+                "style": "underline"
+              }
+            ]
+          },
+          "dayNos": [
+            10
+          ],
+          "ord": 5
+        }
+      ],
+      "splashImage": null
+    }
+  },
+  "places": [
+    {
+      "slug": "doges-palace",
+      "name": "Doge's Palace",
+      "localizedName": {
+        "zh-Hant": "總督宮"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "威尼斯共和國的權力中心，哥德式立面下是總督的居所與議事廳，內部連著嘆息橋通往舊監獄。",
+        "en": "The seat of the Venetian Republic — Gothic façade, the Doge's apartments and council chambers, linked by the Bridge of Sighs to the old prisons."
+      },
+      "durationMinutes": {
+        "min": 90,
+        "max": 120
+      },
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "09:00",
+            "close": "19:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": "18:00",
+      "price": null,
+      "reservation": "required",
+      "reservationTime": "15:00",
+      "reservationApproximate": true,
+      "note": null,
+      "image": null,
+      "address": "P.za San Marco, 1, 30124 Venezia VE, Italy",
+      "lat": 45.43367,
+      "lng": 12.34042,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "st-marks-basilica",
+      "name": "St. Mark's Basilica",
+      "localizedName": {
+        "zh-Hant": "聖馬可大教堂"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "聖馬可廣場上的拜占庭式主教座堂，內部金色馬賽克是威尼斯與東方貿易的直接證據。",
+        "en": "Venice's Byzantine cathedral on St. Mark's Square, its gold mosaics a direct record of the city's trade with the East."
+      },
+      "durationMinutes": {
+        "min": 30,
+        "max": 45
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "recommended",
+      "reservationTime": "14:30",
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "約 17:15 關閉"
+      },
+      "image": null,
+      "address": "P.za San Marco, 328, 30124 Venezia VE, Italy",
+      "lat": 45.434444,
+      "lng": 12.339722,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "st-marks-campanile",
+      "name": "St. Mark's Campanile",
+      "localizedName": {
+        "zh-Hant": "聖馬可鐘樓"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "廣場旁的鐘樓，登頂後可俯瞰整個聖馬可與潟湖，是建立威尼斯方向感最快的方式。",
+        "en": "The campanile beside the square; the climb gives you all of San Marco and the lagoon at once — the fastest way to get your bearings in Venice."
+      },
+      "durationMinutes": {
+        "min": 30,
+        "max": 45
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Piazza San Marco, 30124 Venezia VE, Italy",
+      "lat": 45.434028,
+      "lng": 12.339028,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "bridge-of-sighs",
+      "name": "Bridge of Sighs",
+      "localizedName": {
+        "zh-Hant": "嘆息橋"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "連接總督宮與舊監獄的封閉石橋，從外側的橋上觀看角度最好。",
+        "en": "The enclosed stone bridge from the Doge's Palace to the old prisons; the view is best from the bridge outside it."
+      },
+      "durationMinutes": {
+        "min": 10,
+        "max": 15
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ponte dei Sospiri, 30124 Venezia VE, Italy",
+      "lat": 45.434056,
+      "lng": 12.340861,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "caffe-florian",
+      "name": "Caffè Florian",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "San Marco 廣場上的歷史咖啡館，重點不是「快速喝咖啡」，而是坐進一個非常正式、觀光價格也很正式的老派場景。適合當成 Venice 第一日的儀式感停留，喝咖啡、甜點或簡單 light meal，感受 18、19 世紀咖啡館室內和廣場氛圍。",
+        "en": "A historic café on Piazza San Marco, better treated as a ceremonial Venice stop than a quick caffeine run. Expect ornate old-world rooms, premium pricing, coffee, desserts, and light food in one of the city's most recognizable settings."
+      },
+      "durationMinutes": {
+        "min": 30,
+        "max": 45
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 20,
+        "max": 35,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Piazza San Marco 57, 30124 Venezia VE, Italy",
+      "lat": 45.4336,
+      "lng": 12.33828,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "anonimo-veneziano",
+      "name": "Ristorante Anonimo Veneziano",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "San Marco 一帶的義式、海鮮餐廳，位置接近 Teatro La Fenice，適合在核心區需要一個正餐選項時使用。它不是目的地型 fine dining，比較像「人在 San Marco 附近，不想再跨區找飯」時的方便選擇；近期評價裡有價格與服務爭議，點魚類按重量時要特別確認。",
+        "en": "An Italian and seafood restaurant near Teatro La Fenice in the San Marco area. It works as a practical meal option when you are already nearby, but it is not the kind of restaurant I would build the evening around; confirm pricing carefully, especially for fish sold by weight."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 40,
+        "max": 60,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Calle del Frutarol, San Marco 1847, 30124 Venezia VE, Italy",
+      "lat": 45.43483,
+      "lng": 12.33403,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "dona-onesta",
+      "name": "Trattoria Dona Onesta",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Dorsoduro 的運河邊 trattoria，主打義大利與威尼斯傳統口味，特色是靠水露台和比較親密的街區感。適合想離開 San Marco 人潮、找一間有 Venice 氣氛但不太像大型觀光餐廳的地方。",
+        "en": "A canal-side trattoria in Dorsoduro serving Italian and Venetian classics. Its appeal is the intimate terrace and neighborhood atmosphere, making it a useful alternative when you want to step away from the densest San Marco crowds."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 25,
+        "max": 40,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Dorsoduro 3922, 30123 Venezia VE, Italy",
+      "lat": 45.43572,
+      "lng": 12.32634,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "rialto-bridge",
+      "name": "Rialto Bridge",
+      "localizedName": {
+        "zh-Hant": "里阿爾托橋"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "大運河上最古老的橋，兩側商鋪夾道，是威尼斯日常面的起點。",
+        "en": "The oldest bridge on the Grand Canal, lined with shops — where the everyday side of Venice begins."
+      },
+      "durationMinutes": {
+        "min": 20,
+        "max": 30
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ponte di Rialto, 30125 Venezia VE, Italy",
+      "lat": 45.43804,
+      "lng": 12.3359,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "rialto-market",
+      "name": "Rialto Market",
+      "localizedName": {
+        "zh-Hant": "里阿爾托市場"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "運河邊的魚市與蔬果市場，清晨最熱鬧，週日多數攤位休息。",
+        "en": "The fish and produce market by the canal — busiest early, and most stalls close on Sunday."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "週日多數攤位休息"
+      },
+      "image": null,
+      "address": "Campo della Pescaria, San Polo, 30125 Venezia VE, Italy",
+      "lat": 45.43959,
+      "lng": 12.33458,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "gelateria-da-mamo",
+      "name": "Da Mamo",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Rialto 附近的小型 restaurant-pizzeria，主打威尼斯/義式料理和披薩，座位不多，偏家庭式、親近而不是高級。適合想在 Rialto 和 San Marco 之間找一個穩定、簡單、可以坐下吃的選項。",
+        "en": "A small restaurant-pizzeria near Rialto, focused on traditional Venetian and Italian cooking plus pizza. It is more intimate and casual than grand, useful when you want a seated meal in the Rialto-San Marco corridor without turning dinner into a project."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 3,
+        "max": 6,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Calle dei Stagneri 5251, 30124 Venezia VE, Italy",
+      "lat": 45.43729,
+      "lng": 12.337,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "bacaro-al-merca",
+      "name": "Bacaro al Mercà",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Rialto Market 旁很小的 bacaro，重點是站著喝一杯、吃 cicchetti 或小 panino，不是坐下慢慢吃正餐。適合 aperitivo、快速補給、感受市場周邊酒吧文化；如果你期待舒適座位和完整晚餐，它會讓你覺得「這就一個窗口」。",
+        "en": "A tiny bacaro beside Rialto Market, best for standing with a glass of wine and a few cicchetti or small sandwiches. Think quick aperitivo and local market energy, not a comfortable sit-down dinner."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 15,
+        "max": 25,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Campo Bella Vienna 213, 30125 Venezia VE, Italy",
+      "lat": 45.43898,
+      "lng": 12.33504,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "accademia-bridge",
+      "name": "Accademia Bridge",
+      "localizedName": {
+        "zh-Hant": "學院橋"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "大運河上的木橋，往 Dorsoduro 的入口，橋上是拍運河的經典位置。",
+        "en": "The wooden bridge over the Grand Canal into Dorsoduro, and the classic spot to photograph it."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ponte dell'Accademia, 30123 Venezia VE, Italy",
+      "lat": 45.43166,
+      "lng": 12.32891,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "zattere",
+      "name": "Zattere",
+      "localizedName": {
+        "zh-Hant": "扎泰雷河岸"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "Dorsoduro 南緣的長堤，面向 Giudecca 運河，午後光線好、人少，適合慢走。",
+        "en": "Dorsoduro's long southern promenade facing the Giudecca canal — good afternoon light, few crowds, made for walking slowly."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "河岸散步"
+      },
+      "image": null,
+      "address": "Fondamenta delle Zattere, Dorsoduro, 30123 Venezia VE, Italy",
+      "lat": 45.429343,
+      "lng": 12.326573,
+      "locationKind": "street",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "accademia-gallery",
+      "name": "Gallerie dell'Accademia",
+      "localizedName": {
+        "zh-Hant": "學院美術館"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "威尼斯畫派的主要收藏，貝里尼、提香、丁托列托都在這裡。",
+        "en": "The main collection of Venetian painting — Bellini, Titian, Tintoretto."
+      },
+      "durationMinutes": {
+        "min": 90,
+        "max": 120
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "可延伸行程"
+      },
+      "image": null,
+      "address": "Campo della Carità, Dorsoduro 1050, 30123 Venezia VE, Italy",
+      "lat": 45.431078,
+      "lng": 12.328139,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "aquarium-pula",
+      "name": "Aquarium Pula",
+      "localizedName": {
+        "zh-Hant": "普拉水族館"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "設在十九世紀 Verudela 砲台裡的水族館，展示亞得里亞海的海洋生物與海龜復育。",
+        "en": "An aquarium inside the 19th-century Fort Verudela, showing Adriatic marine life and a sea-turtle rescue programme."
+      },
+      "durationMinutes": {
+        "min": 60,
+        "max": 90
+      },
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "09:00",
+            "close": "21:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": "19:30",
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Verudella 33, 52100 Pula, Croatia",
+      "lat": 44.83652,
+      "lng": 13.8317,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "verudela-waterfront",
+      "name": "Verudela Waterfront",
+      "localizedName": {
+        "zh-Hant": "韋魯德拉海濱"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "Verudela 半島的岩岸與步道，飯店區走幾分鐘就到，適合傍晚散步。",
+        "en": "The rocky shore and paths around the Verudela peninsula, minutes from the hotels — an easy evening walk."
+      },
+      "durationMinutes": {
+        "min": 45,
+        "max": 90
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Verudela waterfront, 52100 Pula, Croatia",
+      "lat": 44.83735,
+      "lng": 13.83509,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "ambrela-beach",
+      "name": "Ambrela Beach",
+      "localizedName": {
+        "zh-Hant": "安布雷拉海灘"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "Verudela 的藍旗海灘，松林邊的礫石岸，設施完整、水質清澈。",
+        "en": "Verudela's Blue Flag beach — pebble shore under pines, well equipped and clear water."
+      },
+      "durationMinutes": {
+        "min": 60,
+        "max": 60
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ambrela Beach, Verudela, 52100 Pula, Croatia",
+      "lat": 44.8393,
+      "lng": 13.83179,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "espressamente-illy",
+      "name": "Espressamente Illy",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Park Plaza Verudela 裡的咖啡點，在 reception 附近，有室內與戶外座位。它的功能很清楚：抵達日或海岸散步中補咖啡、休息、等人，不是特地跨區前往的餐飲目的地。",
+        "en": "A coffee spot inside Park Plaza Verudela near reception, with indoor and outdoor seating. Its role is practical: coffee, a pause, or a meeting point during the Verudela day, not a destination restaurant."
+      },
+      "durationMinutes": null,
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "07:00",
+            "close": "20:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 8,
+        "max": 15,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Park Plaza Verudela Pula, Verudella 11, 52100 Pula, Croatia",
+      "lat": 44.837148,
+      "lng": 13.837068,
+      "locationKind": "poi",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "lobby-bar",
+      "name": "Lobby Bar",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "飯店主酒吧，優點是方便、視野好，可以喝飲料、雞尾酒或吃簡單 light meal。適合抵達後不想再移動、或天氣/體力不適合外出時使用；它是「舒適備援」，不是城市探索的主角。",
+        "en": "The hotel's main bar, useful for drinks, cocktails, and light food with Adriatic views. Best as a comfortable fallback when you are tired, weather is awkward, or you simply do not want another transfer."
+      },
+      "durationMinutes": null,
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "07:00",
+            "close": "23:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 10,
+        "max": 20,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Park Plaza Histria Pula, Verudella 17, 52100 Pula, Croatia",
+      "lat": 44.83624,
+      "lng": 13.83953,
+      "locationKind": "poi",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "ribarska-koliba",
+      "name": "Taverna Ribarska Koliba",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Verudela marina 附近的老牌海鮮餐廳，偏正式，視野和海鮮是主賣點。適合想吃比較像一頓完整晚餐的時候，尤其是魚、貝類、當日漁獲；價格會比一般簡餐高，旺季最好訂位。",
+        "en": "A long-running seafood restaurant near Marina Veruda, more polished and dinner-oriented than casual. Go for local fish, shellfish, and a proper sea-view meal; it is a higher-end choice, and reservations are wise in season."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 25,
+        "max": 40,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Verudela 3, 52100 Pula, Croatia",
+      "lat": 44.84121,
+      "lng": 13.83973,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "lungo-mare",
+      "name": "Brioni Lungo Mare",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Grand Hotel Brioni 的海邊 bistro / restaurant，位置直接靠近海灘與地中海植栽，氣氛比市中心餐廳更 resort。適合 Verudela 海岸日的午餐或早晚餐，重點是海景、輕鬆、飯店級服務和海鮮/清爽餐點。",
+        "en": "A seaside bistro at Grand Hotel Brioni, set above the beach with a resort-like atmosphere. It suits a relaxed Verudela coastal meal, especially if you want sea views, hotel-level comfort, and lighter Mediterranean or seafood-leaning food."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 30,
+        "max": 50,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Verudela 16, 52100 Pula, Croatia",
+      "lat": 44.837977,
+      "lng": 13.829761,
+      "locationKind": "poi",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "pula-arena",
+      "name": "Pula Arena",
+      "localizedName": {
+        "zh-Hant": "普拉競技場"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "保存最完整的六座羅馬圓形競技場之一，外牆三層拱圈完整留存，至今仍辦演出。",
+        "en": "One of the six best-preserved Roman amphitheatres, its three tiers of outer arches still complete — and still used for performances."
+      },
+      "durationMinutes": {
+        "min": 60,
+        "max": 90
+      },
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": "20:00",
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": null,
+        "max": null,
+        "basis": "admission",
+        "approximate": true,
+        "tiers": [
+          {
+            "type": "adult",
+            "amount": 10
+          },
+          {
+            "type": "student",
+            "amount": 6
+          },
+          {
+            "type": "child",
+            "amount": 5
+          }
+        ]
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "可現場購票；最後售票 20:00"
+      },
+      "image": null,
+      "address": "Flavijevska ul., 52100 Pula, Croatia",
+      "lat": 44.87323,
+      "lng": 13.85025,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "twin-gate",
+      "name": "Twin Gate",
+      "localizedName": {
+        "zh-Hant": "雙子門"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "羅馬時期城牆的雙拱門，通往考古公園的入口。",
+        "en": "A twin-arched Roman city gate, the way through to the archaeological park."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Carrarina ul., 52100 Pula, Croatia",
+      "lat": 44.8709,
+      "lng": 13.84769,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "gate-of-hercules",
+      "name": "Gate of Hercules",
+      "localizedName": {
+        "zh-Hant": "赫丘力門"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "普拉現存最古老的羅馬城門，拱頂上還看得見赫丘力的頭像浮雕。",
+        "en": "Pula's oldest surviving Roman gate; Hercules' head is still carved into the keystone."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Carrarina ul., 52100 Pula, Croatia",
+      "lat": 44.870161,
+      "lng": 13.848,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "arch-of-the-sergii",
+      "name": "Arch of the Sergii",
+      "localizedName": {
+        "zh-Hant": "塞吉凱旋門"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "西元前一世紀的凱旋門，舊城步行區的起點。",
+        "en": "A first-century BC triumphal arch, and the start of the old town’s pedestrian stretch."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Flanatička ul. 2, 52100 Pula, Croatia",
+      "lat": 44.86828,
+      "lng": 13.84694,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "forum-square",
+      "name": "Forum Square",
+      "localizedName": {
+        "zh-Hant": "論壇廣場"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "普拉的古羅馬廣場，兩千年來一直是城市的中心，四周是咖啡座。",
+        "en": "Pula's Roman forum — the centre of the city for two thousand years, now ringed with cafés."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Forum, 52100 Pula, Croatia",
+      "lat": 44.86995,
+      "lng": 13.84205,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "temple-of-augustus",
+      "name": "Temple of Augustus",
+      "localizedName": {
+        "zh-Hant": "奧古斯都神廟"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "Forum 廣場上的奧古斯都神廟，一世紀初建成，二戰後依原貌重建。",
+        "en": "The Temple of Augustus on the forum, built in the early first century and rebuilt to its original form after the Second World War."
+      },
+      "durationMinutes": null,
+      "openingHours": {
+        "intervals": [],
+        "closeOnly": "19:30",
+        "approximate": true,
+        "note": null
+      },
+      "lastEntry": "19:00",
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "最後售票 19:00"
+      },
+      "image": null,
+      "address": "Forum b.b., 52100 Pula, Croatia",
+      "lat": 44.87018,
+      "lng": 13.84184,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "cvajner-gallery",
+      "name": "Cvajner Gallery",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Pula Forum 廣場上的 café bar，特色是藝術、歷史建築感和廣場位置。比較適合作為羅馬遺跡步行中段的咖啡/飲料停留，不是正餐主力；它的價值在空間和位置，不在「必吃菜色」。",
+        "en": "A café bar on Pula's Forum square, known more for its artistic, historic atmosphere and central location than for a full meal. Best used as a coffee or drink pause during the Roman-sites walk."
+      },
+      "durationMinutes": null,
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "08:00",
+            "close": "23:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 3,
+        "max": 8,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Forum 2, 52100 Pula, Croatia",
+      "lat": 44.8702,
+      "lng": 13.84252,
+      "locationKind": "poi",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "borgo-istrian",
+      "name": "BORGO Istrian Bistro & Wine",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Pula 舊城裡的 Istrian bistro / wine restaurant，主打在地食材、地中海料理、海鮮和比較完整的用餐體驗。適合 Day 04 羅馬遺跡走完後，把晚餐收在舊城區內，不用再回 Verudela 才找飯。",
+        "en": "An Istrian bistro and wine-focused restaurant in central Pula, built around local ingredients, Mediterranean cooking, seafood, and regional specialties. It works well after the old-town Roman walk when you want dinner to stay in the city center."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 30,
+        "max": 45,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Kandlerova ul. 50, 52100 Pula, Croatia",
+      "lat": 44.87155,
+      "lng": 13.8461,
+      "locationKind": "poi",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "bistro-alighieri",
+      "name": "Bistro Alighieri",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Pula Danteov trg 的 casual bistro，性質比較輕鬆，提供 snacks、甜點、飲料，也能坐下吃一餐。適合不想太正式、想找市中心安全牌的時候；它比較像彈性餐飲點，不是非去不可的 destination restaurant。",
+        "en": "A casual bistro on Danteov trg in central Pula, useful for snacks, sweets, drinks, or an easy seated meal. It is a flexible, low-friction option rather than a destination dining experience."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 25,
+        "max": 35,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Danteov trg 3, 52100 Pula, Croatia",
+      "lat": 44.867563,
+      "lng": 13.844813,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "st-euphemia",
+      "name": "St. Euphemia",
+      "localizedName": {
+        "zh-Hant": "聖尤菲米亞教堂與鐘樓"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "羅維尼的地標，巴洛克教堂與鐘樓登頂後可俯瞰舊城與亞得里亞海，是認識這座小鎮最好的起點。",
+        "en": "Rovinj's landmark — a Baroque church whose bell tower looks out over the old town and the Adriatic; the best place to start."
+      },
+      "durationMinutes": {
+        "min": 45,
+        "max": 60
+      },
+      "openingHours": {
+        "intervals": [],
+        "closeOnly": "18:00",
+        "approximate": true,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 6,
+        "max": 6,
+        "basis": "admission",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "關閉時間視季節可能調整；鐘樓另加 20–30 分鐘"
+      },
+      "image": null,
+      "address": "Trg svete Eufemije 1, 52210 Rovinj, Croatia",
+      "lat": 45.08318,
+      "lng": 13.63098,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "grisia-street",
+      "name": "Grisia Street",
+      "localizedName": {
+        "zh-Hant": "格里西亞街"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "通往教堂的石板小徑，兩側是畫廊與工作室，是羅維尼舊城最有名的一條街。",
+        "en": "The cobbled lane climbing to the church, lined with galleries and studios — the best-known street in the old town."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ul. Grisia, 52210 Rovinj, Croatia",
+      "lat": 45.082867,
+      "lng": 13.632338,
+      "locationKind": "street",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "balbis-arch",
+      "name": "Balbi's Arch",
+      "localizedName": {
+        "zh-Hant": "巴爾比拱門"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "舊城入口的巴洛克拱門，門上有威尼斯之獅，穿過去就是老城區。",
+        "en": "The Baroque arch into the old town, the Venetian lion above it; through it and you're inside."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Trg G. Matteottija, 52210 Rovinj, Croatia",
+      "lat": 45.08214,
+      "lng": 13.63421,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "rovinj-main-square",
+      "name": "Trg maršala Tita",
+      "localizedName": {
+        "zh-Hant": "主廣場"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "舊城與港口交界的主廣場，周邊餐廳與咖啡座集中在這裡。",
+        "en": "The main square where the old town meets the harbour, and where most of the restaurants and cafés are."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Trg maršala Tita, 52210 Rovinj, Croatia",
+      "lat": 45.08212,
+      "lng": 13.63461,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "house-of-batana",
+      "name": "House of Batana",
+      "localizedName": {
+        "zh-Hant": "巴塔納之家"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "介紹在地平底木船 batana 的小型生態博物館，聯合國教科文組織列名的非物質文化遺產。",
+        "en": "A small eco-museum devoted to the batana, the local flat-bottomed boat — UNESCO-listed intangible heritage."
+      },
+      "durationMinutes": {
+        "min": 30,
+        "max": 45
+      },
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "18:00",
+            "close": "21:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "週三開放"
+      },
+      "image": null,
+      "address": "Obala Pina Budicina 2, 52210 Rovinj, Croatia",
+      "lat": 45.08167,
+      "lng": 13.63289,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "mediterraneo-bar",
+      "name": "Mediterraneo Cocktail Bar",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Rovinj Old Town 海邊的 cocktail bar，重點是位置、海景、日落前後的停留感，不是吃正餐。適合在 St. Euphemia 下來、穿過 Grisia Street 後停一下，把舊城散步從「走景點」變成「坐進海邊」。",
+        "en": "A seaside cocktail bar in Rovinj Old Town, strongest as a view-and-drink stop rather than a meal. It fits naturally into the descent from St. Euphemia through the old town, especially when you want to pause by the water."
+      },
+      "durationMinutes": null,
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 10,
+        "max": 15,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ul. Sv. Križa 24, 52210 Rovinj, Croatia",
+      "lat": 45.081784,
+      "lng": 13.631142,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "rovinj-waterfront",
+      "name": "Rovinj Waterfront",
+      "localizedName": {
+        "zh-Hant": "羅維尼海濱"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "沿舊城下緣的港灣步道，傍晚往西的位置最適合看日落。",
+        "en": "The harbour promenade below the old town; the west-facing spots are the ones for sunset."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "沿舊城下緣與港口散步，傍晚找向西位置"
+      },
+      "image": null,
+      "address": "Obala Alda Rismonda, 52210 Rovinj, Croatia",
+      "lat": 45.08145,
+      "lng": 13.63663,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "kantinon-tavern",
+      "name": "Konoba Kantinon",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Rovinj 港邊的 casual Istrian / Mediterranean 餐廳，空間帶有 tavern 感，但處理方式比傳統 konoba 更現代。適合 Sunset Walk 後想吃在地風味、海鮮、Istrian pasta 或一頓不過度正式的晚餐。",
+        "en": "A casual Istrian-Mediterranean restaurant by Rovinj's harbor, with a tavern feel interpreted in a cleaner, more modern way. Good after the sunset walk for seafood, local pasta, and a relaxed but proper dinner."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 30,
+        "max": 45,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Obala Alda Rismonda 18, 52210 Rovinj, Croatia",
+      "lat": 45.08111,
+      "lng": 13.63647,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "puntulina",
+      "name": "Puntulina",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Rovinj 舊城南端懸崖上的海景餐廳，是這份清單裡最明顯的「景觀型晚餐」。特色是靠海岩石露台、夕陽、海鮮、地中海/Istrian 料理和比較高的價格；如果要去，應把它當成需要訂位的重點餐，而不是臨時備案。",
+        "en": "A cliffside, sea-view restaurant on the southern edge of Rovinj Old Town, probably the most scenic dinner option in this list. Expect Mediterranean/Istrian seafood, sunset terraces, higher pricing, and the need to reserve rather than improvise."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 45,
+        "max": 65,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "required",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ul. Sv. Križa 38, 52210 Rovinj, Croatia",
+      "lat": 45.082307,
+      "lng": 13.630317,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "pinizule-bay",
+      "name": "Pinižule Bay",
+      "localizedName": {
+        "zh-Hant": "皮尼祖萊灣"
+      },
+      "why": [
+        {
+          "zh-Hant": "松林環繞的天然海灣與岩岸平台"
+        },
+        {
+          "zh-Hant": "適合游泳、浮潛與放空"
+        }
+      ],
+      "description": {
+        "zh-Hant": "松林環繞的天然海灣與岩岸平台；適合游泳、浮潛與放空",
+        "en": "A natural bay ringed with pines, with rock shelves at the water — good for swimming, snorkelling, or doing nothing at all."
+      },
+      "durationMinutes": {
+        "min": 90,
+        "max": 120
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": true,
+        "currency": null,
+        "min": null,
+        "max": null,
+        "basis": "admission",
+        "approximate": false,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "從 Premantura 步行約 20 分鐘／1.5 km"
+      },
+      "image": null,
+      "address": "Uvala Pinižule, Rt Kamenjak, 52100 Premantura, Croatia",
+      "lat": 44.789539,
+      "lng": 13.903582,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "kamenjak-coastal-walk",
+      "name": "Coastal Walk",
+      "localizedName": {
+        "zh-Hant": "海岸步道"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "沿 Kamenjak 岬角的海岸步道，一路是低矮灌木、岩岸與隱蔽的小灣。",
+        "en": "The coastal path along Cape Kamenjak — low scrub, rock shelves and hidden coves the whole way."
+      },
+      "durationMinutes": {
+        "min": 45,
+        "max": 60
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Cape Kamenjak, Premantura, Croatia",
+      "lat": 44.801411,
+      "lng": 13.909732,
+      "locationKind": "route",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "skoljic-cove",
+      "name": "Školjić Cove",
+      "localizedName": {
+        "zh-Hant": "石礫灣"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "Kamenjak 的小礫石灣，水淺清澈，適合下水泡一下。",
+        "en": "A small pebble cove on Kamenjak — shallow, clear, good for a dip."
+      },
+      "durationMinutes": {
+        "min": 30,
+        "max": 30
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Uvala Školjić, Rt Kamenjak, 52100 Premantura, Croatia",
+      "lat": 44.7859,
+      "lng": 13.917076,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "karbun-lounge",
+      "name": "Karbun Lounge and Tapas",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Premantura 的 lounge / tapas bar，主打 cocktail、gin tonic、小食和比較放鬆的夜間酒吧感。它適合 Kamenjak 回來後補飲料、吃點 tapas、坐著休息；但我會先確認營業狀態，因為公開資料有些來源顯示狀態不一致，這種店最愛在你抵達時突然不存在。",
+        "en": "A lounge and tapas bar in Premantura, built around cocktails, gin tonics, finger food, and a relaxed evening-bar mood. It makes sense after Kamenjak as a drink-and-snack stop, but I would confirm current opening status because public listings are not fully consistent."
+      },
+      "durationMinutes": null,
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "07:00",
+            "close": "14:00"
+          },
+          {
+            "open": "17:00",
+            "close": "00:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 15,
+        "max": 25,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Selo 62, 52100 Premantura, Croatia",
+      "lat": null,
+      "lng": null,
+      "locationKind": "poi",
+      "coordinatePrecision": "unresolved",
+      "mapsUrl": null
+    },
+    {
+      "slug": "restaurant-premantura",
+      "name": "Restaurant Premantura",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Premantura 村裡的正餐選項，偏 seafood / Mediterranean / barbecue 方向，位置在 Kamenjak 回程動線上。適合從野岸回來後想坐下吃得比較完整，不想再進 Pula 市區；期待值放在「方便、村內、補給晚餐」會比較準。",
+        "en": "A village restaurant in Premantura, generally positioned around seafood, Mediterranean food, and grilled dishes. It is useful after Kamenjak when you want a proper meal nearby without returning to Pula first."
+      },
+      "durationMinutes": null,
+      "openingHours": {
+        "intervals": [
+          {
+            "open": "12:00",
+            "close": "23:00"
+          }
+        ],
+        "approximate": false,
+        "note": null
+      },
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 25,
+        "max": 40,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Selo 50, 52100 Premantura, Croatia",
+      "lat": null,
+      "lng": null,
+      "locationKind": "poi",
+      "coordinatePrecision": "unresolved",
+      "mapsUrl": null
+    },
+    {
+      "slug": "rimowa-verri",
+      "name": "RIMOWA Milan – Verri",
+      "localizedName": {},
+      "why": [],
+      "description": null,
+      "durationMinutes": {
+        "min": 60,
+        "max": 90
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "Via Verri 5。完成購買、行李牌壓印與 Tax Free。以當日實際營業時間為準"
+      },
+      "image": null,
+      "address": "Via Verri 5, 20121 Milano MI, Italy",
+      "lat": 45.467561,
+      "lng": 9.194214,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "via-montenapoleone",
+      "name": "Via Montenapoleone",
+      "localizedName": {
+        "zh-Hant": "蒙特拿破崙大道"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "米蘭精品四邊形的主街，歐洲租金最高的購物街之一。",
+        "en": "The main street of Milan's fashion quadrilateral, and one of the most expensive shopping streets in Europe."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Via Monte Napoleone, 20121 Milano MI, Italy",
+      "lat": 45.468333,
+      "lng": 9.195278,
+      "locationKind": "street",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "via-della-spiga",
+      "name": "Via della Spiga",
+      "localizedName": {
+        "zh-Hant": "斯皮加大道"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "四邊形裡的步行街，比 Montenapoleone 安靜，店面規模較小。",
+        "en": "The pedestrian street of the quadrilateral — quieter than Montenapoleone, smaller storefronts."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Via della Spiga, 20121 Milano MI, Italy",
+      "lat": 45.468999,
+      "lng": 9.198219,
+      "locationKind": "street",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "via-sant-andrea",
+      "name": "Via Sant'Andrea",
+      "localizedName": {
+        "zh-Hant": "聖安德烈亞大道"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "連接四邊形的短街，兩側是設計師旗艦店。",
+        "en": "A short street linking the quadrilateral, designer flagships on both sides."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Via Sant'Andrea, 20121 Milano MI, Italy",
+      "lat": 45.468889,
+      "lng": 9.196944,
+      "locationKind": "street",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "piazza-del-duomo",
+      "name": "Piazza del Duomo",
+      "localizedName": {
+        "zh-Hant": "米蘭大教堂廣場"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "米蘭的中心廣場，大教堂、拱廊與王宮都在四周。",
+        "en": "Milan's central square, with the cathedral, the galleria and the royal palace all on it."
+      },
+      "durationMinutes": {
+        "min": 20,
+        "max": 30
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Piazza del Duomo, 20122 Milano MI, Italy",
+      "lat": 45.464167,
+      "lng": 9.19,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "galleria-vittorio-emanuele",
+      "name": "Galleria Vittorio Emanuele II",
+      "localizedName": {
+        "zh-Hant": "埃馬努埃萊二世拱廊"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "一八七七年落成的玻璃拱頂拱廊，連接大教堂廣場與史卡拉廣場，被稱為米蘭的客廳。",
+        "en": "The glass-vaulted arcade of 1877 linking the Duomo to La Scala — known as Milan's drawing room."
+      },
+      "durationMinutes": {
+        "min": 30,
+        "max": 45
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Galleria Vittorio Emanuele II, 20121 Milano MI, Italy",
+      "lat": 45.465639,
+      "lng": 9.19,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "piazza-della-scala",
+      "name": "Piazza della Scala",
+      "localizedName": {
+        "zh-Hant": "史卡拉廣場"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "拱廊另一端的廣場，正對史卡拉歌劇院，中央是達文西雕像。",
+        "en": "The square at the far end of the arcade, facing La Scala, with Leonardo at its centre."
+      },
+      "durationMinutes": {
+        "min": 10,
+        "max": 15
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Piazza della Scala, 20121 Milano MI, Italy",
+      "lat": 45.4671,
+      "lng": 9.18973,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "camparino",
+      "name": "Camparino in Galleria",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Galleria Vittorio Emanuele II 裡的歷史 aperitivo / cocktail bar，從 1915 年開始就是 Milan aperitivo 文化的一部分。適合 Piazza del Duomo 和 Galleria 散步中間坐一下，喝 Campari 系 cocktail 或 aperitivo；它是 Milan 儀式感，不是便宜快速補餐。",
+        "en": "A historic aperitivo and cocktail bar inside Galleria Vittorio Emanuele II, active since 1915 and strongly tied to Milan's aperitivo culture. Best for a Campari-based drink or aperitivo during the Duomo/Galleria walk, not for a cheap quick meal."
+      },
+      "durationMinutes": {
+        "min": 45,
+        "max": 60
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 20,
+        "max": 30,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Piazza del Duomo 21, 20121 Milano MI, Italy",
+      "lat": 45.464828,
+      "lng": 9.189868,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "osteria-di-brera",
+      "name": "Osteria di Brera",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Brera 的魚料理餐廳，官方定位有點混合：French brasserie、design venue、trattoria、metropolitan bar。適合想在 Brera 吃一頓比較有設計感、偏海鮮和現代感的晚餐；不像傳統 osteria 那麼樸素，名字叫 osteria，但氣質其實比較 pop。",
+        "en": "A Brera seafood restaurant with a hybrid identity: part French brasserie, part design venue, part trattoria, part metropolitan bar. It suits a more styled Brera dinner, especially if you want seafood and a contemporary mood rather than a rustic osteria."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 40,
+        "max": 60,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "位於 Brera，時間與體力足夠才前往"
+      },
+      "image": null,
+      "address": "Via San Marco 5, 20121 Milano MI, Italy",
+      "lat": 45.474522,
+      "lng": 9.187605,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "nabucco",
+      "name": "Nabucco",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Brera Via Fiori Chiari 上的歷史餐廳，1970 年開始營業，和 La Scala / Verdi 的歌劇意象綁得很深。菜色偏傳統 Milanese 與義大利料理的現代表現，像 risotto alla milanese、cotoletta、mondeghili 這類；適合想吃「比較像 Milan」的一餐。",
+        "en": "A long-running Brera restaurant on Via Fiori Chiari, open since 1970 and built around Milanese identity, opera references, and polished service. The menu leans into Milanese and Italian classics with a contemporary touch, making it a stronger \"this feels like Milan\" dinner choice."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 50,
+        "max": 50,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "位於 Brera"
+      },
+      "image": null,
+      "address": "Via Fiori Chiari 10, 20121 Milano MI, Italy",
+      "lat": 45.472307,
+      "lng": 9.186972,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "duomo-rooftop",
+      "name": "Duomo Rooftop",
+      "localizedName": {
+        "zh-Hant": "米蘭大教堂屋頂"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "大教堂屋頂，可在尖塔與飛扶壁之間行走，天氣好時看得到阿爾卑斯山。",
+        "en": "The cathedral roof — you walk among the spires and flying buttresses, and on a clear day the Alps are visible."
+      },
+      "durationMinutes": {
+        "min": 90,
+        "max": 120
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "required",
+      "reservationTime": "10:00",
+      "reservationApproximate": true,
+      "note": {
+        "en": "Lift"
+      },
+      "image": null,
+      "address": "Piazza del Duomo, 20122 Milano MI, Italy",
+      "lat": 45.463968,
+      "lng": 9.190578,
+      "locationKind": "poi",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "duomo-cathedral",
+      "name": "Duomo di Milano",
+      "localizedName": {
+        "zh-Hant": "米蘭大教堂"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "歷時近六百年建成的哥德式大教堂，外牆共有三千多座雕像。",
+        "en": "The Gothic cathedral that took nearly six centuries to build, carrying more than three thousand statues."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "Rooftop 結束後可補看"
+      },
+      "image": null,
+      "address": "Piazza del Duomo, 20122 Milano MI, Italy",
+      "lat": 45.463968,
+      "lng": 9.190578,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "castello-sforzesco",
+      "name": "Castello Sforzesco",
+      "localizedName": {
+        "zh-Hant": "斯福爾扎城堡"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "斯福爾扎家族的城堡，內有多座市立博物館，米開朗基羅最後的未完成作品收藏於此。",
+        "en": "The Sforza family's castle, now several civic museums — and home to Michelangelo's final, unfinished sculpture."
+      },
+      "durationMinutes": {
+        "min": 45,
+        "max": 60
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Piazza Castello, 20121 Milano MI, Italy",
+      "lat": 45.471005,
+      "lng": 9.179693,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "parco-sempione",
+      "name": "Parco Sempione",
+      "localizedName": {
+        "zh-Hant": "森皮奧内公園"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "城堡後方的大型公園，是市中心最容易放慢腳步的地方。",
+        "en": "The large park behind the castle — the easiest place in central Milan to slow down."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": {
+        "zh-Hant": "城堡後方散步"
+      },
+      "image": null,
+      "address": "Parco Sempione, 20121 Milano MI, Italy",
+      "lat": 45.473333,
+      "lng": 9.175278,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "arco-della-pace",
+      "name": "Arco della Pace",
+      "localizedName": {
+        "zh-Hant": "和平門"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "公園另一端的新古典凱旋門，與城堡在同一條軸線上。",
+        "en": "The neoclassical arch at the far end of the park, on the same axis as the castle."
+      },
+      "durationMinutes": {
+        "min": 15,
+        "max": 20
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Piazza Sempione, 20154 Milano MI, Italy",
+      "lat": 45.475697,
+      "lng": 9.172408,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "venetian-ghetto",
+      "name": "Venetian Ghetto",
+      "localizedName": {
+        "zh-Hant": "威尼斯猶太區"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "一五一六年設立的世界第一個猶太隔離區，廣場周圍仍保有猶太會堂與紀念碑。",
+        "en": "Established in 1516, the first ghetto in the world; synagogues and memorials still stand around its square."
+      },
+      "durationMinutes": {
+        "min": 45,
+        "max": 60
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Campo del Ghetto Nuovo, Cannaregio, 30121 Venezia VE, Italy",
+      "lat": 45.44533,
+      "lng": 12.32689,
+      "locationKind": "area",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "ponte-delle-guglie",
+      "name": "Ponte delle Guglie",
+      "localizedName": {
+        "zh-Hant": "尖塔橋"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "Cannaregio 運河上的橋，因欄杆上的四座尖塔而得名。",
+        "en": "The bridge over the Cannaregio canal, named for the four obelisks on its parapets."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Ponte delle Guglie, Cannaregio, 30121 Venezia VE, Italy",
+      "lat": 45.44366,
+      "lng": 12.32557,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "fondamenta-ormesini",
+      "name": "Fondamenta degli Ormesini",
+      "localizedName": {
+        "zh-Hant": "奧爾梅西尼河岸"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "隔離區旁的運河岸步道，是威尼斯人日常喝一杯的地方，觀光客較少。",
+        "en": "The canal-side walk beside the ghetto — where Venetians go for a drink, and where the crowds aren't."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Fondamenta degli Ormesini, Cannaregio, 30121 Venezia VE, Italy",
+      "lat": 45.445433,
+      "lng": 12.328056,
+      "locationKind": "street",
+      "coordinatePrecision": "representative",
+      "mapsUrl": null
+    },
+    {
+      "slug": "madonna-dellorto",
+      "name": "Madonna dell'Orto",
+      "localizedName": {
+        "zh-Hant": "花園聖母教堂"
+      },
+      "why": [],
+      "description": {
+        "zh-Hant": "丁托列托的教區教堂，他本人葬於此，堂內保有多幅他的作品。",
+        "en": "Tintoretto's parish church — he is buried here, and several of his paintings remain inside."
+      },
+      "durationMinutes": null,
+      "openingHours": null,
+      "lastEntry": null,
+      "price": null,
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Cannaregio 3512, 30121 Venezia VE, Italy",
+      "lat": 45.446389,
+      "lng": 12.3325,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "majer-ghetto",
+      "name": "Majer – Ghetto",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Cannaregio / Ghetto Vecchio 的麵包、咖啡、甜點與輕食店，也有自家烘焙咖啡。適合返程日前半段做早餐、咖啡或輕食停留，性質更像 bakery-café，不是正式餐廳。",
+        "en": "A bakery-café in the Ghetto Vecchio area of Cannaregio, with bread, pastries, coffee, pizza slices, sandwiches, cicchetti, and light bites. Best for breakfast, coffee, or a low-pressure pause, not a formal meal."
+      },
+      "durationMinutes": {
+        "min": 30,
+        "max": 45
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 5,
+        "max": 10,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "none",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Cannaregio 1227, 30121 Venezia VE, Italy",
+      "lat": 45.44491,
+      "lng": 12.32592,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    },
+    {
+      "slug": "anice-stellato",
+      "name": "Osteria Anice Stellato",
+      "localizedName": {},
+      "why": [],
+      "description": {
+        "zh-Hant": "Cannaregio 北側、Fondamenta de la Sensa 上的 osteria，偏精緻但仍有威尼斯地方菜基礎。適合最後一天想吃得比較完整、安靜一點，不想回到 San Marco / Rialto 戰區；建議訂位，因為這類小店現場碰運氣通常不太優雅。",
+        "en": "A Cannaregio osteria on Fondamenta de la Sensa, rooted in Venetian cooking with a more refined, contemporary touch. It fits a slower final-day meal away from the obvious tourist corridors; booking is sensible."
+      },
+      "durationMinutes": {
+        "min": 60,
+        "max": 75
+      },
+      "openingHours": null,
+      "lastEntry": null,
+      "price": {
+        "free": false,
+        "currency": "EUR",
+        "min": 40,
+        "max": 60,
+        "basis": "per_person",
+        "approximate": true,
+        "tiers": null
+      },
+      "reservation": "recommended",
+      "reservationTime": null,
+      "reservationApproximate": false,
+      "note": null,
+      "image": null,
+      "address": "Fondamenta de la Sensa 3272, 30121 Venezia VE, Italy",
+      "lat": 45.44637,
+      "lng": 12.32864,
+      "locationKind": "poi",
+      "coordinatePrecision": "exact",
+      "mapsUrl": null
+    }
+  ],
+  "days": [
+    {
+      "no": 1,
+      "date": "2026-09-05",
+      "weekday": "Sat",
+      "city": "Taipei → Istanbul",
+      "cityLocalized": {
+        "zh-Hant": "台北 → 伊斯坦堡"
+      },
+      "title": {
+        "en": "Departure"
+      },
+      "theme": {
+        "zh-Hant": "出發"
+      },
+      "sunset": null,
+      "workWindow": null,
+      "watch": [],
+      "fixedEvents": [
+        {
+          "time": "21:45",
+          "label": {
+            "zh-Hant": "TK25 桃園機場 TPE 出發"
+          },
+          "kind": "flight",
+          "durationMinutes": {
+            "min": 745,
+            "max": 745
+          },
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "飛行約 12 小時 25 分"
+          },
+          "ord": 1
+        },
+        {
+          "time": "05:10",
+          "label": {
+            "zh-Hant": "抵達 Istanbul IST（9/6）"
+          },
+          "kind": "flight",
+          "durationMinutes": {
+            "min": 100,
+            "max": 100
+          },
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "轉機時間 1 小時 40 分"
+          },
+          "ord": 2
+        }
+      ],
+      "clusters": [],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "date": "2026-09-06",
+      "weekday": "Sun",
+      "city": "Venice",
+      "cityLocalized": {
+        "zh-Hant": "威尼斯"
+      },
+      "title": {
+        "en": "Arrival · Icons of the Republic"
+      },
+      "theme": {
+        "zh-Hant": "San Marco、Rialto"
+      },
+      "sunset": null,
+      "workWindow": null,
+      "watch": [
+        {
+          "zh-Hant": "St. Mark's Basilica 約 17:15 關閉"
+        },
+        {
+          "zh-Hant": "Doge's Palace 最後入場約 18:00"
+        },
+        {
+          "zh-Hant": "若航班或抵達流程延誤，優先保留 Doge's Palace 與 San Marco，Rialto 視時間調整"
+        }
+      ],
+      "fixedEvents": [
+        {
+          "time": "06:50",
+          "label": {
+            "zh-Hant": "TK1867 Istanbul IST 出發"
+          },
+          "kind": "flight",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 1
+        },
+        {
+          "time": "08:20",
+          "label": {
+            "zh-Hant": "抵達 Venice Marco Polo VCE"
+          },
+          "kind": "flight",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 2
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "VCE → Airport Bus"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 20,
+            "max": 20
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 3
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Hotel Plaza Mestre 寄放行李"
+          },
+          "kind": "transfer",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 4
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Mestre → Venezia Santa Lucia 火車"
+          },
+          "kind": "train",
+          "durationMinutes": {
+            "min": 10,
+            "max": 10
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 5
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Santa Lucia → San Marco 水上巴士"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 35,
+            "max": 45
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 6
+        },
+        {
+          "time": "15:00",
+          "label": {
+            "en": "Hotel Plaza Mestre check-in"
+          },
+          "kind": "checkin",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 7
+        }
+      ],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "San Marco",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "歷史與文化"
+          },
+          "optional": false,
+          "durationMinutes": {
+            "min": 240,
+            "max": 240
+          },
+          "walkDistanceMeters": null,
+          "startWindow": null,
+          "entryTransport": {
+            "mode": "boat",
+            "durationMinutes": {
+              "min": 35,
+              "max": 45
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-2-01.webp",
+          "intro": {
+            "zh-Hant": "San Marco 這段把抵達 Venice 後最核心的共和國地標集中在同一個閱讀節奏裡。"
+          },
+          "notes": [],
+          "transport": [],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "doges-palace",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "st-marks-basilica",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 2,
+                "max": 2
+              },
+              "walkMeters": 150
+            },
+            {
+              "placeSlug": "st-marks-campanile",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 2,
+                "max": 2
+              },
+              "walkMeters": 120
+            },
+            {
+              "placeSlug": "bridge-of-sighs",
+              "role": "secondary",
+              "ord": 4,
+              "walkDurationMinutes": {
+                "min": 5,
+                "max": 5
+              },
+              "walkMeters": 350
+            },
+            {
+              "placeSlug": "caffe-florian",
+              "role": "coffee",
+              "ord": 5,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "anonimo-veneziano",
+              "role": "food",
+              "ord": 6,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "dona-onesta",
+              "role": "food",
+              "ord": 7,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "doges-palace"
+            },
+            {
+              "type": "place",
+              "placeSlug": "st-marks-basilica"
+            },
+            {
+              "type": "place",
+              "placeSlug": "st-marks-campanile"
+            },
+            {
+              "type": "place",
+              "placeSlug": "bridge-of-sighs"
+            },
+            {
+              "type": "place",
+              "placeSlug": "caffe-florian"
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "附近晚餐"
+              },
+              "placeSlugs": [
+                "anonimo-veneziano",
+                "dona-onesta"
+              ]
+            }
+          ],
+          "description": {
+            "zh-Hant": "San Marco 這段把抵達 Venice 後最核心的共和國地標集中在同一個閱讀節奏裡。Doge's Palace 是這個 cluster 的 anchor，先用它建立廣場與潟湖邊的歷史重心，再接 St. Mark's Basilica、St. Mark's Campanile 與 Bridge of Sighs，讓視線從宮殿、教堂、鐘樓一路收束到橋與水道。\n\n這一天的限制不是景點不夠，而是抵達流程、寄放行李與進城時間都會壓縮實際停留。St. Mark's Basilica 約 17:15 關閉，Doge's Palace 最後入場約 18:00，因此如果航班或抵達流程延誤，這個 cluster 應優先保留 Doge's Palace 與 San Marco 一帶，其他停留依現場狀態調整。\n\nCaffè Florian 是放慢節奏的停點，不需要把它當成硬性任務；它比較像在密集地標之間留出一個可以坐下、整理時差與體力的位置。晚餐則放在附近選項裡處理，Ristorante Anonimo Veneziano 與 Trattoria Dona Onesta 都只是 cluster 結束後的就近選擇，不改變 San Marco 作為這段主軸的角色。"
+          }
+        },
+        {
+          "no": "02",
+          "title": "Rialto",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "市集與運河"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": 700,
+          "startWindow": null,
+          "entryTransport": {
+            "mode": "walk",
+            "durationMinutes": {
+              "min": 10,
+              "max": 15
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-2-02.webp",
+          "intro": {
+            "zh-Hant": "Rialto 是從 San Marco 往城市日常面移動的一段。"
+          },
+          "notes": [],
+          "transport": [
+            {
+              "mode": "walk",
+              "from": {
+                "en": "San Marco"
+              },
+              "to": {
+                "en": "Rialto"
+              },
+              "durationMinutes": {
+                "min": 10,
+                "max": 15
+              },
+              "distanceMeters": 700,
+              "note": null
+            }
+          ],
+          "ord": 2,
+          "refs": [
+            {
+              "placeSlug": "rialto-bridge",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "rialto-market",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 3,
+                "max": 3
+              },
+              "walkMeters": 250
+            },
+            {
+              "placeSlug": "gelateria-da-mamo",
+              "role": "food",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 2,
+                "max": 2
+              },
+              "walkMeters": 160
+            },
+            {
+              "placeSlug": "bacaro-al-merca",
+              "role": "food",
+              "ord": 4,
+              "walkDurationMinutes": {
+                "min": 4,
+                "max": 4
+              },
+              "walkMeters": 300
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "rialto-bridge"
+            },
+            {
+              "type": "place",
+              "placeSlug": "rialto-market"
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "附近用餐"
+              },
+              "placeSlugs": [
+                "gelateria-da-mamo",
+                "bacaro-al-merca"
+              ]
+            }
+          ],
+          "description": {
+            "zh-Hant": "Rialto 是從 San Marco 往城市日常面移動的一段。前一個 cluster 已經處理廣場、宮殿與教堂，這裡改用 Rialto Bridge 和 Rialto Market 把 Venice 拉回橋、市場與運河交會的尺度。San Marco 到 Rialto 的移動本身不長，步行約 10-15 分鐘、約 700 m，適合當成從觀光核心轉入市集區的自然銜接。\n\n這段不需要塞成另一個大型景點清單。先看 Rialto Bridge，再到 Rialto Market，重點是讓畫面從紀念性建築轉成更生活化的城市節奏。Rialto Market 在週日多數攤位休息，所以它在這天更像位置與氛圍的參考，不應被寫成一定會完整逛市場的承諾。\n\nDa Mamo 與 Bacaro al Mercà 放在附近用餐 swimlane 裡，適合依時間、排隊與當下食慾決定。這個 cluster 的功能是把 Venice 的第二個重心補上，也替後面是否延伸到 Dorsoduro 保留彈性。"
+          }
+        },
+        {
+          "no": "03",
+          "title": "Dorsoduro",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "河岸散步"
+          },
+          "optional": true,
+          "durationMinutes": null,
+          "walkDistanceMeters": 1300,
+          "startWindow": null,
+          "entryTransport": {
+            "mode": "walk",
+            "durationMinutes": {
+              "min": 20,
+              "max": 25
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-2-03.webp",
+          "intro": {
+            "zh-Hant": "Dorsoduro 是 Day 02 的彈性收尾，不是必須完成的檢核項。"
+          },
+          "notes": [
+            {
+              "zh-Hant": "視體力選擇"
+            }
+          ],
+          "transport": [
+            {
+              "mode": "walk",
+              "from": {
+                "en": "Rialto"
+              },
+              "to": {
+                "en": "Dorsoduro"
+              },
+              "durationMinutes": {
+                "min": 20,
+                "max": 25
+              },
+              "distanceMeters": 1300,
+              "note": null
+            }
+          ],
+          "ord": 3,
+          "refs": [
+            {
+              "placeSlug": "accademia-bridge",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "zattere",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "accademia-gallery",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "accademia-bridge"
+            },
+            {
+              "type": "place",
+              "placeSlug": "zattere"
+            },
+            {
+              "type": "place",
+              "placeSlug": "accademia-gallery"
+            }
+          ],
+          "description": {
+            "zh-Hant": "Dorsoduro 是 Day 02 的彈性收尾，不是必須完成的檢核項。從 Rialto 走到 Dorsoduro 約 20-25 分鐘、約 1.3 km，這段距離足以讓它變成體力判斷題：如果抵達日狀態好，就把 Venice 從 San Marco 和 Rialto 延伸到更安靜的河岸；如果狀態普通，這段可以乾淨地保留。\n\n路線以 Accademia Bridge 起頭，接到 Zattere 河岸散步。這裡的價值不在密集打卡，而是讓第一天的 Venice 多一個比較開闊、比較能呼吸的段落。Zattere 已被標註為河岸散步，適合用來收掉前面廣場與市集的擁擠感。\n\nGallerie dell'Accademia 是可延伸行程，只在時間與體力足夠時納入。Bottom Sheet 裡應把這段說清楚：Dorsoduro 的本質是可選的慢走分支，不需要為了完成它而犧牲回 Mestre check-in 或晚間休息。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        },
+        {
+          "type": "event",
+          "eventOrd": 3
+        },
+        {
+          "type": "event",
+          "eventOrd": 4
+        },
+        {
+          "type": "event",
+          "eventOrd": 5
+        },
+        {
+          "type": "event",
+          "eventOrd": 6
+        },
+        {
+          "type": "event",
+          "eventOrd": 7
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "02"
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "03"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "date": "2026-09-07",
+      "weekday": "Mon",
+      "city": "Pula",
+      "cityLocalized": {
+        "zh-Hant": "普拉"
+      },
+      "title": {
+        "en": "Arrival & Coast Vibes"
+      },
+      "theme": {
+        "zh-Hant": "抵達 Verudela、海濱休息"
+      },
+      "sunset": null,
+      "workWindow": null,
+      "watch": [
+        {
+          "zh-Hant": "抵達日以放鬆與熟悉環境為主，不硬塞滿"
+        },
+        {
+          "zh-Hant": "Pula Arena 與 Old Town 統一安排在 Day 4，今天不重複前往"
+        },
+        {
+          "zh-Hant": "海岸多為岩岸，需穿止滑鞋並注意海膽"
+        }
+      ],
+      "fixedEvents": [
+        {
+          "time": "08:00",
+          "label": {
+            "zh-Hant": "Venezia Mestre Station 集合"
+          },
+          "kind": "transfer",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 1
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Infobip 專車接駁"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 180,
+            "max": 180
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 2
+        },
+        {
+          "time": "14:00",
+          "label": {
+            "en": "Park Plaza Histria check-in"
+          },
+          "kind": "checkin",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "可先寄放行李"
+          },
+          "ord": 3
+        }
+      ],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "Verudela",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "海岸與休息"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": null,
+          "startWindow": null,
+          "entryTransport": null,
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-3-01.webp",
+          "intro": {
+            "zh-Hant": "Verudela 是抵達 Pula 後的低壓適應段。"
+          },
+          "notes": [],
+          "transport": [],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "aquarium-pula",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "verudela-waterfront",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 5,
+                "max": 10
+              },
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "ambrela-beach",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 10,
+                "max": 12
+              },
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "espressamente-illy",
+              "role": "coffee",
+              "ord": 4,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "lobby-bar",
+              "role": "coffee",
+              "ord": 5,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "ribarska-koliba",
+              "role": "food",
+              "ord": 6,
+              "walkDurationMinutes": {
+                "min": 8,
+                "max": 8
+              },
+              "walkMeters": 650
+            },
+            {
+              "placeSlug": "lungo-mare",
+              "role": "food",
+              "ord": 7,
+              "walkDurationMinutes": {
+                "min": 12,
+                "max": 12
+              },
+              "walkMeters": 900
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "aquarium-pula"
+            },
+            {
+              "type": "place",
+              "placeSlug": "verudela-waterfront"
+            },
+            {
+              "type": "place",
+              "placeSlug": "ambrela-beach"
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "途中休息"
+              },
+              "placeSlugs": [
+                "espressamente-illy",
+                "lobby-bar"
+              ]
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "附近用餐"
+              },
+              "placeSlugs": [
+                "ribarska-koliba",
+                "lungo-mare"
+              ]
+            }
+          ],
+          "description": {
+            "zh-Hant": "Verudela 是抵達 Pula 後的低壓適應段。這一天早上從 Venezia Mestre 集合，接著由 Infobip 專車前往 Pula，車程約 3 小時，14:00 後才進入 Park Plaza Histria 的 check-in 節奏；因此 cluster 不應再塞進 Pula Arena 或 Old Town，那些已經安排到 Day 04。\n\n路線從 Aquarium Pula 開始，再走向 Verudela Waterfront 與 Ambrela Beach。這個安排的邏輯是先有一個清楚的起點，接著把步調帶到飯店附近的海岸與沙灘，不需要用太多交通或跨區移動消耗抵達日的體力。途中保留 Espressamente Illy 與 Lobby Bar 作為休息點，讓畫面不是一路硬走到底。\n\nAmbrela Beach 和 Verudela 一帶是熟悉環境用的 cluster。當天 watch 已提醒海岸多為岩岸，需要止滑鞋並注意海膽，所以這段文字要維持放鬆但不浪漫化風險。Taverna Ribarska Koliba 與 Brioni Lungo Mare 是附近用餐選項，適合依抵達狀態與天氣決定，不必預設成固定晚餐。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        },
+        {
+          "type": "event",
+          "eventOrd": 3
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "date": "2026-09-08",
+      "weekday": "Tue",
+      "city": "Pula",
+      "cityLocalized": {
+        "zh-Hant": "普拉"
+      },
+      "title": {
+        "en": "Ancient Heart of Istria"
+      },
+      "theme": {
+        "zh-Hant": "Pula Arena、Old Town"
+      },
+      "sunset": null,
+      "workWindow": {
+        "afterTime": "13:30",
+        "note": {
+          "zh-Hant": "工作結束後"
+        }
+      },
+      "watch": [
+        {
+          "zh-Hant": "古城區多石板路，穿好走的鞋"
+        },
+        {
+          "zh-Hant": "建議攜帶防曬、太陽眼鏡、補充水分"
+        }
+      ],
+      "fixedEvents": [],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "Pula Arena",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "羅馬遺跡"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": null,
+          "startWindow": {
+            "afterTime": "13:30",
+            "note": null
+          },
+          "entryTransport": {
+            "mode": "bus",
+            "durationMinutes": {
+              "min": 17,
+              "max": 20
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-4-01.webp",
+          "intro": {
+            "zh-Hant": "Pula Arena 是 Day 04 的主軸，也是這天從飯店進入 Pula 舊城的第一個明確 anchor。"
+          },
+          "notes": [],
+          "transport": [
+            {
+              "mode": "bus",
+              "from": {
+                "en": "Park Plaza Histria"
+              },
+              "to": {
+                "en": "Pula Arena"
+              },
+              "durationMinutes": {
+                "min": 17,
+                "max": 20
+              },
+              "distanceMeters": 5000,
+              "note": {
+                "zh-Hant": "每 30 分鐘一班"
+              }
+            },
+            {
+              "mode": "walk",
+              "from": null,
+              "to": null,
+              "durationMinutes": {
+                "min": 2,
+                "max": 2
+              },
+              "distanceMeters": null,
+              "note": {
+                "zh-Hant": "下車後步行抵達 Pula Arena"
+              }
+            }
+          ],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "pula-arena",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "twin-gate",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 7,
+                "max": 8
+              },
+              "walkMeters": 550
+            },
+            {
+              "placeSlug": "gate-of-hercules",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 2,
+                "max": 3
+              },
+              "walkMeters": 150
+            },
+            {
+              "placeSlug": "arch-of-the-sergii",
+              "role": "secondary",
+              "ord": 4,
+              "walkDurationMinutes": {
+                "min": 5,
+                "max": 7
+              },
+              "walkMeters": 450
+            },
+            {
+              "placeSlug": "forum-square",
+              "role": "secondary",
+              "ord": 5,
+              "walkDurationMinutes": {
+                "min": 7,
+                "max": 8
+              },
+              "walkMeters": 600
+            },
+            {
+              "placeSlug": "temple-of-augustus",
+              "role": "secondary",
+              "ord": 6,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "cvajner-gallery",
+              "role": "coffee",
+              "ord": 7,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "borgo-istrian",
+              "role": "food",
+              "ord": 8,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "bistro-alighieri",
+              "role": "food",
+              "ord": 9,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "pula-arena"
+            },
+            {
+              "type": "place",
+              "placeSlug": "twin-gate"
+            },
+            {
+              "type": "place",
+              "placeSlug": "gate-of-hercules"
+            },
+            {
+              "type": "place",
+              "placeSlug": "arch-of-the-sergii"
+            },
+            {
+              "type": "place",
+              "placeSlug": "forum-square"
+            },
+            {
+              "type": "place",
+              "placeSlug": "temple-of-augustus"
+            },
+            {
+              "type": "place",
+              "placeSlug": "cvajner-gallery"
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "附近用餐"
+              },
+              "placeSlugs": [
+                "borgo-istrian",
+                "bistro-alighieri"
+              ]
+            }
+          ],
+          "description": {
+            "zh-Hant": "Pula Arena 是 Day 04 的主軸，也是這天從飯店進入 Pula 舊城的第一個明確 anchor。從 Park Plaza Histria 搭 Direct Bus 到 Pula Arena，全程約 5 km，車程約 17-20 分鐘，每 30 分鐘一班；下車後步行約 2 分鐘抵達。這些交通資訊讓 cluster 的入口很清楚，但進入後仍應維持章節式閱讀，不要排成時間軸。\n\n步行順序從 Pula Arena 開始，接 Twin Gate、Gate of Hercules、Arch of the Sergii，再到 Forum Square 與 Temple of Augustus。這條線把羅馬遺跡和舊城街區串成一段連續步行，重點是從大型圓形競技場逐步縮小到城門、凱旋門、廣場與神廟的尺度變化。\n\nPula Arena 可現場購票，最後售票 20:00；Temple of Augustus 最後售票 19:00。這些是節奏判斷用的限制，不需要把它們改寫成新的行程事實。Cvajner Gallery 是中途停留，BORGO Istrian Bistro & Wine 與 Bistro Alighieri 則放在附近用餐選項裡，讓 cluster 以舊城步行為核心，餐飲只負責收尾。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "date": "2026-09-09",
+      "weekday": "Wed",
+      "city": "Rovinj",
+      "cityLocalized": {
+        "zh-Hant": "羅維尼"
+      },
+      "title": {
+        "en": "Old Town · Apple Event · Sunset"
+      },
+      "theme": {
+        "zh-Hant": "Old Town、Apple Event × Sunset"
+      },
+      "sunset": "19:28",
+      "workWindow": {
+        "afterTime": "13:30",
+        "note": {
+          "zh-Hant": "工作結束後，前一晚確認班次"
+        }
+      },
+      "watch": [
+        {
+          "zh-Hant": "Rovinj 舊城多石板與坡道，穿好走的鞋"
+        },
+        {
+          "zh-Hant": "大部分店家約 14:00-17:00 午休"
+        },
+        {
+          "zh-Hant": "港邊風大，晚上可帶薄外套"
+        },
+        {
+          "zh-Hant": "準備：耳機、行動電源、足夠的行動數據；店家 Wi-Fi 僅作備援"
+        }
+      ],
+      "fixedEvents": [
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Park Plaza Histria → Pula Bus Station（Bolt / Taxi）"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 10,
+            "max": 15
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 1
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Pula → Rovinj Direct Bus"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 40,
+            "max": 60
+          },
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "前一晚確認班次"
+          },
+          "ord": 2
+        }
+      ],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "Old Town",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "威尼斯風伊斯特拉"
+          },
+          "optional": false,
+          "durationMinutes": {
+            "min": 120,
+            "max": 180
+          },
+          "walkDistanceMeters": null,
+          "startWindow": {
+            "afterTime": "13:30",
+            "note": null
+          },
+          "entryTransport": {
+            "mode": "bus",
+            "durationMinutes": {
+              "min": 40,
+              "max": 60
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-5-01.webp",
+          "intro": {
+            "zh-Hant": "Rovinj Old Town 這段從 St. Euphemia 開始，先把舊城的高點和方向感建立起來，再順著 Grisia Street 往下走。"
+          },
+          "notes": [],
+          "transport": [
+            {
+              "mode": "walk",
+              "from": {
+                "en": "Rovinj Bus Station"
+              },
+              "to": {
+                "zh-Hant": "舊城"
+              },
+              "durationMinutes": {
+                "min": 5,
+                "max": 10
+              },
+              "distanceMeters": null,
+              "note": null
+            }
+          ],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "st-euphemia",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "grisia-street",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 2,
+                "max": 3
+              },
+              "walkMeters": 150
+            },
+            {
+              "placeSlug": "balbis-arch",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 7,
+                "max": 8
+              },
+              "walkMeters": 500
+            },
+            {
+              "placeSlug": "rovinj-main-square",
+              "role": "secondary",
+              "ord": 4,
+              "walkDurationMinutes": {
+                "min": 8,
+                "max": 10
+              },
+              "walkMeters": 600
+            },
+            {
+              "placeSlug": "house-of-batana",
+              "role": "secondary",
+              "ord": 5,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "mediterraneo-bar",
+              "role": "coffee",
+              "ord": 6,
+              "walkDurationMinutes": {
+                "min": 5,
+                "max": 7
+              },
+              "walkMeters": 400
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "st-euphemia"
+            },
+            {
+              "type": "place",
+              "placeSlug": "grisia-street"
+            },
+            {
+              "type": "place",
+              "placeSlug": "mediterraneo-bar"
+            },
+            {
+              "type": "place",
+              "placeSlug": "balbis-arch"
+            },
+            {
+              "type": "place",
+              "placeSlug": "rovinj-main-square"
+            },
+            {
+              "type": "place",
+              "placeSlug": "house-of-batana"
+            }
+          ],
+          "description": {
+            "zh-Hant": "Rovinj Old Town 這段從 St. Euphemia 開始，先把舊城的高點和方向感建立起來，再順著 Grisia Street 往下走。從 Rovinj Bus Station 到舊城步行約 5-10 分鐘，抵達後不需要急著把所有點排成清單；這個 cluster 的重點是從教堂、街巷、酒吧、城門、主廣場到 House of Batana，讓 Rovinj 的舊城坡道和港邊關係慢慢展開。\n\nSt. Euphemia 的關閉時間會隨季節調整，若要加上鐘樓需另抓 20-30 分鐘。這不是額外新增行程，而是用來判斷現場是否值得停更久的條件。接著穿過 Grisia Street，途中可在 Mediterraneo Cocktail Bar 停留，再續走到 Balbi's Arch、Trg maršala Tita 與 House of Batana。\n\n這段安排在 Day 05 的下午，並且 day watch 已提醒 Rovinj 舊城多石板與坡道、大部分店家約 14:00-17:00 午休。Bottom Sheet 應把這些限制轉成行走節奏：穿好走的鞋，不把午休時段視為逛店承諾，把 Old Town 當成進入 Rovinj 的第一個敘事段，最後自然銜接到傍晚的 Waterfront。"
+          }
+        },
+        {
+          "no": "02",
+          "title": "Apple Event",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "Apple Special Event 直播"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": null,
+          "startWindow": {
+            "afterTime": "19:00",
+            "note": null
+          },
+          "entryTransport": null,
+          "hero": null,
+          "intro": {
+            "zh-Hant": "19:00 直播開始（當地時間），可在 Waterfront 邊看邊等 19:28 的日落。"
+          },
+          "description": null,
+          "notes": [],
+          "transport": [],
+          "ord": 2,
+          "refs": [],
+          "flow": [],
+          "externalUrl": "https://www.apple.com/tw/"
+        },
+        {
+          "no": "03",
+          "title": "Sunset Walk",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "日落與港灣"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": null,
+          "startWindow": null,
+          "entryTransport": null,
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-5-02.webp",
+          "intro": {
+            "zh-Hant": "Sunset Walk 是 Day 05 的傍晚段，核心不是新增更多景點，而是在 Rovinj Waterfront 找到適合看日落的位置。"
+          },
+          "notes": [],
+          "transport": [],
+          "ord": 3,
+          "refs": [
+            {
+              "placeSlug": "rovinj-waterfront",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "kantinon-tavern",
+              "role": "food",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 3,
+                "max": 5
+              },
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "puntulina",
+              "role": "food",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 8,
+                "max": 10
+              },
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "rovinj-waterfront"
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "附近晚餐"
+              },
+              "placeSlugs": [
+                "kantinon-tavern",
+                "puntulina"
+              ]
+            }
+          ],
+          "description": {
+            "zh-Hant": "Sunset Walk 是 Day 05 的傍晚段，核心不是新增更多景點，而是在 Rovinj Waterfront 找到適合看日落的位置。既有 note 已標明這裡沿舊城下緣與港口散步，傍晚找向西位置；因此 Bottom Sheet 要把它寫成一段港邊停留，而不是把 18:30、19:00、19:28 拆成行程管理器式的時間列。\n\n這一天有一個特殊背景：Apple Special Event 19:00，Rovinj 日落約 19:28。它應作為 contextual note 放進這個 cluster：先在 Waterfront 找到能坐下、面向夕陽的位置，準備耳機、行動電源與足夠行動數據，店家 Wi-Fi 只當備援；然後一邊看直播，一邊等日落。這是場景說明，不是新的 timeline。\n\n結束後再從附近晚餐選項中決定，Konoba Kantinon 與 Puntulina 都留在 swimlane 裡。這段的頁面閱讀應該讓使用者先理解 Waterfront 的角色，再理解 Apple Event 和 sunset 為什麼在同一個傍晚發生，最後才回到晚餐取捨。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "02"
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "03"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "date": "2026-09-10",
+      "weekday": "Thu",
+      "city": "Kamenjak",
+      "cityLocalized": {
+        "zh-Hant": "卡門雅克"
+      },
+      "title": {
+        "en": "Wild Coast · Swim · Slow Afternoon"
+      },
+      "theme": {
+        "zh-Hant": "海岸、游泳、慢下午"
+      },
+      "sunset": null,
+      "workWindow": {
+        "afterTime": "13:30",
+        "note": {
+          "zh-Hant": "工作結束後"
+        }
+      },
+      "watch": [
+        {
+          "zh-Hant": "下午若雨機率升高，改為 Pula 市區或飯店休息"
+        },
+        {
+          "zh-Hant": "多為岩岸與石台，注意海浪、濕滑地面與救生區標示"
+        },
+        {
+          "zh-Hant": "帶泳衣、毛巾、浮潛裝備、防曬、帽子、輕便鞋與水"
+        },
+        {
+          "zh-Hant": "不建議在野外摸黑步行，天氣轉差就提早撤回"
+        }
+      ],
+      "fixedEvents": [
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Park Plaza Histria → Premantura（Taxi / Bolt）"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 17,
+            "max": 17
+          },
+          "distanceMeters": 12500,
+          "note": null,
+          "ord": 1
+        }
+      ],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "Kamenjak",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "野岸與游泳"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": null,
+          "startWindow": {
+            "afterTime": "13:30",
+            "note": null
+          },
+          "entryTransport": {
+            "mode": "taxi",
+            "durationMinutes": {
+              "min": 17,
+              "max": 17
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-6-01.webp",
+          "intro": {
+            "zh-Hant": "Kamenjak 是 Istria 段裡最看天氣與體力的一天。"
+          },
+          "notes": [
+            {
+              "zh-Hant": "行程具天候彈性"
+            }
+          ],
+          "transport": [
+            {
+              "mode": "walk",
+              "from": null,
+              "to": null,
+              "durationMinutes": null,
+              "distanceMeters": null,
+              "note": {
+                "zh-Hant": "抵達 Premantura Kamenjak 入口後步行進入"
+              }
+            }
+          ],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "pinizule-bay",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": {
+                "min": 20,
+                "max": 20
+              },
+              "walkMeters": 1500
+            },
+            {
+              "placeSlug": "kamenjak-coastal-walk",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "skoljic-cove",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "karbun-lounge",
+              "role": "coffee",
+              "ord": 4,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "restaurant-premantura",
+              "role": "food",
+              "ord": 5,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "pinizule-bay"
+            },
+            {
+              "type": "place",
+              "placeSlug": "kamenjak-coastal-walk"
+            },
+            {
+              "type": "place",
+              "placeSlug": "skoljic-cove"
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "返回 Premantura 後"
+              },
+              "placeSlugs": [
+                "karbun-lounge",
+                "restaurant-premantura"
+              ]
+            }
+          ],
+          "description": {
+            "zh-Hant": "Kamenjak 是 Istria 段裡最看天氣與體力的一天。從 Park Plaza Histria 到 Premantura 使用 Taxi / Bolt 約 17 分鐘、12-13 km，抵達 Premantura Kamenjak 入口後步行進入。這些資訊已經足夠定義入口，cluster 內部則應維持野岸、游泳和慢下午的節奏。\n\n路線先到 Pinižule Bay，這裡是松林環繞的天然海灣與岩岸平台，適合游泳、浮潛與放空；既有 note 也標明從 Premantura 步行約 20 分鐘、1.5 km。之後再視體力走 Coastal Walk 與 Školjić Cove，不需要把所有海岸點都寫成必達任務。\n\nDay watch 已把風險寫得很清楚：下午若雨機率升高，改為 Pula 市區或飯店休息；多為岩岸與石台，要注意海浪、濕滑地面與救生區標示；帶泳衣、毛巾、浮潛裝備、防曬、帽子、輕便鞋與水；不建議在野外摸黑步行。Karbun Lounge and Tapas 與 Restaurant Premantura 是返回 Premantura 後的補給選項，這讓整段保留撤退和天候彈性。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "date": "2026-09-11",
+      "weekday": "Fri",
+      "city": "Milan",
+      "cityLocalized": {
+        "zh-Hant": "米蘭"
+      },
+      "title": {
+        "en": "Arrival · RIMOWA · Evening Walk"
+      },
+      "theme": {
+        "zh-Hant": "抵達米蘭、RIMOWA、夜間散步"
+      },
+      "sunset": null,
+      "workWindow": null,
+      "watch": [
+        {
+          "zh-Hant": "抵達後先入住，再去 RIMOWA"
+        }
+      ],
+      "fixedEvents": [
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Pula → Venezia Mestre：Infobip transfer"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 180,
+            "max": 180
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 1
+        },
+        {
+          "time": "14:00",
+          "label": {
+            "zh-Hant": "Frecciarossa 9736 Venezia Mestre 出發"
+          },
+          "kind": "train",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 2
+        },
+        {
+          "time": "16:15",
+          "label": {
+            "zh-Hant": "抵達 Milano Centrale"
+          },
+          "kind": "train",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 3
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Milano Centrale → Scarlatti Hotel 步行"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 8,
+            "max": 8
+          },
+          "distanceMeters": 650,
+          "note": null,
+          "ord": 4
+        },
+        {
+          "time": "16:30",
+          "label": {
+            "en": "Scarlatti Hotel check-in"
+          },
+          "kind": "checkin",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "約 16:30-16:50"
+          },
+          "ord": 5
+        },
+        {
+          "time": "17:00",
+          "label": {
+            "zh-Hant": "從飯店出發前往 RIMOWA"
+          },
+          "kind": "event",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 6
+        }
+      ],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "Verri",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "購物"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": null,
+          "startWindow": {
+            "afterTime": "17:00",
+            "note": null
+          },
+          "entryTransport": null,
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-7-01.webp",
+          "intro": {
+            "zh-Hant": "Verri 這段的任務很明確：抵達 Milan、入住 Scarlatti Hotel 後，先完成 RIMOWA Milan – Verri 的購買事項。"
+          },
+          "notes": [],
+          "transport": [],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "rimowa-verri",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "via-montenapoleone",
+              "role": "shopping",
+              "ord": 2,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "via-della-spiga",
+              "role": "shopping",
+              "ord": 3,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "via-sant-andrea",
+              "role": "shopping",
+              "ord": 4,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "rimowa-verri"
+            },
+            {
+              "type": "place",
+              "placeSlug": "via-montenapoleone"
+            },
+            {
+              "type": "place",
+              "placeSlug": "via-della-spiga"
+            },
+            {
+              "type": "place",
+              "placeSlug": "via-sant-andrea"
+            }
+          ],
+          "description": {
+            "zh-Hant": "Verri 這段的任務很明確：抵達 Milan、入住 Scarlatti Hotel 後，先完成 RIMOWA Milan – Verri 的購買事項。Day 07 的固定節奏是 Pula 經 Venezia Mestre 到 Milan，16:15 抵達 Milano Centrale，步行約 8 分鐘到飯店，約 16:30-16:50 check-in，17:00 從飯店出發前往 RIMOWA。這些時間只提供進入 cluster 的背景，不需要變成頁面上的 timeline。\n\nRIMOWA Milan – Verri 是 anchor，note 已寫明 Via Verri 5、完成購買、行李牌壓印與 Tax Free，並以當日實際營業時間為準。這段長文應保留這個操作性重點，因為它不是普通逛街，而是有明確待辦事項的購物 cluster。\n\n完成 anchor 後，再沿 Via Montenapoleone、Via della Spiga 與 Via Sant'Andrea 走一圈。這幾個 shopping refs 的角色是把 RIMOWA 後的移動收進同一個精品街區，不需要新增品牌或購物清單。整段的節奏是先辦正事，再用相鄰街道作夜間散步前的緩衝。"
+          }
+        },
+        {
+          "no": "02",
+          "title": "Galleria",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "夜間散步"
+          },
+          "optional": false,
+          "durationMinutes": null,
+          "walkDistanceMeters": null,
+          "startWindow": null,
+          "entryTransport": null,
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-7-02.webp",
+          "intro": {
+            "zh-Hant": "Galleria 是 Milan 第一晚從市中心廣場開始的夜間散步。"
+          },
+          "notes": [],
+          "transport": [],
+          "ord": 2,
+          "refs": [
+            {
+              "placeSlug": "piazza-del-duomo",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "galleria-vittorio-emanuele",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 1,
+                "max": 1
+              },
+              "walkMeters": 50
+            },
+            {
+              "placeSlug": "piazza-della-scala",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 3,
+                "max": 5
+              },
+              "walkMeters": 250
+            },
+            {
+              "placeSlug": "camparino",
+              "role": "coffee",
+              "ord": 4,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "osteria-di-brera",
+              "role": "food",
+              "ord": 5,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "nabucco",
+              "role": "food",
+              "ord": 6,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "piazza-del-duomo"
+            },
+            {
+              "type": "place",
+              "placeSlug": "galleria-vittorio-emanuele"
+            },
+            {
+              "type": "place",
+              "placeSlug": "camparino"
+            },
+            {
+              "type": "place",
+              "placeSlug": "piazza-della-scala"
+            },
+            {
+              "type": "swimlane",
+              "label": {
+                "zh-Hant": "Brera 晚餐"
+              },
+              "placeSlugs": [
+                "osteria-di-brera",
+                "nabucco"
+              ]
+            }
+          ],
+          "description": {
+            "zh-Hant": "Galleria 是 Milan 第一晚從市中心廣場開始的夜間散步。它以 Piazza del Duomo 為 anchor，穿過 Galleria Vittorio Emanuele II，再到 Piazza della Scala；這條線很短，但視覺密度高，適合放在抵達和 RIMOWA 之後，作為不需要太多決策的城市收尾。\n\nCamparino in Galleria 是途中可停留的位置，放在 Galleria 之後能讓路線不只是穿過拱廊，也有坐下休息的可能。接著走到 Piazza della Scala，讓這段從 Duomo 周邊自然推進到另一個廣場節點。\n\n晚餐不應被寫成固定承諾。Osteria di Brera 與 Nabucco 位於 Brera，其中 Osteria di Brera 已標註時間與體力足夠才前往；因此 Bottom Sheet 要把 Brera 晚餐描述成抵達日後段的彈性選項。這段的重點是 Milan 夜間核心區的輕量散步，不是把第一晚塞滿。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        },
+        {
+          "type": "event",
+          "eventOrd": 3
+        },
+        {
+          "type": "event",
+          "eventOrd": 4
+        },
+        {
+          "type": "event",
+          "eventOrd": 5
+        },
+        {
+          "type": "event",
+          "eventOrd": 6
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "02"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "date": "2026-09-12",
+      "weekday": "Sat",
+      "city": "Milan → Venice",
+      "cityLocalized": {
+        "zh-Hant": "米蘭 → 威尼斯"
+      },
+      "title": {
+        "en": "Duomo Rooftop · Castello · Sempione"
+      },
+      "theme": {
+        "zh-Hant": "Duomo Rooftop、Castello、Sempione"
+      },
+      "sunset": null,
+      "workWindow": null,
+      "watch": [
+        {
+          "zh-Hant": "RIMOWA 已移至 Day 7，不再占用 Day 8 上午"
+        },
+        {
+          "zh-Hant": "先退房寄行李，避免 Rooftop 結束後趕 12:00 check-out"
+        },
+        {
+          "zh-Hant": "Duomo Rooftop 必須事先鎖定 10:00 Lift 時段"
+        }
+      ],
+      "fixedEvents": [
+        {
+          "time": "08:00",
+          "label": {
+            "zh-Hant": "早餐（08:00-08:45）"
+          },
+          "kind": "event",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 1
+        },
+        {
+          "time": "08:45",
+          "label": {
+            "zh-Hant": "Scarlatti Hotel check-out，全部行李寄放飯店"
+          },
+          "kind": "checkout",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": {
+            "en": "08:45-09:00"
+          },
+          "ord": 2
+        },
+        {
+          "time": "09:15",
+          "label": {
+            "zh-Hant": "從飯店出發"
+          },
+          "kind": "event",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "約 09:40 抵達 Duomo"
+          },
+          "ord": 3
+        },
+        {
+          "time": "10:00",
+          "label": {
+            "en": "Duomo Rooftop · Lift"
+          },
+          "kind": "event",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 4
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "回 Scarlatti Hotel 取行李"
+          },
+          "kind": "transfer",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 5
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "飯店 → Milano Centrale 步行"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 8,
+            "max": 8
+          },
+          "distanceMeters": 650,
+          "note": null,
+          "ord": 6
+        },
+        {
+          "time": "18:30",
+          "label": {
+            "zh-Hant": "抵達 Milano Centrale（18:30 前）"
+          },
+          "kind": "train",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "飯店 → Centrale 步行約 8 分鐘／600-700 m"
+          },
+          "ord": 7
+        },
+        {
+          "time": "19:15",
+          "label": {
+            "zh-Hant": "Frecciarossa 9757 Milano Centrale 出發"
+          },
+          "kind": "train",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 8
+        },
+        {
+          "time": "21:30",
+          "label": {
+            "zh-Hant": "抵達 Venezia Mestre"
+          },
+          "kind": "train",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 9
+        }
+      ],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "Rooftop",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "屋頂與尖塔"
+          },
+          "optional": false,
+          "durationMinutes": {
+            "min": 90,
+            "max": 120
+          },
+          "walkDistanceMeters": null,
+          "startWindow": {
+            "afterTime": "10:00",
+            "note": null
+          },
+          "entryTransport": {
+            "mode": "transfer",
+            "durationMinutes": {
+              "min": 25,
+              "max": 25
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-8-01.webp",
+          "intro": {
+            "zh-Hant": "Rooftop 是 Day 08 的上午主軸，而且限制已經很清楚：Duomo Rooftop 必須事先鎖定 10:00 Lift 時段。"
+          },
+          "notes": [
+            {
+              "zh-Hant": "午餐：Duomo 周邊，約 60 分鐘，人均約 €25-40"
+            }
+          ],
+          "transport": [],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "duomo-rooftop",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "duomo-cathedral",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "duomo-rooftop"
+            },
+            {
+              "type": "place",
+              "placeSlug": "duomo-cathedral"
+            }
+          ],
+          "description": {
+            "zh-Hant": "Rooftop 是 Day 08 的上午主軸，而且限制已經很清楚：Duomo Rooftop 必須事先鎖定 10:00 Lift 時段。Day watch 也提醒 RIMOWA 已移至 Day 07，不再占用上午；先退房寄行李，避免 Rooftop 結束後趕 12:00 check-out。這些資訊應在 Bottom Sheet 裡支撐決策，但不要把頁面改成行事曆。\n\nCluster 的順序很簡單，10:00 先上 Duomo Rooftop，結束後可補看 Duomo di Milano。Rooftop 是 anchor，Duomo di Milano 是後續補看的 secondary；兩者不要反過來，也不要把附近其他 Milan 景點硬塞進來。\n\n這段預估 90-120 分鐘，午餐安排在 Duomo 周邊，約 60 分鐘，人均約 €25-40。這些資訊的角色是幫使用者理解上午和中午的邊界：先完成屋頂尖塔體驗，再依時間補看大教堂，午餐就留在附近解決，之後再銜接下午的 Castello、Parco Sempione 與 Arco della Pace。"
+          }
+        },
+        {
+          "no": "02",
+          "title": "Sempione",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "城堡與公園"
+          },
+          "optional": false,
+          "durationMinutes": {
+            "min": 60,
+            "max": 90
+          },
+          "walkDistanceMeters": 1500,
+          "startWindow": null,
+          "entryTransport": null,
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-8-02.webp",
+          "intro": {
+            "zh-Hant": "Sempione 是 Day 08 下午的步行段，從 Castello Sforzesco 開始，穿過 Parco Sempione，一路走到 Arco della Pace。"
+          },
+          "notes": [],
+          "transport": [
+            {
+              "mode": "walk",
+              "from": {
+                "en": "Castello"
+              },
+              "to": {
+                "en": "Arco della Pace"
+              },
+              "durationMinutes": {
+                "min": 25,
+                "max": 30
+              },
+              "distanceMeters": 1500,
+              "note": null
+            }
+          ],
+          "ord": 2,
+          "refs": [
+            {
+              "placeSlug": "castello-sforzesco",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "parco-sempione",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "arco-della-pace",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 25,
+                "max": 30
+              },
+              "walkMeters": 1500
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "castello-sforzesco"
+            },
+            {
+              "type": "place",
+              "placeSlug": "parco-sempione"
+            },
+            {
+              "type": "place",
+              "placeSlug": "arco-della-pace"
+            }
+          ],
+          "description": {
+            "zh-Hant": "Sempione 是 Day 08 下午的步行段，從 Castello Sforzesco 開始，穿過 Parco Sempione，一路走到 Arco della Pace。這條線已經有清楚的空間方向：城堡、城堡後方公園、和平門，視覺和節奏都比再回到 Duomo 周邊更舒展。\n\nCastello 到 Arco della Pace 約 1.5 km，步行約 25-30 分鐘；整個 cluster 預估 60-90 分鐘。這些數字讓使用者知道它是可完整走完的一段，而不是跨城移動。Parco Sempione 的 note 已標註為城堡後方散步，所以它應被寫成路線中段的緩衝，而不是另一個需要重度安排的景點。\n\n這段的價值在於把 Milan 的上午屋頂高度，轉成下午地面尺度的散步。結束後仍要記得 Day 08 晚上需要回 Scarlatti Hotel 取行李，18:30 前抵達 Milano Centrale，19:15 搭 Frecciarossa 9757 回 Venezia Mestre；Bottom Sheet 可以提醒節奏收束，但不新增任何行程點。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        },
+        {
+          "type": "event",
+          "eventOrd": 3
+        },
+        {
+          "type": "event",
+          "eventOrd": 4
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "02"
+        },
+        {
+          "type": "event",
+          "eventOrd": 5
+        },
+        {
+          "type": "event",
+          "eventOrd": 6
+        },
+        {
+          "type": "event",
+          "eventOrd": 7
+        },
+        {
+          "type": "event",
+          "eventOrd": 8
+        },
+        {
+          "type": "event",
+          "eventOrd": 9
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "date": "2026-09-13",
+      "weekday": "Sun",
+      "city": "Venice → Istanbul",
+      "cityLocalized": {
+        "zh-Hant": "威尼斯 → 伊斯坦堡"
+      },
+      "title": {
+        "en": "Cannaregio · Slow Venice · Fly Home"
+      },
+      "theme": {
+        "zh-Hant": "Cannaregio、返程"
+      },
+      "sunset": null,
+      "workWindow": null,
+      "watch": [],
+      "fixedEvents": [
+        {
+          "time": "11:00",
+          "label": {
+            "zh-Hant": "MEININGER Venezia Mestre check-out（11:00 前）"
+          },
+          "kind": "checkout",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "寄放行李"
+          },
+          "ord": 1
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Mestre → Venezia Santa Lucia 火車"
+          },
+          "kind": "train",
+          "durationMinutes": {
+            "min": 10,
+            "max": 10
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 2
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Santa Lucia → Jewish Ghetto 主區 步行"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 10,
+            "max": 15
+          },
+          "distanceMeters": 800,
+          "note": null,
+          "ord": 3
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Cannaregio → Santa Lucia 步行"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 20,
+            "max": 25
+          },
+          "distanceMeters": 1600,
+          "note": null,
+          "ord": 4
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Santa Lucia → Mestre 火車，取行李"
+          },
+          "kind": "train",
+          "durationMinutes": {
+            "min": 10,
+            "max": 10
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 5
+        },
+        {
+          "time": null,
+          "label": {
+            "zh-Hant": "Mestre → VCE：ATVO Airport Express"
+          },
+          "kind": "transfer",
+          "durationMinutes": {
+            "min": 20,
+            "max": 25
+          },
+          "distanceMeters": null,
+          "note": null,
+          "ord": 6
+        },
+        {
+          "time": "16:30",
+          "label": {
+            "zh-Hant": "抵達 VCE（建議 16:30-17:00）"
+          },
+          "kind": "transfer",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "Tax Free / Customs → 托運 → 安檢"
+          },
+          "ord": 7
+        },
+        {
+          "time": "20:05",
+          "label": {
+            "zh-Hant": "TK1870 Venice VCE 出發"
+          },
+          "kind": "flight",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 8
+        },
+        {
+          "time": "23:35",
+          "label": {
+            "zh-Hant": "抵達 Istanbul IST"
+          },
+          "kind": "flight",
+          "durationMinutes": {
+            "min": 115,
+            "max": 115
+          },
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "轉機時間 1 小時 55 分"
+          },
+          "ord": 9
+        }
+      ],
+      "clusters": [
+        {
+          "no": "01",
+          "title": "Cannaregio",
+          "localizedTitle": {},
+          "theme": {
+            "zh-Hant": "慢威尼斯"
+          },
+          "optional": false,
+          "durationMinutes": {
+            "min": 150,
+            "max": 180
+          },
+          "walkDistanceMeters": null,
+          "startWindow": null,
+          "entryTransport": {
+            "mode": "walk",
+            "durationMinutes": {
+              "min": 10,
+              "max": 15
+            },
+            "note": null
+          },
+          "hero": "7c9a55bc-78ba-46e8-a221-12a17616d05c/cluster-9-01.webp",
+          "intro": {
+            "zh-Hant": "Cannaregio 是返程前留給 Venice 的慢段。"
+          },
+          "notes": [],
+          "transport": [],
+          "ord": 1,
+          "refs": [
+            {
+              "placeSlug": "venetian-ghetto",
+              "role": "anchor",
+              "ord": 1,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "ponte-delle-guglie",
+              "role": "secondary",
+              "ord": 2,
+              "walkDurationMinutes": {
+                "min": 10,
+                "max": 12
+              },
+              "walkMeters": 750
+            },
+            {
+              "placeSlug": "fondamenta-ormesini",
+              "role": "secondary",
+              "ord": 3,
+              "walkDurationMinutes": {
+                "min": 5,
+                "max": 10
+              },
+              "walkMeters": 400
+            },
+            {
+              "placeSlug": "madonna-dellorto",
+              "role": "secondary",
+              "ord": 4,
+              "walkDurationMinutes": {
+                "min": 10,
+                "max": 12
+              },
+              "walkMeters": 800
+            },
+            {
+              "placeSlug": "majer-ghetto",
+              "role": "coffee",
+              "ord": 5,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            },
+            {
+              "placeSlug": "anice-stellato",
+              "role": "food",
+              "ord": 6,
+              "walkDurationMinutes": null,
+              "walkMeters": null
+            }
+          ],
+          "flow": [
+            {
+              "type": "place",
+              "placeSlug": "venetian-ghetto"
+            },
+            {
+              "type": "place",
+              "placeSlug": "majer-ghetto"
+            },
+            {
+              "type": "place",
+              "placeSlug": "ponte-delle-guglie"
+            },
+            {
+              "type": "place",
+              "placeSlug": "fondamenta-ormesini"
+            },
+            {
+              "type": "place",
+              "placeSlug": "madonna-dellorto"
+            },
+            {
+              "type": "place",
+              "placeSlug": "anice-stellato"
+            }
+          ],
+          "description": {
+            "zh-Hant": "Cannaregio 是返程前留給 Venice 的慢段。這一天 11:00 前從 MEININGER Venezia Mestre check-out 並寄放行李，之後從 Mestre 搭火車約 10 分鐘到 Venezia Santa Lucia，再步行約 10-15 分鐘、約 800 m 到 Jewish Ghetto 主區。這些交通安排讓 cluster 的起點落在 Venetian Ghetto，而不是再回 San Marco 或 Rialto。\n\n路線從 Venetian Ghetto 開始，先在 Majer – Ghetto 停下喝咖啡，再經 Ponte delle Guglie、Fondamenta degli Ormesini 往 Madonna dell'Orto 延伸。這段故意放慢，讓最後一天的 Venice 不再是地標衝刺，而是把 Cannaregio 的巷弄、橋與水邊走完。\n\nOsteria Anice Stellato 是這段裡的 food ref，可以作為慢走後的停點；但因為晚間還要回 Mestre 取行李，再前往 VCE，這段長文應提醒使用者保留返程緩衝。Cannaregio 到 Santa Lucia 步行約 20-25 分鐘、1.6 km，接著 Santa Lucia 到 Mestre 火車約 10 分鐘，之後再搭 ATVO Airport Express 約 20-25 分鐘到機場。這些都不是新安排，只是讓返程日前半段不要失控，畢竟飛機不會因為散步很有感覺就等等你。"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        },
+        {
+          "type": "event",
+          "eventOrd": 3
+        },
+        {
+          "type": "cluster",
+          "clusterNo": "01"
+        },
+        {
+          "type": "event",
+          "eventOrd": 4
+        },
+        {
+          "type": "event",
+          "eventOrd": 5
+        },
+        {
+          "type": "event",
+          "eventOrd": 6
+        },
+        {
+          "type": "event",
+          "eventOrd": 7
+        },
+        {
+          "type": "event",
+          "eventOrd": 8
+        },
+        {
+          "type": "event",
+          "eventOrd": 9
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "date": "2026-09-14",
+      "weekday": "Mon",
+      "city": "Istanbul → Taipei",
+      "cityLocalized": {
+        "zh-Hant": "伊斯坦堡 → 台北"
+      },
+      "title": {
+        "en": "Home"
+      },
+      "theme": {
+        "zh-Hant": "抵達台灣"
+      },
+      "sunset": null,
+      "workWindow": null,
+      "watch": [],
+      "fixedEvents": [
+        {
+          "time": "01:30",
+          "label": {
+            "zh-Hant": "TK24 Istanbul IST 出發"
+          },
+          "kind": "flight",
+          "durationMinutes": {
+            "min": 685,
+            "max": 685
+          },
+          "distanceMeters": null,
+          "note": {
+            "zh-Hant": "飛行約 11 小時 25 分"
+          },
+          "ord": 1
+        },
+        {
+          "time": "17:55",
+          "label": {
+            "zh-Hant": "抵達桃園機場 TPE"
+          },
+          "kind": "flight",
+          "durationMinutes": null,
+          "distanceMeters": null,
+          "note": null,
+          "ord": 2
+        }
+      ],
+      "clusters": [],
+      "flow": [
+        {
+          "type": "event",
+          "eventOrd": 1
+        },
+        {
+          "type": "event",
+          "eventOrd": 2
+        }
+      ]
+    }
+  ],
+  "bookings": []
+}

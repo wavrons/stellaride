@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════
+   Hotel Card — Matches Figma: Hotel_Card
+   358 × 137, glassmorphic, no accent bar
+   ═══════════════════════════════════════════ */
+
+.hotel-card {
+  position: relative;
+  width: 100%;
+  max-width: 358px;
+  height: 137px;
+  background: rgba(245, 245, 247, 0.2);
+  backdrop-filter: blur(12.5px);
+  -webkit-backdrop-filter: blur(12.5px);
+  border-radius: 24px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* ── Left column ── */
+.hc-left {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 0 15px 18px;
+  flex: 1;
+  min-width: 0;
+}
+
+.hc-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hc-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.hc-label {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  color: #FF9900;
+}
+
+.hc-name {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 44px;
+  color: #F5F5F7;
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hc-address {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #F5F5F7;
+  margin: auto 0 0;
+}
+
+/* ── Right column ── */
+.hc-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+  width: 93px;
+  padding: 0 10px 0 0;
+  gap: 0;
+}
+
+.hc-dates {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #F5F5F7;
+  white-space: nowrap;
+}
+
+.hc-nights {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 66px;
+  color: #FF9900;
+}
+
+.hc-nights-label {
+  font-family: 'Avenir Next', var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #8E8E93;
+}

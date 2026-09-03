@@ -1,0 +1,114 @@
+@import '../styles/waypoint.css';
+
+.wp-passkey {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: var(--wp-font-sans);
+}
+
+.wp-passkey__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.wp-passkey__sheet {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: var(--wp-bg-elevated);
+  border-top-left-radius: var(--wp-radius-sheet);
+  border-top-right-radius: var(--wp-radius-sheet);
+  border: 1px solid var(--wp-border-subtle);
+  border-bottom: none;
+  padding: 28px var(--wp-page-inset) calc(env(safe-area-inset-bottom) + 24px);
+  animation: wp-passkey-in 260ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes wp-passkey-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.wp-passkey__icon {
+  color: var(--wp-accent-lime);
+  margin-bottom: 12px;
+}
+
+.wp-passkey__title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--wp-text-primary);
+}
+
+.wp-passkey__body {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--wp-text-secondary);
+}
+
+.wp-passkey__note {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--wp-text-tertiary);
+}
+
+.wp-passkey__error {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--wp-error);
+}
+
+.wp-passkey__primary,
+.wp-passkey__secondary {
+  display: block;
+  width: 100%;
+  /* Comfortably above the 44px minimum; this is the primary action of a modal. */
+  min-height: 50px;
+  border-radius: var(--wp-radius-card);
+  font-family: var(--wp-font-sans);
+  font-size: 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wp-passkey__primary {
+  background: var(--wp-accent-lime);
+  color: #08090b;
+  border: none;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.wp-passkey__primary:disabled {
+  opacity: 0.6;
+}
+
+.wp-passkey__secondary {
+  background: none;
+  border: 1px solid var(--wp-border-subtle);
+  color: var(--wp-text-secondary);
+}
+
+.wp-passkey__secondary:disabled {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-passkey__sheet {
+    animation: none;
+  }
+}

@@ -2,8 +2,8 @@ import { ArrowRight, UploadSimple } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router-dom';
 import { sampleTrips } from '@/data/sampleTrips';
 import { useState, useEffect, useRef, type CSSProperties } from 'react';
-import springTripImage from '../../../2_local-img/deltaworks-cherry-blossoms-301253_1920.jpg';
-import cityTripImage from '../../../2_local-img/binmassam-tokyo-4807294_1920.jpg';
+import springTripImage from '@/assets/deltaworks-cherry-blossoms-301253_1920.jpg';
+import cityTripImage from '@/assets/binmassam-tokyo-4807294_1920.jpg';
 import './Trips.css';
 
 export default function Trips() {

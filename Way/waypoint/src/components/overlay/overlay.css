@@ -1,0 +1,257 @@
+/* Photo Viewer, Bottom Sheet, Side Panel, and the shared Item Detail content. */
+
+.wp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+}
+
+/*
+ * Transparent tap-catcher. NOT a dim layer — design-spec §10.1 removed the dark Bottom
+ * Sheet backdrop and §8.2 forbids using one as the hierarchy mechanism. The page-layer
+ * blur does that job.
+ */
+.wp-overlay__catcher {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Bottom Sheet (<700px), design-spec §8.2 ────────────────────────────────── */
+
+.wp-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  /* Content-driven height: grows with content, capped at ~85% (§8.2). */
+  max-height: 85vh;
+  max-height: 85dvh;
+  border-top-left-radius: var(--wp-radius-sheet);
+  border-top-right-radius: var(--wp-radius-sheet);
+  /* Dark ELEVATED surface with a subtle border — not translucency (§8.2). */
+  background: var(--wp-bg-elevated);
+  border-top: 1px solid var(--wp-border-subtle);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.45);
+  padding-bottom: env(safe-area-inset-bottom);
+  touch-action: pan-y;
+}
+
+.wp-sheet__grip {
+  width: 36px;
+  height: 4px;
+  margin: 8px auto 2px;
+  border-radius: var(--wp-radius-pill);
+  background: rgba(255, 255, 255, 0.22);
+  flex: none;
+}
+
+/* ── Side Panel (>=700px), design-spec §8.3 ─────────────────────────────────── */
+
+.wp-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--wp-bg-elevated);
+  border-left: 1px solid var(--wp-border-subtle);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ── Shared overlay chrome ──────────────────────────────────────────────────── */
+
+.wp-overlay__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  /* 44x44 minimum target (design-spec §18). */
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--wp-radius-pill);
+  color: var(--wp-text-secondary);
+}
+
+.wp-overlay__close:hover {
+  color: var(--wp-text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Internal scrolling only when the content needs it (§8.2). */
+.wp-overlay__scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 12px var(--wp-page-inset) 8px;
+}
+
+.wp-overlay__cta {
+  flex: none;
+  padding: 10px var(--wp-page-inset) 14px;
+  border-top: 1px solid var(--wp-border-subtle);
+  background: var(--wp-bg-elevated);
+}
+
+.wp-overlay__maps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border-radius: var(--wp-radius-card);
+  background: var(--wp-accent-lime);
+  color: #08090b;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wp-overlay__maps:hover {
+  opacity: 0.92;
+}
+
+.wp-overlay__maps-hint {
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* ── Item Detail content (design-spec §8.1) ─────────────────────────────────── */
+
+.wp-detail {
+  padding-right: 44px; /* clears the close control */
+}
+
+.wp-detail__title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.wp-detail__prose {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--wp-text-secondary);
+}
+
+.wp-detail__why {
+  margin-top: 12px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--wp-text-secondary);
+}
+
+.wp-detail__rows {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.wp-detail__row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--wp-border-subtle);
+}
+
+.wp-detail__row:last-child {
+  border-bottom: none;
+}
+
+.wp-detail__label {
+  font-family: var(--wp-font-mono);
+  font-size: 11px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wp-text-tertiary);
+}
+
+.wp-detail__value {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--wp-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-detail__note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--wp-text-tertiary);
+}
+
+/* ── Photo Viewer (design-spec §7) ──────────────────────────────────────────── */
+
+.wp-photo {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.wp-photo__img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.wp-photo__close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--wp-radius-pill);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+
+/* ── Editorial sheet body (Cluster description) ─────────────────────────────
+   Long-form prose, no operational rows and no map action. */
+.wp-detail__editorial-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--wp-text-primary);
+}
+
+.wp-detail__editorial-body {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--wp-text-secondary);
+}
+
+.wp-detail__editorial-body:last-child {
+  margin-bottom: 0;
+}
