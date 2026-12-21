@@ -547,7 +547,7 @@
       </section>
       <section>
         <h4>時間與資料來源</h4>
-        <p>本站為非官方資訊，依裝置日期與時間計算倒數，請確認裝置時間與臺灣當地時間一致。班次依據麗寶之星 T1 社區巴士時刻表（民國 113 年 8 月修訂，9 月 1 日實施）。</p>
+        <p>本站為非官方資訊，所有候車時間、班次日期與倒數均以臺北時間（Asia/Taipei）為準，無須調整裝置時區。班次依據麗寶之星 T1 社區巴士時刻表（民國 113 年 8 月修訂，9 月 1 日實施）。</p>
       </section>
     </section>
     <section class="card press-bounce" style="text-align:center;margin:0;">
@@ -637,7 +637,7 @@
     ];
 
     // DGPA office calendars, https://data.gov.tw/dataset/14718
-    // Store only exceptions to the Monday-Friday workweek, by local month and day.
+    // Store only exceptions to the Monday-Friday workweek, by Taipei month and day.
     const dgpaCalendar = {
       2026: {
         weekdayHolidays: [
@@ -657,13 +657,29 @@
       }
     };
 
-    function isWorkday(day) {
-      const calendar = dgpaCalendar[day.getFullYear()];
+    const taipeiZone = 'Asia/Taipei';
+    const taipeiParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: taipeiZone, year: 'numeric', month: '2-digit', day: '2-digit',
+      hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+
+    function taipeiDay(instant) {
+      const parts = Object.fromEntries(taipeiParts.formatToParts(instant).map(p => [p.type, p.value]));
+      const { year, month, day, hour, minute, second } = parts;
+      // Taipei has no clock changes during the service day. Keep midnight as an absolute instant.
+      const elapsed = ((Number(hour) * 60 + Number(minute)) * 60 + Number(second)) * 1000;
+      const midnight = instant.getTime() - instant.getUTCMilliseconds() - elapsed;
+      const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+      return { year, month, day, weekday, midnight };
+    }
+
+    function isWorkday({ year, month, day, weekday }) {
+      const calendar = dgpaCalendar[year];
       if (!calendar) return null;
-      const key = [day.getMonth() + 1, day.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+      const key = `${month}-${day}`;
       if (calendar.makeupWorkdays.includes(key)) return true;
       if (calendar.weekdayHolidays.includes(key)) return false;
-      return day.getDay() !== 0 && day.getDay() !== 6;
+      return weekday !== 0 && weekday !== 6;
     }
 
     const routeButtons = document.querySelectorAll('.route-toggle button');
@@ -687,8 +703,7 @@
     const weekdayMap = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 
     function iify() {
-      const now = new Date();
-      const today = now.getDay();
+      const today = taipeiDay(new Date()).weekday;
       const offset = today - 5;
       switch (offset) {
         case -1:
@@ -713,46 +728,45 @@
       fridayOverlay.classList.remove('is-visible');
     }
 
-    function updateClock() {
-      const now = new Date();
-      const month = now.getMonth() + 1;
-      const day = now.getDate();
-      const weekday = weekdayMap[now.getDay()];
+    function updateClock(now = new Date()) {
+      const date = taipeiDay(now);
+      const month = Number(date.month);
+      const day = Number(date.day);
+      const weekday = weekdayMap[date.weekday];
       const weekdayShort = weekday.replace('星期', '');
-      const time = now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: true });
+      const time = now.toLocaleTimeString('zh-TW', {
+        timeZone: taipeiZone, hour: '2-digit', minute: '2-digit', hour12: true
+      });
       const isMobile = window.matchMedia('(max-width: 640px)').matches;
       clockText.textContent = isMobile
-        ? `${month}/${day} ${weekdayShort} ${time}`
-        : `${month}月${day}日 ${weekday} ${time}`;
+        ? `臺北 ${month}/${day} ${weekdayShort} ${time}`
+        : `臺北 ${month}月${day}日 ${weekday} ${time}`;
     }
 
     function computeUpcoming(routeKey, now = new Date()) {
       const upcoming = [];
 
-      // Check each service day separately so tomorrow can have a different first trip.
+      // Evaluate each Taipei date independently, including across a year boundary.
       for (let offset = 0; offset <= 1; offset++) {
-        const day = new Date(now);
-        day.setDate(day.getDate() + offset);
+        const day = taipeiDay(new Date(now.getTime() + offset * 86400000));
         const workday = isWorkday(day);
 
         for (const trip of trips) {
           if (trip.workdayOnly && workday !== true) continue;
           const raw = trip[routeKey];
           const [hours, minutes] = raw.split(':').map(Number);
-          const when = new Date(day);
-          when.setHours(hours, minutes, 0, 0);
+          const when = new Date(day.midnight + (hours * 60 + minutes) * 60000);
           if (when <= now) continue;
 
           const note = trip.stop ? `${trip.stop}可上下車` : trip.workdayOnly ? '※ 僅上班日行駛' : '';
-          upcoming.push({ raw, when, isTomorrow: offset === 1, note, calendarMissing: workday === null });
+          upcoming.push({ raw, when, isTomorrow: offset === 1, note, missingYear: workday === null ? day.year : null });
           if (upcoming.length === 5) return upcoming;
         }
       }
       return upcoming;
     }
 
-    function describeDiff(targetDate) {
-      const now = new Date();
+    function describeDiff(targetDate, now) {
       const remaining = targetDate - now;
       if (remaining < 60000) return '不到 1 分鐘';
       const diffMinutes = Math.round(remaining / 60000);
@@ -770,22 +784,24 @@
     }
 
     function updateUI({ animate = false } = {}) {
+      const now = new Date();
+      updateClock(now);
       document.body.dataset.route = activeRoute;
       if (animate) {
         triggerCardAnimation();
       }
       routeLabel.textContent = routeLabels[activeRoute];
-      const upcoming = computeUpcoming(activeRoute);
+      const upcoming = computeUpcoming(activeRoute, now);
       const next = upcoming[0];
-      const unverified = upcoming.find(item => item.calendarMissing);
+      const unverified = upcoming.find(item => item.missingYear);
       calendarWarning.hidden = !unverified;
       calendarWarning.textContent = unverified
-        ? `未收錄 ${unverified.when.getFullYear()} 年辦公日曆。該年度僅顯示固定班次，早班車是否行駛請洽大樓管理處。`
+        ? `未收錄 ${unverified.missingYear} 年辦公日曆。該年度僅顯示固定班次，早班車是否行駛請洽大樓管理處。`
         : '';
 
       if (next) {
         nextTimeEl.textContent = next.raw;
-        countdownValue.textContent = describeDiff(next.when);
+        countdownValue.textContent = describeDiff(next.when, now);
         arrivalTag.textContent = [
           next.isTomorrow ? '本日末班車已過，明天候車' : '今天候車',
           next.note
@@ -802,7 +818,7 @@
         li.className = 'list-item press-bounce';
         li.innerHTML = `
           <strong>${item.raw}</strong>
-          <small>${item.isTomorrow ? '明天' : '今天'} · ${describeDiff(item.when)}後</small>
+          <small>${item.isTomorrow ? '明天' : '今天'} · ${describeDiff(item.when, now)}後</small>
           ${item.note ? `<br><small>${item.note}</small>` : ''}
         `;
         upcomingList.appendChild(li);
@@ -905,7 +921,6 @@
     });
 
     function refreshSchedule() {
-      updateClock();
       updateUI();
       // Align refreshes with trip times and midnight, regardless of page load time.
       setTimeout(refreshSchedule, 30000 - (Date.now() % 30000));
