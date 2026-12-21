@@ -1,0 +1,102 @@
+name: Stellaride Pages
+
+'on':
+  pull_request:
+    branches: [main]
+    paths:
+      - 'stellaride/**'
+      - '.github/workflows/stellaride-pages.yml'
+      - '.github/pages/**'
+  push:
+    branches: [main]
+    paths:
+      - 'stellaride/**'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated site from main
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch and verify only Stellaride and packaging scripts
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          export GIT_CONFIG_COUNT=2
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 | tr -d '\n')"
+          export GIT_CONFIG_KEY_1=core.autocrlf GIT_CONFIG_VALUE_1=false
+          unset SOURCE_TOKEN
+          git init -q "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git -C "$GITHUB_WORKSPACE" config remote.origin.promisor true
+          git -C "$GITHUB_WORKSPACE" config remote.origin.partialclonefilter blob:none
+          git -C "$GITHUB_WORKSPACE" fetch --no-tags --depth=1 --filter=blob:none origin "$SOURCE_SHA"
+          test "$(git -C "$GITHUB_WORKSPACE" rev-parse FETCH_HEAD)" = "$SOURCE_SHA"
+          git -C "$GITHUB_WORKSPACE" ls-tree -rz "$SOURCE_SHA" -- stellaride .github/pages > "$RUNNER_TEMP/pages-tree"
+          test -s "$RUNNER_TEMP/pages-tree"
+          while IFS= read -r -d '' entry; do
+            meta="${entry%%$'\t'*}"
+            path="${entry#*$'\t'}"
+            case "$meta" in
+              '100644 blob '*|'100755 blob '*) ;;
+              *) printf 'Unsupported source entry: %s\n' "$path" >&2; exit 1 ;;
+            esac
+          done < "$RUNNER_TEMP/pages-tree"
+          git -C "$GITHUB_WORKSPACE" checkout "$SOURCE_SHA" -- stellaride .github/pages
+          while IFS= read -r -d '' entry; do
+            meta="${entry%%$'\t'*}"
+            path="${entry#*$'\t'}"
+            oid="${meta##* }"
+            if [ ! -f "$GITHUB_WORKSPACE/$path" ] || [ -L "$GITHUB_WORKSPACE/$path" ]; then
+              printf 'Missing or unsafe source: %s\n' "$path" >&2; exit 1
+            fi
+            actual="$(git -C "$GITHUB_WORKSPACE" hash-object --no-filters -- "$path")"
+            test "$actual" = "$oid" || { printf 'Source differs from Git: %s\n' "$path" >&2; exit 1; }
+          done < "$RUNNER_TEMP/pages-tree"
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GIT_CONFIG_KEY_1 GIT_CONFIG_VALUE_1
+
+      - name: Test nested files and unsafe entries
+        run: node --test .github/pages/assemble.test.cjs
+
+      - name: Assemble, validate and list the public files
+        run: node .github/pages/assemble.cjs
+
+      - name: Upload the site without a wrapping directory
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/stellaride-pages
+          # The assembler has already checked all hidden names in this isolated directory.
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: >-
+      github.repository == 'wavrons/stellaride' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: stellaride-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish Stellaride
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
