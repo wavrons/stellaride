@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Stellaride</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6700' d='M12 2l2.4 6.9h6.1l-5 3.8 1.9 6.3L12 16.6 6.6 19l1.9-6.3-5-3.8h6.1z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --royal: #2c2fff;
+      --orange: #ff6700;
+      --ink: #050316;
+      --white: #ffffff;
+      --muted: rgba(5, 3, 22, 0.65);
+      --ticket-cut: radial-gradient(circle at 0 50%, transparent 10px, var(--white) 11px) left/35px 100% repeat-y,
+        radial-gradient(circle at 100% 50%, transparent 10px, var(--white) 11px) right/35px 100% repeat-y,
+        linear-gradient(var(--white), var(--white));
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Sora', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(140deg, #f1edff 0%, #cabefb 35%, #f8f4ff 70%);
+      padding: clamp(18px, 5vw, 48px);
+      padding-top: max(env(safe-area-inset-top), clamp(18px, 5vw, 48px));
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body.has-custom-cursor {
+      cursor: none;
+    }
+
+    body.has-custom-cursor * {
+      cursor: none !important;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      inset: -40px auto auto -80px;
+      width: 320px;
+      height: 120px;
+      background: var(--royal);
+      border-radius: 24px;
+      transform: rotate(-12deg);
+      box-shadow: 0 30px 60px -30px rgba(19, 16, 77, 0.55);
+      opacity: 0.25;
+    }
+
+    body::after {
+      inset: auto -60px 120px auto;
+      background: var(--orange);
+      transform: rotate(8deg);
+    }
+
+    .app {
+      width: min(980px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(18px, 3vw, 32px);
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .tagline {
+      color: var(--royal);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .now-chip {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .route-toggle {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .route-toggle button {
+      -webkit-appearance: none;
+      appearance: none;
+      border: 0;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 22px 24px;
+      text-align: left;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 6px 0 rgba(5, 3, 22, 0.25);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      color: var(--ink);
+    }
+
+    .route-toggle button.active {
+      background: var(--royal);
+      color: var(--white);
+      box-shadow: 6px 8px 0 rgba(5, 3, 22, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .route-toggle button > span:first-child {
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .route-toggle span.subtitle {
+      font-size: 0.85rem;
+      color: inherit;
+      opacity: 0.85;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loc-lines {
+      display: inline;
+    }
+
+    .loc-lines span {
+      white-space: nowrap;
+    }
+
+    .icon {
+      width: 1.2rem;
+      height: 1.2rem;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: clamp(22px, 3vw, 34px);
+      border: 2px solid var(--ink);
+      box-shadow: 12px 14px 0 rgba(5, 3, 22, 0.12);
+    }
+
+    .press-bounce {
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+      will-change: transform;
+    }
+
+    .press-bounce.is-pressed {
+      transform: scale(0.985) translateY(1px);
+    }
+
+    .cursor-ring,
+    .cursor-dot {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.2s ease;
+      opacity: 0;
+    }
+
+    .cursor-ring {
+      width: 44px;
+      height: 44px;
+      border: 2px solid rgba(5, 3, 22, 0.3);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 25px rgba(5, 3, 22, 0.2);
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cursor-ring.is-hovering {
+      transform: translate(-50%, -50%) scale(1.15);
+      border-color: rgba(255, 103, 0, 0.65);
+    }
+
+    .cursor-ring.is-pressed {
+      transform: translate(-50%, -50%) scale(0.85);
+    }
+
+    .cursor-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      transition: opacity 0.1s ease;
+    }
+
+    .easter-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 22, 0.55);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+      z-index: 9998;
+    }
+
+    .easter-overlay.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .easter-modal {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 28px;
+      max-width: 320px;
+      width: calc(100% - 40px);
+      border: 2px solid var(--ink);
+      box-shadow: 18px 24px 0 rgba(5, 3, 22, 0.25);
+      text-align: center;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .easter-modal h4 {
+      margin: 0 0 12px;
+      font-size: 1.3rem;
+    }
+
+    .easter-modal button {
+      margin-top: 18px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--royal);
+      color: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .next-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: linear-gradient(140deg, #ff8a34 0%, #ff6700 60%, #f24800 100%);
+      color: var(--white);
+      align-items: flex-start;
+      text-align: left;
+      transition: text-align 200ms ease, align-items 200ms ease;
+    }
+
+    .next-card h2 {
+      margin: 0;
+      word-break: keep-all;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      letter-spacing: 0.02em;
+    }
+
+    .next-time {
+      font-size: clamp(3rem, 12vw, 4.8rem);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .countdown {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 600;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: stretch;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .countdown .icon {
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+
+    .countdown span {
+      flex: 1;
+      text-align: inherit;
+    }
+
+    body[data-route="goingHome"] .next-card {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    body[data-route="goingHome"] .next-card .countdown {
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    @keyframes nextCardSwap {
+      0% {
+        opacity: 0.35;
+        transform: translateY(8px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .next-card.is-switching {
+      animation: nextCardSwap 420ms ease;
+    }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .list-item {
+      border-radius: 20px;
+      padding: 18px 20px;
+      background: var(--ticket-cut);
+      border: 2px solid var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .list-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 103, 0, 0.12), rgba(33, 31, 180, 0.05));
+      pointer-events: none;
+    }
+
+    .list-item strong {
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+
+    .list-item small {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .notice {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      background: var(--orange);
+      border-color: #d45200;
+      color: #1f1300;
+      box-shadow: 8px 10px 0 rgba(255, 103, 0, 0.25);
+    }
+
+    .notice h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .notice h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .notice p {
+      margin: 0;
+    }
+
+    .notice section + section {
+      border-top: 1px solid rgba(31, 19, 0, 0.25);
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+
+    .notice ul {
+      margin: 6px 0 0;
+      padding-left: 1.3em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notice li + li {
+      margin-top: 6px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(18px, 3vw, 32px);
+    }
+
+    @media (max-width: 540px) {
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .loc-lines {
+        display: inline-flex;
+        flex-direction: column;
+        line-height: 1.15;
+        align-items: flex-start;
+      }
+
+      .loc-lines span {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>Stellaride</h1>
+        <p class="tagline">樂出遊 · 星接駁</p>
+      </div>
+      <div class="now-chip press-bounce" id="currentClock">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <rect x="3.5" y="6" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+          <path d="M8 3.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M16 3.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M12 11v3.2l2.2 1.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span id="clockText">Loading time…</span>
+      </div>
+    </header>
+
+    <section class="route-toggle" aria-label="Direction selector">
+      <button id="route-heading" class="active" data-route="headingOut">
+        <span>Heading Out / 想出門</span>
+        <span class="subtitle">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 2.25c-3.6 0-6.5 2.9-6.5 6.5 0 4.97 5.87 10.89 6.12 11.14.53.52 1.33.52 1.86 0 .25-.25 6.12-6.17 6.12-11.14 0-3.6-2.9-6.5-6.5-6.5zm0 3.75a2.75 2.75 0 110 5.5 2.75 2.75 0 010-5.5z" fill="currentColor"/>
+          </svg>
+          <span class="loc-lines">
+            <span>麗寶</span>
+            <span>之星</span>
+          </span>
+        </span>
+      </button>
+      <button id="route-home" data-route="goingHome">
+        <span>Going home / 想回家</span>
+        <span class="subtitle">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 2.25c-3.6 0-6.5 2.9-6.5 6.5 0 4.97 5.87 10.89 6.12 11.14.53.52 1.33.52 1.86 0 .25-.25 6.12-6.17 6.12-11.14 0-3.6-2.9-6.5-6.5-6.5zm0 3.75a2.75 2.75 0 110 5.5 2.75 2.75 0 010-5.5z" fill="currentColor"/>
+          </svg>
+          <span class="loc-lines">
+            <span>凱撒大飯店</span>
+            <span>（全家前）</span>
+          </span>
+        </span>
+      </button>
+    </section>
+
+    <section class="card next-card press-bounce" aria-live="polite">
+      <h2 id="routeLabel">Heading out · 麗寶之星</h2>
+      <div class="next-time" id="nextTime">--:--</div>
+      <div class="countdown">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M10 2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 9.5V13l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span id="countdownValue">Updating…</span>
+      </div>
+      <p id="arrivalTag" style="margin:0;font-weight:600;"></p>
+      <p id="calendarWarning" style="margin:0;" hidden></p>
+    </section>
+
+    <section class="card press-bounce">
+      <h3 style="margin-top: 0; font-size: 1.2rem; color: var(--ink);">Later trips / 其他候車時間</h3>
+      <div class="list" id="upcomingList"></div>
+    </section>
+
+    <div class="bottom-grid">
+    <section class="notice card press-bounce" lang="zh-Hant">
+      <h3>Heads-up / 提醒</h3>
+      <section>
+        <h4>候車時間</h4>
+        <p>倒數結束時，您應已在候車地點等車。請提前到站，巴士實際抵達時間會隨路況變動。</p>
+      </section>
+      <section>
+        <h4>僅上班日行駛的早班車</h4>
+        <ul>
+          <li>麗寶之星<br>06:30、06:50、07:20</li>
+          <li>凱撒大飯店（全家前）<br>06:34、06:54、07:24</li>
+        </ul>
+      </section>
+      <section>
+        <h4>假日與補上班日</h4>
+        <p>週六、週日、國定假日及補假日（含連續假期），班次清單和倒數會自動略過上述早班車。遇補上班日，即使是週六也照常行駛。</p>
+      </section>
+      <section>
+        <h4>日曆適用範圍</h4>
+        <p>本站採用行政院人事行政總處公告的 2026 年及 2027 年辦公日曆。其他年份僅顯示固定班次，上述早班車是否行駛請洽大樓管理處。</p>
+      </section>
+      <section>
+        <h4>颱風停駛</h4>
+        <p>颱風期間，若市府宣布停班停課，社區巴士將停止發車。頁面無法自動辨識颱風停駛，請以大樓管理處公告為準。</p>
+      </section>
+      <section>
+        <h4>下車提醒</h4>
+        <p>如需在「原懷寧街站」下車，仍可按鈴下車。</p>
+      </section>
+      <section>
+        <h4>時間與資料來源</h4>
+        <p>本站為非官方資訊，所有候車時間、班次日期與倒數均以臺北時間（Asia/Taipei）為準，無須調整裝置時區。班次依據麗寶之星 T1 社區巴士時刻表（民國 113 年 8 月修訂，9 月 1 日實施）。</p>
+      </section>
+    </section>
+    <section class="card press-bounce" style="text-align:center;margin:0;">
+      <div style="margin:0 auto 14px;width:48px;height:48px;border-radius:50%;background:var(--royal);display:flex;align-items:center;justify-content:center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 1a4 4 0 014 4v3H8V5a4 4 0 014-4z" stroke="#fff" stroke-width="1.8"/><rect x="4" y="8" width="16" height="13" rx="2.5" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="15" r="1.5" fill="#fff"/></svg>
+      </div>
+      <strong style="display:block;font-size:1.15rem;margin-bottom:6px;color:var(--ink);">未與你連結的資料</strong>
+      <p style="margin:0 0 18px;font-size:0.82rem;color:var(--muted);line-height:1.5;">本頁面不會蒐集以下任何資料：</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;text-align:left;font-size:0.85rem;color:var(--ink);">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg>
+          <span>個人資料</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg>
+          <span>Cookie</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></svg>
+          <span>使用紀錄</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/><path d="M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity="0.5"/></svg>
+          <span>位置資訊</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M8 21h8m-4-4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></svg>
+          <span>裝置識別</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg>
+          <span>伺服器傳輸</span>
+        </div>
+      </div>
+      <p style="margin:18px 0 0;font-size:0.75rem;color:var(--muted);line-height:1.5;">所有班次計算皆在您的裝置上完成。<br/>All calculations run locally on your device.</p>
+    </section>
+    </div>
+    <footer style="text-align:center;font-size:0.85rem;color:rgba(5,3,22,0.6);">
+      © 2026 Stellaride · All rights reserved.
+    </footer>
+  </main>
+  <div class="easter-overlay" id="fridayOverlay" role="dialog" aria-modal="true" aria-labelledby="fridayTitle">
+    <div class="easter-modal">
+      <h4 id="fridayTitle">今天是星期五嗎？</h4>
+      <p id="fridayMessage">稍等一下…</p>
+      <button type="button" id="fridayClose">知道了</button>
+      <p style="margin:14px 0 0;font-size:0.7rem;"><a href="https://isitfridayyet.net" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline;">isitfridayyet.net</a></p>
+    </div>
+  </div>
+  <div class="cursor-ring"></div>
+  <div class="cursor-dot"></div>
+
+  <script>
+    const routeLabels = {
+      headingOut: 'Heading out · 麗寶之星',
+      goingHome: 'Going home · 凱撒大飯店（全家前）'
+    };
+
+    // Each row pairs the two waiting times printed on the community timetable.
+    const trips = [
+      { headingOut: '06:30', goingHome: '06:34', workdayOnly: true },
+      { headingOut: '06:50', goingHome: '06:54', workdayOnly: true },
+      { headingOut: '07:20', goingHome: '07:24', workdayOnly: true },
+      { headingOut: '07:50', goingHome: '07:54' },
+      { headingOut: '08:20', goingHome: '08:24' },
+      { headingOut: '09:00', goingHome: '09:04', stop: '天成飯店' },
+      { headingOut: '10:00', goingHome: '10:04', stop: '懷寧街' },
+      { headingOut: '10:30', goingHome: '10:34' },
+      { headingOut: '11:00', goingHome: '11:04' },
+      { headingOut: '11:30', goingHome: '11:34' },
+      { headingOut: '13:00', goingHome: '13:04' },
+      { headingOut: '13:30', goingHome: '13:34' },
+      { headingOut: '14:00', goingHome: '14:04', stop: '懷寧街' },
+      { headingOut: '14:30', goingHome: '14:34' },
+      { headingOut: '15:00', goingHome: '15:04', stop: '228公園' },
+      { headingOut: '16:00', goingHome: '16:04' },
+      { headingOut: '16:40', goingHome: '16:44' },
+      { headingOut: '17:50', goingHome: '17:54' },
+      { headingOut: '18:30', goingHome: '18:34' },
+      { headingOut: '19:10', goingHome: '19:14' },
+      { headingOut: '19:50', goingHome: '19:54' },
+      { headingOut: '20:30', goingHome: '20:34' },
+      { headingOut: '21:00', goingHome: '21:04' },
+      { headingOut: '21:30', goingHome: '21:34' },
+      { headingOut: '22:00', goingHome: '22:04' },
+      { headingOut: '22:30', goingHome: '22:34' }
+    ];
+
+    // DGPA office calendars, https://data.gov.tw/dataset/14718
+    // Store only exceptions to the Monday-Friday workweek, by Taipei month and day.
+    const dgpaCalendar = {
+      2026: {
+        weekdayHolidays: [
+          '01-01', '02-16', '02-17', '02-18', '02-19', '02-20',
+          '02-27', '04-03', '04-06', '05-01', '06-19', '09-25',
+          '09-28', '10-09', '10-26', '12-25'
+        ],
+        makeupWorkdays: []
+      },
+      2027: {
+        weekdayHolidays: [
+          '01-01', '02-04', '02-05', '02-08', '02-09', '02-10',
+          '03-01', '04-05', '04-06', '04-30', '06-09', '09-15',
+          '09-28', '10-11', '10-25', '12-24', '12-31'
+        ],
+        makeupWorkdays: []
+      }
+    };
+
+    const taipeiZone = 'Asia/Taipei';
+    const taipeiParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: taipeiZone, year: 'numeric', month: '2-digit', day: '2-digit',
+      hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+
+    function taipeiDay(instant) {
+      const parts = Object.fromEntries(taipeiParts.formatToParts(instant).map(p => [p.type, p.value]));
+      const { year, month, day, hour, minute, second } = parts;
+      // Taipei has no clock changes during the service day. Keep midnight as an absolute instant.
+      const elapsed = ((Number(hour) * 60 + Number(minute)) * 60 + Number(second)) * 1000;
+      const midnight = instant.getTime() - instant.getUTCMilliseconds() - elapsed;
+      const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+      return { year, month, day, weekday, midnight };
+    }
+
+    function isWorkday({ year, month, day, weekday }) {
+      const calendar = dgpaCalendar[year];
+      if (!calendar) return null;
+      const key = `${month}-${day}`;
+      if (calendar.makeupWorkdays.includes(key)) return true;
+      if (calendar.weekdayHolidays.includes(key)) return false;
+      return weekday !== 0 && weekday !== 6;
+    }
+
+    const routeButtons = document.querySelectorAll('.route-toggle button');
+    const routeLabel = document.getElementById('routeLabel');
+    const nextTimeEl = document.getElementById('nextTime');
+    const countdownValue = document.getElementById('countdownValue');
+    const arrivalTag = document.getElementById('arrivalTag');
+    const calendarWarning = document.getElementById('calendarWarning');
+    const upcomingList = document.getElementById('upcomingList');
+    const clockText = document.getElementById('clockText');
+    const nextCard = document.querySelector('.next-card');
+    const dateCard = document.getElementById('currentClock');
+    const fridayOverlay = document.getElementById('fridayOverlay');
+    const fridayMessage = document.getElementById('fridayMessage');
+    const fridayClose = document.getElementById('fridayClose');
+    const cursorRing = document.querySelector('.cursor-ring');
+    const cursorDot = document.querySelector('.cursor-dot');
+
+    let activeRoute = 'headingOut';
+
+    const weekdayMap = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+
+    function iify() {
+      const today = taipeiDay(new Date()).weekday;
+      const offset = today - 5;
+      switch (offset) {
+        case -1:
+        case 6:
+          return '快到了。';
+        case 0:
+          return '就是今天！';
+        case 1:
+        case -6:
+          return '才剛過而已。';
+        default:
+          return '還沒喔。';
+      }
+    }
+
+    function showFridayOverlay() {
+      fridayMessage.textContent = iify();
+      fridayOverlay.classList.add('is-visible');
+    }
+
+    function hideFridayOverlay() {
+      fridayOverlay.classList.remove('is-visible');
+    }
+
+    function updateClock(now = new Date()) {
+      const date = taipeiDay(now);
+      const month = Number(date.month);
+      const day = Number(date.day);
+      const weekday = weekdayMap[date.weekday];
+      const weekdayShort = weekday.replace('星期', '');
+      const time = now.toLocaleTimeString('zh-TW', {
+        timeZone: taipeiZone, hour: '2-digit', minute: '2-digit', hour12: true
+      });
+      const isMobile = window.matchMedia('(max-width: 640px)').matches;
+      clockText.textContent = isMobile
+        ? `臺北 ${month}/${day} ${weekdayShort} ${time}`
+        : `臺北 ${month}月${day}日 ${weekday} ${time}`;
+    }
+
+    function computeUpcoming(routeKey, now = new Date()) {
+      const upcoming = [];
+
+      // Evaluate each Taipei date independently, including across a year boundary.
+      for (let offset = 0; offset <= 1; offset++) {
+        const day = taipeiDay(new Date(now.getTime() + offset * 86400000));
+        const workday = isWorkday(day);
+
+        for (const trip of trips) {
+          if (trip.workdayOnly && workday !== true) continue;
+          const raw = trip[routeKey];
+          const [hours, minutes] = raw.split(':').map(Number);
+          const when = new Date(day.midnight + (hours * 60 + minutes) * 60000);
+          if (when <= now) continue;
+
+          const note = trip.stop ? `${trip.stop}可上下車` : trip.workdayOnly ? '※ 僅上班日行駛' : '';
+          upcoming.push({ raw, when, isTomorrow: offset === 1, note, missingYear: workday === null ? day.year : null });
+          if (upcoming.length === 5) return upcoming;
+        }
+      }
+      return upcoming;
+    }
+
+    function describeDiff(targetDate, now) {
+      const remaining = targetDate - now;
+      if (remaining < 60000) return '不到 1 分鐘';
+      const diffMinutes = Math.round(remaining / 60000);
+      if (diffMinutes < 60) return `${diffMinutes} 分鐘`;
+      const hours = Math.floor(diffMinutes / 60);
+      const minutes = diffMinutes % 60;
+      return minutes ? `${hours} 小時 ${minutes} 分` : `${hours} 小時`;
+    }
+
+    function triggerCardAnimation() {
+      if (!nextCard) return;
+      nextCard.classList.remove('is-switching');
+      void nextCard.offsetWidth;
+      nextCard.classList.add('is-switching');
+    }
+
+    function updateUI({ animate = false } = {}) {
+      const now = new Date();
+      updateClock(now);
+      document.body.dataset.route = activeRoute;
+      if (animate) {
+        triggerCardAnimation();
+      }
+      routeLabel.textContent = routeLabels[activeRoute];
+      const upcoming = computeUpcoming(activeRoute, now);
+      const next = upcoming[0];
+      const unverified = upcoming.find(item => item.missingYear);
+      calendarWarning.hidden = !unverified;
+      calendarWarning.textContent = unverified
+        ? `未收錄 ${unverified.missingYear} 年辦公日曆。該年度僅顯示固定班次，早班車是否行駛請洽大樓管理處。`
+        : '';
+
+      if (next) {
+        nextTimeEl.textContent = next.raw;
+        countdownValue.textContent = describeDiff(next.when, now);
+        arrivalTag.textContent = [
+          next.isTomorrow ? '本日末班車已過，明天候車' : '今天候車',
+          next.note
+        ].filter(Boolean).join(' · ');
+      } else {
+        nextTimeEl.textContent = '--:--';
+        countdownValue.textContent = '暫無班次';
+        arrivalTag.textContent = '請確認時刻表';
+      }
+
+      upcomingList.innerHTML = '';
+      upcoming.slice(1).forEach(item => {
+        const li = document.createElement('article');
+        li.className = 'list-item press-bounce';
+        li.innerHTML = `
+          <strong>${item.raw}</strong>
+          <small>${item.isTomorrow ? '明天' : '今天'} · ${describeDiff(item.when, now)}後</small>
+          ${item.note ? `<br><small>${item.note}</small>` : ''}
+        `;
+        upcomingList.appendChild(li);
+      });
+    }
+
+    function attachBounceHandlers(el) {
+      if (!el || el.dataset.pressBound === 'true') return;
+      el.dataset.pressBound = 'true';
+      const release = () => el.classList.remove('is-pressed');
+      el.addEventListener('pointerdown', () => {
+        el.classList.add('is-pressed');
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(evt => {
+        el.addEventListener(evt, release);
+      });
+    }
+
+    document.querySelectorAll('.press-bounce').forEach(attachBounceHandlers);
+
+    if (fridayClose) {
+      fridayClose.addEventListener('click', hideFridayOverlay);
+    }
+
+    if (fridayOverlay) {
+      ['click', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerdown', 'pointerup'].forEach(evt => {
+        fridayOverlay.addEventListener(evt, (e) => {
+          if (e.target !== fridayClose) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        });
+      });
+    }
+
+    const tapTimestamps = [];
+    if (dateCard) {
+      dateCard.addEventListener('click', () => {
+        const now = Date.now();
+        tapTimestamps.push(now);
+        while (tapTimestamps.length && now - tapTimestamps[0] > 2000) {
+          tapTimestamps.shift();
+        }
+        if (tapTimestamps.length >= 10) {
+          tapTimestamps.length = 0;
+          showFridayOverlay();
+        }
+      });
+    }
+
+    const prefersCustomCursor = window.matchMedia('(pointer: fine)').matches;
+
+    if (prefersCustomCursor && cursorRing && cursorDot) {
+      document.body.classList.add('has-custom-cursor');
+
+      const updateCursor = (event) => {
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+        cursorDot.style.left = `${event.clientX}px`;
+        cursorDot.style.top = `${event.clientY}px`;
+        cursorRing.style.left = `${event.clientX}px`;
+        cursorRing.style.top = `${event.clientY}px`;
+
+        const interactive = event.target.closest('button, .press-bounce, a');
+        cursorRing.classList.toggle('is-hovering', Boolean(interactive));
+      };
+
+      window.addEventListener('pointermove', updateCursor);
+
+      window.addEventListener('pointerdown', () => {
+        cursorRing.classList.add('is-pressed');
+      });
+
+      window.addEventListener('pointerup', () => {
+        cursorRing.classList.remove('is-pressed');
+      });
+
+      window.addEventListener('pointerleave', () => {
+        cursorDot.style.opacity = '0';
+        cursorRing.style.opacity = '0';
+      });
+
+      window.addEventListener('pointerenter', (event) => {
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+        updateCursor(event);
+      });
+    } else {
+      cursorDot?.remove();
+      cursorRing?.remove();
+    }
+
+    routeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (activeRoute === btn.dataset.route) return;
+        activeRoute = btn.dataset.route;
+        routeButtons.forEach(b => b.classList.toggle('active', b === btn));
+        updateUI({ animate: true });
+      });
+    });
+
+    function refreshSchedule() {
+      updateUI();
+      // Align refreshes with trip times and midnight, regardless of page load time.
+      setTimeout(refreshSchedule, 30000 - (Date.now() % 30000));
+    }
+
+    refreshSchedule();
+  </script>
+</body>
+</html>

@@ -148,6 +148,11 @@
       transform: translateY(-3px);
     }
 
+    .route-toggle button > span:first-child {
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
     .route-toggle span.subtitle {
       font-size: 0.85rem;
       color: inherit;
@@ -162,7 +167,7 @@
     }
 
     .loc-lines span {
-      display: inline;
+      white-space: nowrap;
     }
 
     .icon {
@@ -288,6 +293,7 @@
 
     .next-card h2 {
       margin: 0;
+      word-break: keep-all;
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       letter-spacing: 0.02em;
     }
@@ -390,6 +396,36 @@
       box-shadow: 8px 10px 0 rgba(255, 103, 0, 0.25);
     }
 
+    .notice h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .notice h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .notice p {
+      margin: 0;
+    }
+
+    .notice section + section {
+      border-top: 1px solid rgba(31, 19, 0, 0.25);
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+
+    .notice ul {
+      margin: 6px 0 0;
+      padding-left: 1.3em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notice li + li {
+      margin-top: 6px;
+    }
+
     .bottom-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -451,7 +487,10 @@
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M12 2.25c-3.6 0-6.5 2.9-6.5 6.5 0 4.97 5.87 10.89 6.12 11.14.53.52 1.33.52 1.86 0 .25-.25 6.12-6.17 6.12-11.14 0-3.6-2.9-6.5-6.5-6.5zm0 3.75a2.75 2.75 0 110 5.5 2.75 2.75 0 010-5.5z" fill="currentColor"/>
           </svg>
-          凱薩大飯店
+          <span class="loc-lines">
+            <span>凱撒大飯店</span>
+            <span>（全家前）</span>
+          </span>
         </span>
       </button>
     </section>
@@ -468,17 +507,48 @@
         <span id="countdownValue">Updating…</span>
       </div>
       <p id="arrivalTag" style="margin:0;font-weight:600;"></p>
+      <p id="calendarWarning" style="margin:0;" hidden></p>
     </section>
 
     <section class="card press-bounce">
-      <h3 style="margin-top: 0; font-size: 1.2rem; color: var(--ink);">Upcoming departures / 其他班次</h3>
+      <h3 style="margin-top: 0; font-size: 1.2rem; color: var(--ink);">Later trips / 其他候車時間</h3>
       <div class="list" id="upcomingList"></div>
     </section>
 
     <div class="bottom-grid">
-    <section class="notice card press-bounce" style="margin:0;">
-      <strong style="display: block; font-size: 1.1rem; margin-bottom: 6px;">Heads-up / 提醒</strong>
-      <p>此頁面為非官方資訊，若有班次調整請以大樓管理處公布為準。系統會依裝置時間計算下一班車與倒數，若在離線或跨時區使用，請先確認手機時間正確。</p>
+    <section class="notice card press-bounce" lang="zh-Hant">
+      <h3>Heads-up / 提醒</h3>
+      <section>
+        <h4>候車時間</h4>
+        <p>倒數結束時，您應已在候車地點等車。請提前到站，巴士實際抵達時間會隨路況變動。</p>
+      </section>
+      <section>
+        <h4>僅上班日行駛的早班車</h4>
+        <ul>
+          <li>麗寶之星<br>06:30、06:50、07:20</li>
+          <li>凱撒大飯店（全家前）<br>06:34、06:54、07:24</li>
+        </ul>
+      </section>
+      <section>
+        <h4>假日與補上班日</h4>
+        <p>週六、週日、國定假日及補假日（含連續假期），班次清單和倒數會自動略過上述早班車。遇補上班日，即使是週六也照常行駛。</p>
+      </section>
+      <section>
+        <h4>日曆適用範圍</h4>
+        <p>本站採用行政院人事行政總處公告的 2026 年及 2027 年辦公日曆。其他年份僅顯示固定班次，上述早班車是否行駛請洽大樓管理處。</p>
+      </section>
+      <section>
+        <h4>颱風停駛</h4>
+        <p>颱風期間，若市府宣布停班停課，社區巴士將停止發車。頁面無法自動辨識颱風停駛，請以大樓管理處公告為準。</p>
+      </section>
+      <section>
+        <h4>下車提醒</h4>
+        <p>如需在「原懷寧街站」下車，仍可按鈴下車。</p>
+      </section>
+      <section>
+        <h4>時間與資料來源</h4>
+        <p>本站為非官方資訊，所有候車時間、班次日期與倒數均以臺北時間（Asia/Taipei）為準，無須調整裝置時區。班次依據麗寶之星 T1 社區巴士時刻表（民國 113 年 8 月修訂，9 月 1 日實施）。</p>
+      </section>
     </section>
     <section class="card press-bounce" style="text-align:center;margin:0;">
       <div style="margin:0 auto 14px;width:48px;height:48px;border-radius:50%;background:var(--royal);display:flex;align-items:center;justify-content:center;">
@@ -531,22 +601,93 @@
   <div class="cursor-dot"></div>
 
   <script>
-    const schedules = {
-      headingOut: {
-        label: 'Heading out · 麗寶之星',
-        times: ['06:30','06:50','07:20','07:50','08:20','09:00','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','16:00','16:30','17:00','17:55','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00','22:30']
+    const routeLabels = {
+      headingOut: 'Heading out · 麗寶之星',
+      goingHome: 'Going home · 凱撒大飯店（全家前）'
+    };
+
+    // Each row pairs the two waiting times printed on the community timetable.
+    const trips = [
+      { headingOut: '06:30', goingHome: '06:34', workdayOnly: true },
+      { headingOut: '06:50', goingHome: '06:54', workdayOnly: true },
+      { headingOut: '07:20', goingHome: '07:24', workdayOnly: true },
+      { headingOut: '07:50', goingHome: '07:54' },
+      { headingOut: '08:20', goingHome: '08:24' },
+      { headingOut: '09:00', goingHome: '09:04', stop: '天成飯店' },
+      { headingOut: '10:00', goingHome: '10:04', stop: '懷寧街' },
+      { headingOut: '10:30', goingHome: '10:34' },
+      { headingOut: '11:00', goingHome: '11:04' },
+      { headingOut: '11:30', goingHome: '11:34' },
+      { headingOut: '13:00', goingHome: '13:04' },
+      { headingOut: '13:30', goingHome: '13:34' },
+      { headingOut: '14:00', goingHome: '14:04', stop: '懷寧街' },
+      { headingOut: '14:30', goingHome: '14:34' },
+      { headingOut: '15:00', goingHome: '15:04', stop: '228公園' },
+      { headingOut: '16:00', goingHome: '16:04' },
+      { headingOut: '16:40', goingHome: '16:44' },
+      { headingOut: '17:50', goingHome: '17:54' },
+      { headingOut: '18:30', goingHome: '18:34' },
+      { headingOut: '19:10', goingHome: '19:14' },
+      { headingOut: '19:50', goingHome: '19:54' },
+      { headingOut: '20:30', goingHome: '20:34' },
+      { headingOut: '21:00', goingHome: '21:04' },
+      { headingOut: '21:30', goingHome: '21:34' },
+      { headingOut: '22:00', goingHome: '22:04' },
+      { headingOut: '22:30', goingHome: '22:34' }
+    ];
+
+    // DGPA office calendars, https://data.gov.tw/dataset/14718
+    // Store only exceptions to the Monday-Friday workweek, by Taipei month and day.
+    const dgpaCalendar = {
+      2026: {
+        weekdayHolidays: [
+          '01-01', '02-16', '02-17', '02-18', '02-19', '02-20',
+          '02-27', '04-03', '04-06', '05-01', '06-19', '09-25',
+          '09-28', '10-09', '10-26', '12-25'
+        ],
+        makeupWorkdays: []
       },
-      goingHome: {
-        label: 'Going home · 凱薩大飯店',
-        times: ['06:37','06:59','07:29','07:59','08:29','09:12','10:09','10:39','11:12','11:39','13:09','13:39','14:09','14:39','15:12','16:09','16:39','17:09','18:07','18:39','19:09','19:39','20:09','20:39','21:09','21:39','22:09','22:37']
+      2027: {
+        weekdayHolidays: [
+          '01-01', '02-04', '02-05', '02-08', '02-09', '02-10',
+          '03-01', '04-05', '04-06', '04-30', '06-09', '09-15',
+          '09-28', '10-11', '10-25', '12-24', '12-31'
+        ],
+        makeupWorkdays: []
       }
     };
+
+    const taipeiZone = 'Asia/Taipei';
+    const taipeiParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: taipeiZone, year: 'numeric', month: '2-digit', day: '2-digit',
+      hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+
+    function taipeiDay(instant) {
+      const parts = Object.fromEntries(taipeiParts.formatToParts(instant).map(p => [p.type, p.value]));
+      const { year, month, day, hour, minute, second } = parts;
+      // Taipei has no clock changes during the service day. Keep midnight as an absolute instant.
+      const elapsed = ((Number(hour) * 60 + Number(minute)) * 60 + Number(second)) * 1000;
+      const midnight = instant.getTime() - instant.getUTCMilliseconds() - elapsed;
+      const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+      return { year, month, day, weekday, midnight };
+    }
+
+    function isWorkday({ year, month, day, weekday }) {
+      const calendar = dgpaCalendar[year];
+      if (!calendar) return null;
+      const key = `${month}-${day}`;
+      if (calendar.makeupWorkdays.includes(key)) return true;
+      if (calendar.weekdayHolidays.includes(key)) return false;
+      return weekday !== 0 && weekday !== 6;
+    }
 
     const routeButtons = document.querySelectorAll('.route-toggle button');
     const routeLabel = document.getElementById('routeLabel');
     const nextTimeEl = document.getElementById('nextTime');
     const countdownValue = document.getElementById('countdownValue');
     const arrivalTag = document.getElementById('arrivalTag');
+    const calendarWarning = document.getElementById('calendarWarning');
     const upcomingList = document.getElementById('upcomingList');
     const clockText = document.getElementById('clockText');
     const nextCard = document.querySelector('.next-card');
@@ -562,8 +703,7 @@
     const weekdayMap = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 
     function iify() {
-      const now = new Date();
-      const today = now.getDay();
+      const today = taipeiDay(new Date()).weekday;
       const offset = today - 5;
       switch (offset) {
         case -1:
@@ -588,52 +728,48 @@
       fridayOverlay.classList.remove('is-visible');
     }
 
-    function updateClock() {
-      const now = new Date();
-      const month = now.getMonth() + 1;
-      const day = now.getDate();
-      const weekday = weekdayMap[now.getDay()];
+    function updateClock(now = new Date()) {
+      const date = taipeiDay(now);
+      const month = Number(date.month);
+      const day = Number(date.day);
+      const weekday = weekdayMap[date.weekday];
       const weekdayShort = weekday.replace('星期', '');
-      const time = now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: true });
+      const time = now.toLocaleTimeString('zh-TW', {
+        timeZone: taipeiZone, hour: '2-digit', minute: '2-digit', hour12: true
+      });
       const isMobile = window.matchMedia('(max-width: 640px)').matches;
       clockText.textContent = isMobile
-        ? `${month}/${day} ${weekdayShort} ${time}`
-        : `${month}月${day}日 ${weekday} ${time}`;
+        ? `臺北 ${month}/${day} ${weekdayShort} ${time}`
+        : `臺北 ${month}月${day}日 ${weekday} ${time}`;
     }
 
-    function buildDateFromTime(hhmm, dayOffset = 0) {
-      const [h, m] = hhmm.split(':').map(Number);
-      const date = new Date();
-      date.setHours(h, m, 0, 0);
-      if (dayOffset) {
-        date.setDate(date.getDate() + dayOffset);
-      }
-      return date;
-    }
-
-    function computeUpcoming(routeKey) {
-      const now = new Date();
-      const schedule = schedules[routeKey];
+    function computeUpcoming(routeKey, now = new Date()) {
       const upcoming = [];
 
-      schedule.times.forEach(timeStr => {
-        const candidate = buildDateFromTime(timeStr);
-        if (candidate <= now) {
-          const tomorrow = buildDateFromTime(timeStr, 1);
-          upcoming.push({ raw: timeStr, when: tomorrow, isTomorrow: true });
-        } else {
-          upcoming.push({ raw: timeStr, when: candidate, isTomorrow: false });
-        }
-      });
+      // Evaluate each Taipei date independently, including across a year boundary.
+      for (let offset = 0; offset <= 1; offset++) {
+        const day = taipeiDay(new Date(now.getTime() + offset * 86400000));
+        const workday = isWorkday(day);
 
-      upcoming.sort((a, b) => a.when - b.when);
+        for (const trip of trips) {
+          if (trip.workdayOnly && workday !== true) continue;
+          const raw = trip[routeKey];
+          const [hours, minutes] = raw.split(':').map(Number);
+          const when = new Date(day.midnight + (hours * 60 + minutes) * 60000);
+          if (when <= now) continue;
+
+          const note = trip.stop ? `${trip.stop}可上下車` : trip.workdayOnly ? '※ 僅上班日行駛' : '';
+          upcoming.push({ raw, when, isTomorrow: offset === 1, note, missingYear: workday === null ? day.year : null });
+          if (upcoming.length === 5) return upcoming;
+        }
+      }
       return upcoming;
     }
 
-    function describeDiff(targetDate) {
-      const now = new Date();
-      const diffMinutes = Math.round((targetDate - now) / 60000);
-      if (diffMinutes <= 1) return '不到 1 分鐘';
+    function describeDiff(targetDate, now) {
+      const remaining = targetDate - now;
+      if (remaining < 60000) return '不到 1 分鐘';
+      const diffMinutes = Math.round(remaining / 60000);
       if (diffMinutes < 60) return `${diffMinutes} 分鐘`;
       const hours = Math.floor(diffMinutes / 60);
       const minutes = diffMinutes % 60;
@@ -648,19 +784,28 @@
     }
 
     function updateUI({ animate = false } = {}) {
+      const now = new Date();
+      updateClock(now);
       document.body.dataset.route = activeRoute;
       if (animate) {
         triggerCardAnimation();
       }
-      const route = schedules[activeRoute];
-      routeLabel.textContent = route.label;
-      const upcoming = computeUpcoming(activeRoute);
+      routeLabel.textContent = routeLabels[activeRoute];
+      const upcoming = computeUpcoming(activeRoute, now);
       const next = upcoming[0];
+      const unverified = upcoming.find(item => item.missingYear);
+      calendarWarning.hidden = !unverified;
+      calendarWarning.textContent = unverified
+        ? `未收錄 ${unverified.missingYear} 年辦公日曆。該年度僅顯示固定班次，早班車是否行駛請洽大樓管理處。`
+        : '';
 
       if (next) {
         nextTimeEl.textContent = next.raw;
-        countdownValue.textContent = describeDiff(next.when);
-        arrivalTag.textContent = next.isTomorrow ? '本日末班車已過' : '';
+        countdownValue.textContent = describeDiff(next.when, now);
+        arrivalTag.textContent = [
+          next.isTomorrow ? '本日末班車已過，明天候車' : '今天候車',
+          next.note
+        ].filter(Boolean).join(' · ');
       } else {
         nextTimeEl.textContent = '--:--';
         countdownValue.textContent = '暫無班次';
@@ -668,26 +813,16 @@
       }
 
       upcomingList.innerHTML = '';
-      const upcomingLater = upcoming.slice(1, 5);
-      upcomingLater.forEach(item => {
+      upcoming.slice(1).forEach(item => {
         const li = document.createElement('article');
         li.className = 'list-item press-bounce';
         li.innerHTML = `
           <strong>${item.raw}</strong>
-          <small>${item.isTomorrow ? '明天' : '今天'} · ${describeDiff(item.when)}後</small>
+          <small>${item.isTomorrow ? '明天' : '今天'} · ${describeDiff(item.when, now)}後</small>
+          ${item.note ? `<br><small>${item.note}</small>` : ''}
         `;
         upcomingList.appendChild(li);
       });
-
-      if (!upcomingLater.length && next) {
-        const fallback = document.createElement('article');
-        fallback.className = 'list-item press-bounce';
-        fallback.innerHTML = `
-          <strong>${next.raw}</strong>
-          <small>${next.isTomorrow ? '明天' : '今天'} · ${describeDiff(next.when)}後</small>
-        `;
-        upcomingList.appendChild(fallback);
-      }
     }
 
     function attachBounceHandlers(el) {
@@ -785,10 +920,13 @@
       });
     });
 
-    updateClock();
-    updateUI();
-    setInterval(updateClock, 1000 * 30);
-    setInterval(updateUI, 1000 * 30);
+    function refreshSchedule() {
+      updateUI();
+      // Align refreshes with trip times and midnight, regardless of page load time.
+      setTimeout(refreshSchedule, 30000 - (Date.now() % 30000));
+    }
+
+    refreshSchedule();
   </script>
 </body>
 </html>
