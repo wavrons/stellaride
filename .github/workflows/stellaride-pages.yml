@@ -1,0 +1,71 @@
+name: Stellaride Pages
+
+'on':
+  pull_request:
+    branches: [main]
+    paths:
+      - 'stellaride/**'
+      - '.github/workflows/stellaride-pages.yml'
+      - '.github/pages/**'
+  push:
+    branches: [main]
+    paths:
+      - 'stellaride/**'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated site from main
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out Stellaride and its packaging scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: false
+          persist-credentials: false
+          sparse-checkout: |
+            /stellaride/
+            /.github/pages/
+          sparse-checkout-cone-mode: false
+
+      - name: Test nested files and unsafe entries
+        run: node --test .github/pages/assemble.test.cjs
+
+      - name: Assemble, validate and list the public files
+        run: node .github/pages/assemble.cjs
+
+      - name: Upload the site without a wrapping directory
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/stellaride-pages
+          # The assembler has already checked all hidden names in this isolated directory.
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: >-
+      github.repository == 'wavrons/stellaride' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: stellaride-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish Stellaride
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
