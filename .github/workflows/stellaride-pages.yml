@@ -26,15 +26,46 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check out Stellaride and its packaging scripts
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          submodules: false
-          persist-credentials: false
-          sparse-checkout: |
-            /stellaride/
-            /.github/pages/
-          sparse-checkout-cone-mode: false
+      - name: Fetch and verify only Stellaride and packaging scripts
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          export GIT_CONFIG_COUNT=2
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 | tr -d '\n')"
+          export GIT_CONFIG_KEY_1=core.autocrlf GIT_CONFIG_VALUE_1=false
+          unset SOURCE_TOKEN
+          git init -q "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git -C "$GITHUB_WORKSPACE" config remote.origin.promisor true
+          git -C "$GITHUB_WORKSPACE" config remote.origin.partialclonefilter blob:none
+          git -C "$GITHUB_WORKSPACE" fetch --no-tags --depth=1 --filter=blob:none origin "$SOURCE_SHA"
+          test "$(git -C "$GITHUB_WORKSPACE" rev-parse FETCH_HEAD)" = "$SOURCE_SHA"
+          git -C "$GITHUB_WORKSPACE" ls-tree -rz "$SOURCE_SHA" -- stellaride .github/pages > "$RUNNER_TEMP/pages-tree"
+          test -s "$RUNNER_TEMP/pages-tree"
+          while IFS= read -r -d '' entry; do
+            meta="${entry%%$'\t'*}"
+            path="${entry#*$'\t'}"
+            case "$meta" in
+              '100644 blob '*|'100755 blob '*) ;;
+              *) printf 'Unsupported source entry: %s\n' "$path" >&2; exit 1 ;;
+            esac
+          done < "$RUNNER_TEMP/pages-tree"
+          git -C "$GITHUB_WORKSPACE" checkout "$SOURCE_SHA" -- stellaride .github/pages
+          while IFS= read -r -d '' entry; do
+            meta="${entry%%$'\t'*}"
+            path="${entry#*$'\t'}"
+            oid="${meta##* }"
+            if [ ! -f "$GITHUB_WORKSPACE/$path" ] || [ -L "$GITHUB_WORKSPACE/$path" ]; then
+              printf 'Missing or unsafe source: %s\n' "$path" >&2; exit 1
+            fi
+            actual="$(git -C "$GITHUB_WORKSPACE" hash-object --no-filters -- "$path")"
+            test "$actual" = "$oid" || { printf 'Source differs from Git: %s\n' "$path" >&2; exit 1; }
+          done < "$RUNNER_TEMP/pages-tree"
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GIT_CONFIG_KEY_1 GIT_CONFIG_VALUE_1
 
       - name: Test nested files and unsafe entries
         run: node --test .github/pages/assemble.test.cjs
